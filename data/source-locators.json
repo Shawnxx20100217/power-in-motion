@@ -98,7 +98,8 @@
           "zh": "校史简介开头 · 1879 年入学与 1882 年毕业",
           "text": "boarding student in 1879"
         }
-      }
+      },
+      "accessLimited": true
     },
     "full_lateqing_liyuanhong": {
       "url": "https://wlt.hubei.gov.cn/bmdt/ztzl/zshb/201912/t20191226_1799588.shtml",
@@ -199,14 +200,16 @@
       "url": "https://www.mod.gov.cn/gfbw/zt/gfbwzt/2018_213791/mhyxlsp/4810074.html",
       "events": {
         "p_song_jiaoren:full:japan": {
-          "en": "Paragraph on the founding of Huaxinghui · arrival in Japan that November",
-          "zh": "华兴会成立一段 · 同年 11 月抵日求学",
-          "text": "宋教仁抵达日本"
+          "related": {
+            "en": "Early biography · studying law and politics in Japan after the failed uprising",
+            "zh": "生平概述 · 起义失败后赴日本学习法政",
+            "text": "流亡日本学习法政"
+          }
         }
       },
       "furtherReading": {
-        "url": "https://www.mod.gov.cn/2018gfbztlbmb/2018-04/21/content_4810074.htm",
-        "title": "为国捐躯宋教仁 · 国防部"
+        "url": "https://yllhj.beijing.gov.cn/ztxx/lhysh/st/202107/t20210713_2435602.shtml",
+        "title": "北京动物园：宋教仁在北京留下足迹最多的地方 · 北京市园林绿化局"
       }
     },
     "full_republic_songq_foundation": {
@@ -228,19 +231,23 @@
       "url": "https://www.dswxyjy.org.cn/n/2012/0926/c244516-19117515.html",
       "events": {
         "p_chen_duxiu:full:japan": {
-          "en": "Opening biography · Tokyo studies in 1901",
-          "zh": "生平开头 · 1901 年在东京学习",
-          "text": "入東京高等師范學校學習"
+          "related": {
+            "en": "Early education · study in Tokyo in 1901",
+            "zh": "早年求学一段 · 1901 年在东京学习",
+            "text": "1901年自费进入东京专门学校"
+          }
         },
         "p_chen_duxiu:full:pku": {
-          "en": "Early 1917 appointment at Peking University. The passage gives no month.",
-          "zh": "1917 年初受聘北大，未细到月份",
-          "text": "1917年初被聘為北京大學文科學長"
+          "related": {
+            "en": "Cai Yuanpei’s invitation to head the humanities at Peking University. No date is given here.",
+            "zh": "创办《新青年》之后一段 · 蔡元培聘陈独秀为北大文科学长，文中未标明受聘日期",
+            "text": "特聘他任北京大学文科学长"
+          }
         }
       },
       "furtherReading": {
-        "url": "https://www.dswxyjy.org.cn/BIG5/n/2013/0129/c244520-20360051.html",
-        "title": "陳獨秀（1879–1942）· 党史和文献研究院"
+        "url": "https://cpc.people.com.cn/GB/34136/2543709.html",
+        "title": "陈独秀：“德”、“赛”救中国 · 人民网"
       }
     },
     "full_republic_lid_ccdi": {
@@ -249,13 +256,27 @@
         "p_li_dazhao:full:waseda": {
           "en": "Japan after graduation in 1913 · Waseda University",
           "zh": "1913 年毕业后赴日，接着提及早稻田大学",
-          "text": "在东京早稻田大学"
+          "text": "在东京早稻田大学",
+          "related": {
+            "en": "Early education · Waseda University in Tokyo",
+            "zh": "早年求学一段 · 在东京早稻田大学学习政治",
+            "text": "进入东京早稻田大学政治本科学习"
+          }
         },
         "p_li_dazhao:full:tianjin": {
           "en": "The paragraph on graduation in 1913, before study in Japan",
           "zh": "1913 年赴日前的北洋法政学校毕业记录",
-          "text": "1913年北洋法政学校毕业后"
+          "text": "1913年北洋法政学校毕业后",
+          "related": {
+            "en": "Tianjin · entry in 1907 and graduation in 1913",
+            "zh": "早年求学一段 · 1907 年入学，1913 年毕业",
+            "text": "考入天津北洋法政专门学校"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://jgb.tjnu.edu.cn/info/1096/1162.htm",
+        "title": "中国共产主义运动的先驱——李大钊 · 天津师范大学"
       }
     },
     "seed_aw002": {
@@ -432,9 +453,11 @@
       "url": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s3579/moe_90/tnull_2554.html",
       "events": {
         "p_deng_xiaoping:full:05": {
-          "en": "January 1926 · the first two weeks of study in Moscow",
-          "zh": "1926 年 1 月 · 抵达莫斯科后最初两周的学习",
-          "text": "邓小平等人抵达莫斯科"
+          "related": {
+            "en": "January 1926 · the first two weeks of study in Moscow",
+            "zh": "1926 年 1 月 · 抵达莫斯科后最初两周的学习",
+            "text": "邓小平等人抵达莫斯科"
+          }
         }
       },
       "furtherReading": {
@@ -548,8 +571,17 @@
         "p_leung_chun_ying:full:bristol": {
           "en": "1974–1977 entry · Bristol Polytechnic and award of the degree",
           "zh": "简历 1974 至 1977 年条 · 布里斯托理工学院及所获学位",
-          "text": "英国布里斯托理工学院学习"
+          "text": "英国布里斯托理工学院学习",
+          "related": {
+            "en": "1974–1977 · studies and degree at Bristol Polytechnic",
+            "zh": "1974 至 1977 年条 · 在布里斯托理工学院学习和获学位",
+            "text": "英国布里斯托理工学院学习"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://www.xinhuanet.com/politics/2018-03/14/c_1122538394.htm",
+        "title": "梁振英简历 · 新华网"
       }
     },
     "expansion_url_011_01": {
@@ -583,8 +615,17 @@
         "p_zuo_quan:full:soviet": {
           "en": "1925 biography · December departure and subsequent training",
           "zh": "1925 年段 · 12 月赴莫斯科及后续深造",
-          "text": "同年12月赴莫斯科中山大学学习"
+          "text": "同年12月赴莫斯科中山大学学习",
+          "related": {
+            "en": "The 1925 entry · Moscow Sun Yat-sen University and subsequent training at the Frunze Military Academy",
+            "zh": "1925 年一段 · 莫斯科中山大学及之后的伏龙芝军事学院经历",
+            "text": "先在莫斯科中山大学学习"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://kw.beijing.gov.cn/ztzl/gdzt/dsxxjy/dsxxjyxxzl/202105/t20210520_3801225.html",
+        "title": "左权：血铸太行的民族英雄 · 北京日报"
       }
     },
     "full_lateqing_kang": {
@@ -626,9 +667,8 @@
       "url": "https://edata.nlpi.edu.tw/CNH/Personage/personage.aspx?ID=0000016",
       "events": {
         "p_li_zongren:full:nanjing": {
-          "en": "Chronology · 25 February 1949 return to Nanjing",
-          "zh": "年表 1949 年 2 月 25 日 · 返回南京",
-          "text": "李宗仁返回南京，立即準備"
+          "en": "Open 年表 (Chronology), then find 25 February 1949 for the return to Nanjing.",
+          "zh": "打开人物页的“年表”标签，查找 1949 年 2 月 25 日返回南京的记录。"
         }
       }
     },
@@ -636,14 +676,16 @@
       "url": "https://www.bjtzb.gov.cn/wwwroot/sdtyzx/publish/article/40/8015.shtml",
       "events": {
         "p_li_zongren:full:return": {
-          "en": "Account of arriving at Guangzhou’s Baiyun Airport on 18 July 1965",
-          "zh": "回忆文章 · 1965 年 7 月 18 日抵广州白云机场",
-          "text": "同李宗仁夫妇飞抵广州白云机场"
+          "related": {
+            "en": "The account of 18 July 1965 · arrival at Baiyun Airport in Guangzhou",
+            "zh": "1965 年 7 月 18 日一段 · 抵达广州白云机场",
+            "text": "乘机降落在广州的白云机场"
+          }
         }
       },
       "furtherReading": {
-        "url": "https://zhouenlai.people.com.cn/n1/2020/0921/c409117-31869478.html",
-        "title": "为争取李宗仁归国，周总理做了大量的工作 · 周恩来纪念网"
+        "url": "https://wenhui.whb.cn/third/baidu/201912/26/310772.html",
+        "title": "秘密护送李宗仁回国始末 · 文汇报"
       },
       "title": "李宗仁 · bjtzb.gov.cn"
     },
@@ -717,11 +759,11 @@
       "url": "https://www.tacl.tsinghua.edu.cn/info/1082/1222.htm",
       "events": {
         "p_liang_qichao:full:tsinghua": {
-          "en": "Liang Qichao section · Wu Mi’s invitation and the 1925 appointment",
-          "zh": "梁启超小传 · 1925 年应吴宓邀请受聘为导师",
-          "text": "应吴宓邀请，聘任清华国学院导师"
+          "en": "Five mentors · the Liang Qichao biography, under the heading 梁启超",
+          "zh": "“五大导师”页面 · 梁启超小传"
         }
-      }
+      },
+      "accessLimited": true
     },
     "review_nankai_liang_history": {
       "url": "https://history.nankai.edu.cn/2019/0911/c16034a202501/page.htm",
@@ -747,9 +789,11 @@
       "url": "https://www.dpm.org.cn/lemmas/245523.html",
       "events": {
         "p_wu_peifu:full:beiping": {
-          "en": "Closing lines · residence in Beiping after the September 18 Incident",
-          "zh": "生平末段 · 九一八事变后寓居北平",
-          "text": "蛰居北平"
+          "related": {
+            "en": "Closing lines · residence in Beiping after the September 18 Incident",
+            "zh": "生平末段 · 九一八事变后寓居北平",
+            "text": "蛰居北平"
+          }
         }
       },
       "furtherReading": {
@@ -761,14 +805,16 @@
       "url": "https://www.cppcc.gov.cn/2011/09/28/ARTI1317197421328349.shtml",
       "events": {
         "p_song_qingling:full:cppcc": {
-          "en": "September 1949 · the first CPPCC plenary in Beiping and election",
-          "zh": "1949 年 9 月条 · 在北平参加政协全体会议及当选",
-          "text": "在北平参加中国人民政治协商会议"
+          "related": {
+            "en": "Last paragraph · participation in the first CPPCC plenary session and election as a vice chair",
+            "zh": "末段 · 出席政协第一届全体会议并当选中央人民政府副主席",
+            "text": "宋庆龄出席了中国人民政治协商会议"
+          }
         }
       },
       "furtherReading": {
-        "url": "https://www.cppcc.gov.cn/2011/06/27/ARTI1309159173171135.shtml",
-        "title": "宋庆龄 · 全国政协"
+        "url": "https://www.sql.org.cn/yjdt/5512.html",
+        "title": "前门火车站的历史一刻 · 宋庆龄同志故居"
       }
     },
     "full_republic_zhangx_library": {
@@ -797,8 +843,17 @@
         "p_li_dazhao:full:arrest": {
           "en": "Account of arrest in Beijing on 6 April 1927",
           "zh": "1927 年 4 月 6 日在北京被捕一段",
-          "text": "李大钊在北京被捕入狱"
+          "text": "李大钊在北京被捕入狱",
+          "related": {
+            "en": "The police raid in the Beijing Legation Quarter on 6 April 1927",
+            "zh": "1927 年 4 月 6 日清晨 · 东交民巷使馆区的搜捕",
+            "text": "涌入东交民巷使馆区"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://news.pku.edu.cn/info/3021/789781.htm",
+        "title": "李大钊之死 · 北京大学新闻网"
       }
     },
     "full_prc_mao_bio": {
@@ -987,8 +1042,17 @@
         "p_zhang_zuolin:full:generalissimo": {
           "en": "Paragraph dated 18 June 1927 · appointment in Beijing",
           "zh": "1927 年 6 月 18 日 · 在北京就职",
-          "text": "张作霖在北京就任北洋政府陆海军大元帅"
+          "text": "张作霖在北京就任北洋政府陆海军大元帅",
+          "related": {
+            "en": "June 1927 · the appointment in Beijing on 18 June",
+            "zh": "1927 年 6 月一段 · 18 日在北京就职",
+            "text": "张作霖在北京居仁堂就海陆军大元帅职"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://m.thepaper.cn/newsDetail_forward_2234561",
+        "title": "中国近现代史上的“大元帅”职衔 · 澎湃新闻"
       }
     },
     "full_prc_peng_late": {
@@ -1037,13 +1101,27 @@
         "p_hu_jintao:full:02": {
           "en": "Two consecutive education entries at Tsinghua, 1959–1964 and 1964–1965",
           "zh": "清华大学学习经历相邻两条 · 1959 至 1964 年、1964 至 1965 年",
-          "text": "清华大学水利工程系学习，并任政治辅导员"
+          "text": "清华大学水利工程系学习，并任政治辅导员",
+          "related": {
+            "en": "1959–1965 · two consecutive entries on study at Tsinghua",
+            "zh": "1959 至 1965 年 · 清华大学学习经历相邻两条",
+            "text": "清华大学水利工程系学习，并任政治辅导员"
+          }
         },
         "p_hu_jintao:full:03": {
           "en": "1965–1968 entry · research at Tsinghua, with an interruption noted",
           "zh": "1965 至 1968 年条 · 清华科研及工作中止的说明",
-          "text": "清华大学水利工程系参加科研工作"
+          "text": "清华大学水利工程系参加科研工作",
+          "related": {
+            "en": "1965–1968 · research at Tsinghua and the interruption of this work",
+            "zh": "1965 至 1968 年条 · 科研经历及工作中止的说明",
+            "text": "清华大学水利工程系参加科研工作"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://news.cctv.com/china/20080315/102117.shtml",
+        "title": "胡锦涛简历 · 央视网"
       }
     },
     "full_prc_current_xi": {
@@ -1052,8 +1130,17 @@
         "p_xi_jinping:full:16": {
           "en": "30 September report · opening account of the National Day reception in Beijing",
           "zh": "9 月 30 日报道 · 导语及北京人民大会堂招待会",
-          "text": "招待会30日晚在人民大会堂举行"
+          "text": "招待会30日晚在人民大会堂举行",
+          "related": {
+            "en": "30 September 2026 · opening paragraph on the reception in Beijing",
+            "zh": "2026 年 9 月 30 日 · 导语说明招待会的举办地点与出席者",
+            "text": "招待会30日晚在人民大会堂举行"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://www.cac.gov.cn/2026-09/30/c_1792520315601130.htm",
+        "title": "庆祝中华人民共和国成立77周年招待会在京举行 · 新华社"
       }
     },
     "full_twhkmo_john_beijing": {
@@ -1072,8 +1159,17 @@
         "p_fernando_chui:full:fiveyear-beijing": {
           "en": "Opening report · Beijing meeting on the five-year plan",
           "zh": "新闻稿开头 · 五年规划团队在北京出席座谈会",
-          "text": "在北京出席國家相關部委"
+          "text": "在北京出席國家相關部委",
+          "related": {
+            "en": "16 August 2016 · opening account of the meeting in Beijing",
+            "zh": "2016 年 8 月 16 日 · 开头介绍规划团队在北京出席座谈会",
+            "text": "團隊在北京出席國家相關部委"
+          }
         }
+      },
+      "furtherReading": {
+        "url": "https://hk.on.cc/hk/bkn/cnt/news/20160816/bkn-20160816182443196-0816_00822_001.html",
+        "title": "崔世安率團見部委商五年規劃 · 東網"
       }
     },
     "full_lateqing_linminhou": {

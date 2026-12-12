@@ -102,10 +102,10 @@
     return uniqueEventSources(event).map((ref,i)=>{
       const loc=locatorFor(event,ref);
       const title=originalTitle(ref);
-      const href=loc && !loc.extra ? loc.href : ref.url;
+      const href=loc?.primary?.href || ref.url;
       const original=`<a href="${safe(href)}" target="_blank" rel="noopener noreferrer" title="${safe(title)}" aria-label="${safe(title)}">${tr('Source','来源')} ${i+1} ↗</a>`;
-      if(!loc?.extra)return original;
-      return original+`<a href="${safe(loc.href)}" target="_blank" rel="noopener noreferrer" title="${safe(loc.extra.title)}">${tr('Further reading','补充阅读')} ↗</a>`;
+      if(!loc?.related)return original;
+      return original+`<a href="${safe(loc.related.href)}" target="_blank" rel="noopener noreferrer" title="${safe(loc.related.title)}">${tr('Further reading','补充阅读')} ↗</a>`;
     }).join('');
   }
   function evidenceAttrs(personId,eventIds,findingId) {
@@ -229,14 +229,18 @@
     const ids=new Set(findings.flatMap(f=>f.matches.flatMap(m=>m.eventIds)));
     const original=new Set(), extra=new Set();
     Object.values(research.locators.references).forEach(s=>{
-      Object.keys(s.events).forEach(id=>{if(ids.has(id))(s.furtherReading?extra:original).add(id);});
+      Object.entries(s.events).forEach(([id,entry])=>{
+        if(!ids.has(id))return;
+        if(entry.en)original.add(id);
+        if(entry.related)extra.add(id);
+      });
     });
     const additional=[...extra].filter(id=>!original.has(id)).length;
     const text=tr(
       `The three findings draw on ${ids.size} distinct contributing events. For ${original.size}, a reading guide points to a passage or page in at least one cited source. For ${additional} others, the guide points to further reading. These additional texts do not enter the counts.`,
       `三项发现的贡献事件去重后共 ${ids.size} 条，其中 ${original.size} 条已在至少一项原引用中标出段落或页码。另有 ${additional} 条提供补充阅读，补充材料未计入统计。`);
     return `<div class="passage-coverage"><h4>${tr('Finding the passage','如何找到原文')}</h4>
-      <p>${text}</p><p>${tr('Passage descriptions and atlas notes are editorial guides. A link may open at the top of a document when text highlighting is unavailable. Use the section, year or printed page shown alongside the link.','原文位置和图谱编注由项目整理。若浏览器未直接定位到相应文字，可按所列章节、年份或印刷页码查找。')}</p>
+      <p>${text}</p><p>${tr('A passage guide indicates where to look. It cannot guarantee access to the publisher’s site. If highlighting fails, use the section, year or page shown. Where access was limited, some records also offer separately labelled further reading.','原文位置是查阅指引。外部网页可能限制访问或无法自动高亮，可按所列章节、年份或页码查找。部分原站访问受限的记录还单列了补充阅读。')}</p>
       <a href="data/source-locators.json" download>${tr('Download the passage index','下载原文定位索引')} · ${safe(research.locators.checkedOn)} ↓</a></div>`;
   }
 

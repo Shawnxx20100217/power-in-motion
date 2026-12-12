@@ -159,15 +159,23 @@
       const label = labels[raw];
       return (en ? 'Tier ' : '来源等级 ') + (label ? raw[0] + ' · ' + label[en?0:1] : raw);
     }
-    function locatorFor(event, ref) {
-      const source = researchData.locators.references[ref.sourceId];
-      const passage = source?.events[event.id];
-      if (!passage) return null;
-      const link = source.furtherReading || source;
+    function passageLink(url, passage) {
       const fragment = passage.pdfPage ? '#page='+passage.pdfPage :
         passage.text ? '#:~:text='+encodeURIComponent(passage.text).replaceAll('-', '%2D') : '';
-      return {href:link.url+fragment, fragment, label:passage[state.lang], page:passage.pdfPage,
-        extra:source.furtherReading, title:source.title};
+      return {href:url+fragment, fragment, label:passage[state.lang], page:passage.pdfPage};
+    }
+    function locatorFor(event, ref) {
+      const source=researchData.locators.references[ref.sourceId];
+      const entry=source?.events[event.id];
+      if(!entry)return null;
+      // Each hint travels with its own text. A related reading does not
+      // replace the bibliographic link or supply a fragment for that link.
+      return {
+        primary:entry.en ? passageLink(source.url,entry) : null,
+        related:entry.related ? {...passageLink(source.furtherReading.url,entry.related),
+          title:source.furtherReading.title} : null,
+        accessLimited:source.accessLimited
+      };
     }
     function originalTitle(ref) {
       const sid=ref.sourceId || ref.source_id || ref.id;
@@ -182,16 +190,24 @@
     }
     function renderLocator(item, ref) {
       const loc=locatorFor(item,ref);
-      if (!loc) return '';
-      const en=state.lang==='en';
-      const heading = loc.extra ? (en ? 'Further reading' : '补充阅读') :
-        loc.page ? 'PDF · '+(en?'p. ':'第 ')+loc.page+(en?'':' 页') : (en?'In the source':'原文位置');
-      const label = loc.extra ? loc.extra.title : heading;
-      const link=`<a href="${escapeHTML(loc.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`;
-      return `<div class="event-locator${loc.extra?' supplemental':''}">
-        ${loc.extra?`<p>${en?'The original link could not be confirmed in this review. This related text is separate from the findings.':'本次未能确认原链接。下列资料供对读，未计入研究统计。'}</p>`:''}
-        <p>${loc.extra?`<b>${heading}</b> `:''}${loc.extra||loc.fragment?link:`<b>${heading}</b>`} <span>${escapeHTML(loc.label)}</span></p>
-      </div>`;
+      if(!loc)return '';
+      const {primary,related,accessLimited}=loc, en=state.lang==='en';
+      const link=(p,label)=>`<a href="${escapeHTML(p.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`;
+      let html='';
+      if(primary){
+        const heading=primary.page ? 'PDF · '+(en?'p. ':'第 ')+primary.page+(en?'':' 页') : (en?'In the source':'原文位置');
+        html=`<div class="event-locator"><p>${primary.fragment?link(primary,heading):`<b>${heading}</b>`}
+          <span>${escapeHTML(primary.label)}</span></p>
+          ${accessLimited?`<p>${en?'Access to this page was limited during testing. See the other citation for this event.':'本次测试中原站访问受限，可查阅本事件的另一条引文。'}</p>`:''}</div>`;
+      }
+      if(related){
+        const note=primary ?
+          (en?'Access to the cited page varied during testing. This additional text is outside the counts.':'测试时原站访问受限。下列资料供对读，未计入统计。') :
+          (en?'The cited passage could not be confirmed. This additional text is outside the counts.':'本次未能确认原引文的位置。下列资料供对读，未计入统计。');
+        html+=`<div class="event-locator supplemental"><p><b>${en?'Further reading':'补充阅读'}</b> · ${note}</p>
+          <p>${link(related,related.title)} <span>${escapeHTML(related.label)}</span></p></div>`;
+      }
+      return html;
     }
     function sourceLocatorCards(item, refs) {
       const en = state.lang === 'en';

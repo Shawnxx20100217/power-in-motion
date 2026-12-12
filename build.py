@@ -33,6 +33,16 @@ def read_index(name):
                       object_pairs_hook=unique_pairs)
 
 
+def check_passage(entry, eid, sid):
+    if not all(entry.get(lang, '').strip() for lang in ('en', 'zh')):
+        raise ValueError(f'Missing translation: {eid} / {sid}')
+    if 'text' in entry and not entry['text'].strip():
+        raise ValueError(f'Empty text fragment: {eid} / {sid}')
+    if 'pdfPage' in entry and ('text' in entry or type(entry['pdfPage']) is not int
+                               or entry['pdfPage'] < 1):
+        raise ValueError(f'Invalid page locator: {eid} / {sid}')
+
+
 def load_locators():
     """Reading aids must refer to a real, supported event/citation pair.
 
@@ -53,22 +63,27 @@ def load_locators():
         if (not url or url != urls.get(sid) or not reference['events']
                 or urlsplit(url).fragment):
             raise ValueError(f'Stale or empty locator source: {sid}')
+        if 'accessLimited' in reference and type(reference['accessLimited']) is not bool:
+            raise ValueError(f'Invalid access flag: {sid}')
         if 'furtherReading' in reference:
             other = reference['furtherReading']
             parsed = urlsplit(other['url'])
             if (parsed.scheme != 'https' or not parsed.hostname or parsed.fragment
                     or not other['title'].strip() or other['url'] == url):
                 raise ValueError(f'Invalid related reading: {sid}')
+            if not any('related' in item for item in reference['events'].values()):
+                raise ValueError(f'Unused related reading: {sid}')
         for eid, entry in reference['events'].items():
             if (eid, sid, url) not in evidence:
                 raise ValueError(f'No supporting source for locator: {eid} / {sid}')
-            if not all(entry[lang].strip() for lang in ('en', 'zh')):
-                raise ValueError(f'Missing translation: {eid} / {sid}')
-            if 'text' in entry and not entry['text'].strip():
-                raise ValueError(f'Empty text fragment: {eid} / {sid}')
-            if 'pdfPage' in entry and ('text' in entry or type(entry['pdfPage']) is not int
-                                       or entry['pdfPage'] < 1):
-                raise ValueError(f'Invalid page locator: {eid} / {sid}')
+            # A guide to a supplementary article can never count as a
+            # location within the cited source. Each has its own text.
+            if 'related' in entry:
+                if 'furtherReading' not in reference:
+                    raise ValueError(f'Missing related reading: {eid} / {sid}')
+                check_passage(entry['related'], eid, sid)
+            if set(entry) != {'related'}:
+                check_passage(entry, eid, sid)
     return locators
 
 
