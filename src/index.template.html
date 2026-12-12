@@ -6,33 +6,44 @@
   <meta name="theme-color" content="#122235" />
   <meta name="description" content="An English–Chinese digital humanities atlas of 72 political lives in modern China. Explore sourced biographies, reproducible findings and an explicit research method." />
   <title>Power in Motion — A Digital Atlas of Modern China</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23192d3d%22%2F%3E%3Cpath%20d%3D%22M6%2023Q8%209%2025%208%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2223%22%20r%3D%223.6%22%20fill%3D%22%23f2efe7%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%225.5%22%20fill%3D%22%23c8533e%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E" />
   <style>__SITE_CSS__</style>
 </head>
 <body>
+  <noscript>
+    <style>.site-shell,.skip-link{display:none}</style>
+    <main style="max-width:38rem;margin:10vh auto;padding:1.5rem">
+      <h1>Power in Motion · 权力迁徙图</h1>
+      <p>Enable JavaScript to explore the interactive atlas. You can also browse the
+        <a href="https://github.com/Shawnxx20100217/power-in-motion#readme">project notes</a> or download the
+        <a href="data/findings.json">findings and event references</a>.</p>
+      <p lang="zh">请启用 JavaScript 浏览交互地图。也可以直接阅读<a href="data/method-content.json">研究方法</a>或下载<a href="data/atlas-data.json">人物与事件数据</a>。</p>
+    </main>
+  </noscript>
   <a class="skip-link" href="#atlas">Skip to atlas / 跳到地图</a>
   <div class="site-shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <span class="brand-kicker">POLITICAL ATLAS / V0</span>
+        <span class="brand-kicker">POLITICAL ATLAS / 1840–2026</span>
         <a class="brand-name" href="#?lang=en" data-home aria-label="Power in Motion — Home">POWER IN MOTION <span class="cn-note" style="display:inline;font-size:11px;letter-spacing:.08em">权力迁徙图</span></a>
       </div>
-      <nav class="site-nav" aria-label="Main navigation"><a href="#atlas" data-view="atlas" aria-current="page">Atlas</a><a href="#findings" data-view="findings">Findings</a><a href="#method" data-view="method">Method</a><button id="startTour" type="button">90-second tour</button></nav>
-      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span id="topStatus">Research prototype · 05 Oct 2026</span><div class="language-switch" aria-label="Language"><button class="active" data-lang="en">EN</button><button data-lang="zh">中文</button></div></div>
+      <nav class="site-nav" aria-label="Main navigation"><a href="#atlas" data-view="atlas">Atlas</a><a href="#findings" data-view="findings">Findings</a><a href="#method" data-view="method">Method</a><button id="startTour" type="button">90-second tour</button></nav>
+      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span id="topStatus">Research edition · 05 Oct 2026</span><div class="language-switch" aria-label="Language"><button class="active" data-lang="en">EN</button><button data-lang="zh">中文</button></div></div>
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" tabindex="-1" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow" id="heroEyebrow">1840 — 2026 · MODERN CHINA</p>
           <h1 id="hero-title">Where do<br><em>political lives begin?</em><span class="cn-note">政治人物从哪里来？</span></h1>
-          <p class="hero-dek" id="heroDek">An interactive atlas of political lives in modern China. Trace the journeys that connect local communities, schools, political movements, and centers of power.</p>
+          <p class="hero-dek" id="heroDek">Trace where political figures in modern China studied, organized and held office. Check each record against its sources.</p>
           <div class="hero-actions">
             <button class="button-primary" id="enterAtlas">Explore the atlas <span aria-hidden="true">↗</span></button>
             <button class="button-quiet" id="guidedMode">Follow a path</button>
           </div>
           <div id="heroResearchLine" class="hero-research-line"></div>
         </div>
-        <div class="hero-visual" aria-label="A selection of source-backed life records"><div id="heroRecord"></div></div>
+        <div class="hero-visual" aria-label="A selection of source-backed life records"><template id="openingPlate">__OPENING_MAP__</template><div id="heroRecord"></div></div>
       </section>
 
       <section class="atlas-wrap" id="atlas" aria-labelledby="atlas-title">
@@ -42,7 +53,7 @@
         </div>
 
         <div id="evidenceReturn" hidden></div>
-        <div class="workspace">
+        <div class="workspace" tabindex="-1">
           <div class="filter-panel">
           <details id="filterDisclosure" open>
             <summary id="filterToggle">People & filters</summary>
@@ -50,7 +61,7 @@
               <div class="control-block people-controls">
                 <label class="panel-label" id="peopleLabel" for="personSearch">People</label>
                 <input class="search-field" id="personSearch" type="search" placeholder="Search people" aria-label="Search people" />
-                <div class="mini-list" id="miniList" aria-live="polite"></div>
+                <div class="mini-list" id="miniList"></div>
               </div>
               <div class="control-block period-controls">
                 <p class="panel-label" id="periodsLabel">Periods</p>
@@ -76,17 +87,32 @@
             <div id="selectionBar" class="selection-bar"></div>
             <div class="map-header">
               <div class="map-heading"><h3 id="mapTitle">All periods · Life paths</h3><span id="mapCount">SAMPLE</span></div>
-              <div class="map-status" id="mapStatus">Indicative coordinates · field-level verification in progress</div>
+              <div class="map-status" id="mapStatus" role="status">Indicative coordinates · field-level verification in progress</div>
             </div>
             <div class="map-stage">
-              <svg id="mapSvg" viewBox="0 0 900 560" role="img" aria-labelledby="mapTitle mapDesc">
+              <div class="map-tools">
+                <div id="mapFrames" role="group" aria-label="Map view">
+                  <button type="button" data-map-frame="east">East Asia</button>
+                  <button type="button" data-map-frame="world">World</button>
+                  <button type="button" data-map-frame="schematic">Schematic</button>
+                </div>
+                <form id="placeForm"><select id="placeSelect" aria-label="Choose a mapped place"></select><button type="submit" aria-controls="placeDetails">View</button></form>
+              </div>
+              <div class="map-canvas">
+              <svg id="mapSvg" viewBox="0 0 900 560" role="group" aria-labelledby="mapTitle" aria-describedby="mapDesc">
                 <desc id="mapDesc">Indicative birth, education, political activity, and appointment locations for political lives in modern China.</desc>
+                __REFERENCE_MAPS__
+                <g data-frame="schematic" data-height="560" aria-hidden="true">
                 <path class="landmass" d="M184 146 L248 99 L327 105 L377 133 L443 119 L501 143 L554 135 L625 158 L684 199 L731 243 L765 305 L752 363 L776 404 L728 429 L688 461 L625 448 L587 421 L535 429 L493 407 L449 391 L411 359 L372 344 L329 315 L294 281 L253 251 L210 224 L170 188 Z"></path>
                 <path class="landmass-echo" d="M202 138 L258 111 L329 115 L382 142 L443 130 L500 153 L549 147 L615 169 L672 208 L718 251 L748 308 L735 358 L759 394 L721 417 L685 446 L630 437 L591 407 L537 416 L497 394 L455 379 L419 348 L376 331 L339 303 L303 268 L263 239 L221 211 L185 181 Z"></path>
-                <text class="sea-label" x="770" y="285">东海</text><text class="sea-label" x="706" y="500">南海</text><text class="sea-label" x="154" y="116">西部边地</text>
+                </g>
                 <g id="routeLayer"></g><g id="placeLayer"></g><g id="labelLayer"></g>
               </svg>
-              <div class="map-annotation"><strong id="annotationTitle">Five overlapping eras, one field of view.</strong><span id="annotationText">Switch periods to watch political entities and life paths enter the same map.</span></div>
+              <span id="mapScale"></span><p id="mapEmpty" hidden></p>
+              <div id="localInset" hidden></div>
+              </div>
+              <div id="otherPlaces" hidden></div>
+              <div class="map-annotation"><strong id="annotationTitle">Five overlapping eras, one field of view.</strong><span id="mapCoverage"></span><span id="offIndexNote"></span><span id="annotationText">Switch periods to watch political entities and life paths enter the same map.</span></div>
               <div class="map-key" aria-label="Location legend"><div class="key-row"><span class="key-mark birth"></span>Birthplace</div><div class="key-row"><span class="key-mark education"></span>Education</div><div class="key-row"><span class="key-mark activity"></span>Political activity</div><div class="key-row"><span class="key-mark appointment"></span>Public office</div></div>
             </div>
             <div class="timeline">
@@ -94,10 +120,10 @@
               <div class="timeline-track" id="timelineTrack"></div>
 
             </div>
-            <section id="placeDetails" class="place-details" hidden aria-live="polite"></section>
+            <section id="placeDetails" class="place-details" hidden aria-labelledby="placeHeading"></section>
           </section>
 
-          <aside class="dossier" id="dossier" tabindex="-1" aria-live="polite"></aside>
+          <aside class="dossier" id="dossier" tabindex="-1"></aside>
         </div>
 
         <div class="discovery-strip" id="discovery">
@@ -111,8 +137,8 @@
 
         <div class="method-strip">
           <div class="method-item"><p class="eyebrow">02 / METHOD</p><h3>Follow lives across places.</h3><p>Profiles organize selected biographical locations into birth, education, political activity, and public office.</p></div>
-          <div class="method-item"><p class="eyebrow">03 / EVIDENCE</p><h3>Explore the evidence behind the map.</h3><p>Source links are provided for further reading. This display is a prototype; individual events and locations require verification.</p></div>
-          <div class="method-item"><p class="eyebrow">04 / STATUS</p><h3>v0 · Seed dataset</h3><p>The dataset will expand as biographies are verified and their events become searchable. Research findings will follow that verification.</p></div>
+          <div class="method-item"><p class="eyebrow">03 / EVIDENCE</p><h3>Explore the evidence behind the map.</h3><p>Source links are provided for further reading. Each event carries its own evidence limits.</p></div>
+          <div class="method-item"><p class="eyebrow">04 / STATUS</p><h3>Research edition</h3><p>Read the findings alongside the sample definition, source coverage and unresolved questions.</p></div>
         </div>
       </section>
       <section id="findings" class="research-view" hidden aria-label="Findings"></section>
@@ -120,7 +146,7 @@
     </main>
     <aside id="tourPanel" class="tour-panel" hidden role="region" aria-labelledby="tourTitle"></aside>
 
-    <footer><span>Power in Motion / 权力迁徙图 · Prototype v0.1</span><span>Digital humanities · history × geography × data visualization</span></footer>
+    <footer><span>Power in Motion / 权力迁徙图 · Research edition</span><span>Digital humanities · history × geography × data visualization</span></footer>
   </div>
 
   <script>__ATLAS_JS__

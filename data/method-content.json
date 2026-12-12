@@ -121,11 +121,11 @@
       "titleZh": "从历史事件到地图节点",
       "paragraphsEn": [
         "Birthplace, native or ancestral origin, education, a person’s documented presence, an office’s jurisdiction and an organizational affiliation are different relationships. Holding a provincial appointment does not establish continuous residence in one city. A birthplace is not inferred from native origin.",
-        "Historical place names are retained where available, with modern names used for orientation. Map positions are schematic layout points: they are not verified coordinates, surveyed borders or exact institutional addresses. An unmapped event can still be well supported by a source."
+        "Historical place names are retained where available, with modern names used for orientation. The schematic view preserves the atlas’s original layout. The geographic views show only sourced personal presence with an explicit city-level map position. A place reference gives orientation. It cannot establish an event’s precise address. An unmapped event can still be well supported by a source."
       ],
       "paragraphsZh": [
         "出生地、籍贯或祖籍、教育经历、本人到场、职务辖区与组织关联，是不同的地点关系。担任某省职务不能证明持续居住在某座城市；也不能由籍贯推定出生地。",
-        "资料允许时保留历史地名，并以现代名称帮助定位。地图节点用于示意排布，并非已核验经纬度、测绘边界或机构的精确地址。一条事件没有地图节点，并不代表其历史事实没有来源支持。"
+        "资料允许时保留历史地名，并以现代名称帮助定位。示意图沿用图谱原有的排布。地理图只标示有事件级来源、本人到场且已分配城市级地图位置的记录。地名参考点用于辨认方位，不能据此认定事件发生的确切地址。一条事件没有地图节点，并不代表其历史事实没有来源支持。"
       ],
       "bulletsEn": [],
       "bulletsZh": []

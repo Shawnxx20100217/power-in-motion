@@ -1,0 +1,1192 @@
+{
+  "checkedOn": "2026-12-12",
+  "references": {
+    "audit_zs_sun": {
+      "url": "https://www.zs.gov.cn/nlz/zjnl/nlgk/lsmr/content/post_1308324.html",
+      "events": {
+        "p_sun_yat_sen:full:birth": {
+          "en": "Opening profile, before the biography · Cuiheng village and birth date",
+          "zh": "“生平事迹”前的人物简介 · 翠亨村及出生日期"
+        },
+        "p_sun_yat_sen:full:honolulu-school": {
+          "en": "Biography, ¶2 · Hawaiʻi and the schools Sun attended",
+          "zh": "“生平事迹”第 2 段 · 赴檀香山及所就读的学校",
+          "text": "去檀香山投靠哥哥孙眉"
+        },
+        "p_sun_yat_sen:full:hongkong-school": {
+          "en": "Biography, ¶3 · Schooling in Hong Kong after his return in 1883",
+          "zh": "“生平事迹”第 3 段 · 1883 年归乡后赴香港读书"
+        },
+        "p_sun_yat_sen:full:medicine-guangzhou": {
+          "en": "Biography, ¶4 · Medical school in Guangzhou, dated relative to his marriage",
+          "zh": "“生平事迹”第 4 段 · 以婚后第二年记述入读广州南华医学堂"
+        },
+        "p_sun_yat_sen:full:medicine-hk": {
+          "en": "Biography, ¶5 · Transfer to medical school in Hong Kong in September 1887",
+          "zh": "“生平事迹”第 5 段 · 1887 年 9 月转入香港西医书院"
+        },
+        "p_sun_yat_sen:full:macau": {
+          "en": "Biography, ¶5 · Clinical work in Macao following graduation",
+          "zh": "“生平事迹”第 5 段 · 毕业后在澳门镜湖医院行医"
+        },
+        "p_sun_yat_sen:full:xingzhonghui": {
+          "en": "Biography, ¶7 · November 1894, founding of the Revive China Society",
+          "zh": "“生平事迹”第 7 段 · 1894 年 11 月抵檀香山后创立兴中会"
+        },
+        "p_sun_yat_sen:full:guangzhou-uprising": {
+          "en": "Biography, ¶7 · Preparations in Guangzhou near the end of the paragraph",
+          "zh": "“生平事迹”第 7 段 · 段末讲述亲赴广州筹备起义"
+        },
+        "p_sun_yat_sen:full:tongmenghui": {
+          "en": "Biography, ¶10 · The 1905 meeting in Tokyo",
+          "zh": "“生平事迹”第 10 段 · 1905 年在东京成立同盟会",
+          "text": "在东京成立“中国同盟会”"
+        },
+        "p_sun_yat_sen:full:president": {
+          "en": "Biography, ¶11 · The train to Nanjing and the inauguration on 1 January 1912",
+          "zh": "“生平事迹”第 11 段 · 1912 年 1 月 1 日乘车赴南京并在当晚就职",
+          "text": "前往南京就任"
+        },
+        "p_sun_yat_sen:full:resignation": {
+          "en": "Biography, ¶11 · Resignation on 1 April following the inauguration account",
+          "zh": "“生平事迹”第 11 段 · 就职叙述之后的 4 月 1 日辞职记载"
+        },
+        "p_sun_yat_sen:full:second-revolution": {
+          "en": "Biography, ¶11 · The Second Revolution and exile in Japan at the end of the paragraph",
+          "zh": "“生平事迹”第 11 段 · 段末讲述二次革命及再度流亡日本"
+        },
+        "p_sun_yat_sen:full:revolutionary-party": {
+          "en": "Biography, ¶12 · July 1914, founding of the Chinese Revolutionary Party",
+          "zh": "“生平事迹”第 12 段 · 1914 年 7 月在东京成立中华革命党"
+        },
+        "p_sun_yat_sen:full:protection": {
+          "en": "Biography, ¶12 · September 1917, formation of the military government in Guangzhou",
+          "zh": "“生平事迹”第 12 段 · 1917 年 9 月在广州组织军政府"
+        },
+        "p_sun_yat_sen:full:kmt": {
+          "en": "Biography, ¶14 · Party reorganization in October 1919",
+          "zh": "“生平事迹”第 14 段 · 1919 年 10 月的政党改组"
+        },
+        "p_sun_yat_sen:full:guangzhou-president": {
+          "en": "Biography, ¶14 · Presidential office in Guangzhou after the 1920 campaign",
+          "zh": "“生平事迹”第 14 段 · 广州军政府改组及总统府所在地"
+        },
+        "p_sun_yat_sen:full:generalissimo": {
+          "en": "Biography, ¶15 · The March proclamation and the headquarters in Guangzhou",
+          "zh": "“生平事迹”第 15 段 · 3 月 1 日及广州大元帅府所在地"
+        },
+        "p_sun_yat_sen:full:reorganization": {
+          "en": "Biography, ¶16 · The Guangzhou congress and the founding of Whampoa Military Academy",
+          "zh": "“生平事迹”第 16 段 · 广州的国民党一大及黄埔军校创办",
+          "text": "创办了黄埔军校"
+        },
+        "p_sun_yat_sen:full:north": {
+          "en": "Biography, ¶16 · The invitation to travel north in November",
+          "zh": "“生平事迹”第 16 段 · 11 月应邀北上"
+        },
+        "p_sun_yat_sen:full:death": {
+          "en": "Biography, ¶17 · Beijing, 12 March 1925",
+          "zh": "“生平事迹”第 17 段 · 1925 年 3 月 12 日于北京逝世"
+        }
+      }
+    },
+    "review_iolani_sun_history": {
+      "url": "https://www.iolani.org/school/history/dr-sun-yat-sen",
+      "events": {
+        "p_sun_yat_sen:full:honolulu-school": {
+          "en": "Opening profile · boarding school enrollment in 1879 and graduation in 1882",
+          "zh": "校史简介开头 · 1879 年入学与 1882 年毕业",
+          "text": "boarding student in 1879"
+        }
+      }
+    },
+    "full_lateqing_liyuanhong": {
+      "url": "https://wlt.hubei.gov.cn/bmdt/ztzl/zshb/201912/t20191226_1799588.shtml",
+      "events": {
+        "p_li_yuanhong:full:naval-school": {
+          "en": "Early life · 1883 entry into the naval school in Tianjin",
+          "zh": "生平开头 · 1883 年入天津的水师学堂",
+          "text": "考入天津北洋水师学堂"
+        },
+        "p_li_yuanhong:full:nanjing": {
+          "en": "After the 1894 shipwreck · the move to Nanjing has no separate date here",
+          "zh": "1894 年沉船记载后叙及南京，未为赴宁另注日期",
+          "text": "往南京投两江总督张之洞"
+        },
+        "p_li_yuanhong:full:japan": {
+          "en": "Early career · three military study visits from 1898 to 1901",
+          "zh": "早期履历 · 1898 至 1901 年三次赴日考察",
+          "text": "3次赴日本考察军事"
+        },
+        "p_li_yuanhong:full:beijing": {
+          "en": "Account of 1913 · compulsory travel to Beijing and confinement at Yingtai",
+          "zh": "1913 年条 · 被迫赴京及在瀛台遭软禁",
+          "text": "被袁软禁于瀛台"
+        }
+      }
+    },
+    "full_lateqing_duan": {
+      "url": "https://www.weihai.gov.cn/art/2019/12/25/art_58903_3535861.html",
+      "events": {
+        "p_duan_qirui:full:germany": {
+          "en": "The 1889 selection and the next paragraph on training in Berlin",
+          "zh": "1889 年选派记载及下段在柏林的学习经历",
+          "text": "德国柏林陆军学院"
+        }
+      }
+    },
+    "audit_cks_en": {
+      "url": "https://www.cksmh.gov.tw/EN/cp.aspx?n=6477",
+      "events": {
+        "p_chiang_kaishek:full:tokyo": {
+          "en": "Early years · military training in Tokyo, 1908–1910",
+          "zh": "早年经历 · 1908 至 1910 年在东京受训",
+          "text": "Tokyo Shinbu Gakkō"
+        },
+        "p_chiang_kaishek:full:whampoa": {
+          "en": "Whampoa Military Academy · the first commandant",
+          "zh": "黄埔军校段 · 首任校长",
+          "text": "Chiang served as first commandant"
+        },
+        "p_chiang_kaishek:full:president": {
+          "en": "Inauguration photograph · the caption dates the ceremony to 20 May 1948",
+          "zh": "就职照片图注 · 典礼日期为 1948 年 5 月 20 日",
+          "text": "May 20,1948"
+        }
+      }
+    },
+    "cks_memorial": {
+      "url": "https://www.cksmh.gov.tw/en/cp.aspx?n=6412",
+      "events": {
+        "p_chiang_kaishek:full:tokyo": {
+          "en": "Japanese exhibition text · Shinbu school, 1908–1910",
+          "zh": "日文展览说明 · 1908 至 1910 年东京振武学校",
+          "text": "東京振武学校に学びました"
+        },
+        "p_chiang_kaishek:full:whampoa": {
+          "en": "Japanese exhibition text · opening of Whampoa Military Academy",
+          "zh": "日文展览说明 · 黄埔军校创办段",
+          "text": "黄埔陸軍軍官学校の開設"
+        }
+      }
+    },
+    "full_republic_wang_archive": {
+      "url": "https://ahonline.drnh.gov.tw/docs/zong/118.pdf",
+      "events": {
+        "p_wang_jingwei:full:education": {
+          "en": "Printed p. 447 · opening biography records graduation from Hosei University without a year",
+          "zh": "印刷页 447 · “壹、小傳”开头记载毕业于日本法政大学，未注明年份",
+          "pdfPage": 1
+        },
+        "p_wang_jingwei:full:nanjing": {
+          "en": "Printed p. 447 · March 1940, near the end of the short biography",
+          "zh": "印刷页 447 · “壹、小傳”末段，1940 年 3 月在南京另组政府",
+          "pdfPage": 1
+        }
+      }
+    },
+    "full_republic_hu_library": {
+      "url": "https://edata.nlpi.edu.tw/CNH/Personage/personageyear.aspx?ID=0000021",
+      "events": {
+        "p_hu_hanmin:full:study": {
+          "en": "1902 chronology · the entry on training in Tokyo",
+          "zh": "年表 1902 年 · 同年赴东京师范学习的条目",
+          "text": "東京弘文學院師科學習"
+        }
+      }
+    },
+    "full_republic_songj_mod": {
+      "url": "https://www.mod.gov.cn/gfbw/zt/gfbwzt/2018_213791/mhyxlsp/4810074.html",
+      "events": {
+        "p_song_jiaoren:full:japan": {
+          "en": "Paragraph on the founding of Huaxinghui · arrival in Japan that November",
+          "zh": "华兴会成立一段 · 同年 11 月抵日求学",
+          "text": "宋教仁抵达日本"
+        }
+      },
+      "furtherReading": {
+        "url": "https://www.mod.gov.cn/2018gfbztlbmb/2018-04/21/content_4810074.htm",
+        "title": "为国捐躯宋教仁 · 国防部"
+      }
+    },
+    "full_republic_songq_foundation": {
+      "url": "https://www.sclf.org/sqljng/spjj/200911/t20091101_6414.htm",
+      "events": {
+        "p_song_qingling:full:study": {
+          "en": "Schooling in the United States · the year after moving to Tennessee",
+          "zh": "赴美求学段 · 到田纳西州次年入读梅肯的学院",
+          "text": "威斯里安女子学院文学系"
+        },
+        "p_song_qingling:full:graduate": {
+          "en": "Education · graduation and degree in 1913",
+          "zh": "求学段 · 1913 年大学毕业与学位",
+          "text": "获文学学士学位"
+        }
+      }
+    },
+    "full_republic_chen_party": {
+      "url": "https://www.dswxyjy.org.cn/n/2012/0926/c244516-19117515.html",
+      "events": {
+        "p_chen_duxiu:full:japan": {
+          "en": "Opening biography · Tokyo studies in 1901",
+          "zh": "生平开头 · 1901 年在东京学习",
+          "text": "入東京高等師范學校學習"
+        },
+        "p_chen_duxiu:full:pku": {
+          "en": "Early 1917 appointment at Peking University. The passage gives no month.",
+          "zh": "1917 年初受聘北大，未细到月份",
+          "text": "1917年初被聘為北京大學文科學長"
+        }
+      },
+      "furtherReading": {
+        "url": "https://www.dswxyjy.org.cn/BIG5/n/2013/0129/c244520-20360051.html",
+        "title": "陳獨秀（1879–1942）· 党史和文献研究院"
+      }
+    },
+    "full_republic_lid_ccdi": {
+      "url": "https://xxgk.zmdsjw.gov.cn/sitesources/zmdjw/page_pc/lzyw/xwtt/articleb2e6c856a4d547029ebd68df9139683f.html",
+      "events": {
+        "p_li_dazhao:full:waseda": {
+          "en": "Japan after graduation in 1913 · Waseda University",
+          "zh": "1913 年毕业后赴日，接着提及早稻田大学",
+          "text": "在东京早稻田大学"
+        },
+        "p_li_dazhao:full:tianjin": {
+          "en": "The paragraph on graduation in 1913, before study in Japan",
+          "zh": "1913 年赴日前的北洋法政学校毕业记录",
+          "text": "1913年北洋法政学校毕业后"
+        }
+      }
+    },
+    "seed_aw002": {
+      "url": "https://www.fmprc.gov.cn/web/ziliao_674904/wjrw_674925/2166_674931/200805/t20080509_9880973.shtml",
+      "events": {
+        "p_zhou_enlai:full:02": {
+          "en": "Opening biography · graduation in Tianjin",
+          "zh": "生平开头 · 天津南开学校毕业",
+          "text": "在天津南开学校毕业"
+        },
+        "p_zhou_enlai:full:03": {
+          "en": "Opening biography · both countries are named without precise dates",
+          "zh": "生平开头 · 列出日本、法国，未分别注明年份",
+          "text": "后赴日本和法国求学"
+        },
+        "p_zhou_enlai:full:05": {
+          "en": "After the 1924 return to China · political department role",
+          "zh": "1924 年回国后任职一段 · 黄埔军校政治部",
+          "text": "曾任黄埔军校政治部主任"
+        }
+      }
+    },
+    "review_nankai_zhou_school_report": {
+      "url": "https://news.nankai.edu.cn/ztbd/system/2016/01/07/000264084.shtml",
+      "events": {
+        "p_zhou_enlai:full:02": {
+          "en": "Opening report · graduation from Nankai Middle School in June 1917",
+          "zh": "报告开头 · 1917 年 6 月从南开中学毕业",
+          "text": "1917年6月在南开中学毕业"
+        },
+        "p_zhou_enlai:full:03": {
+          "en": "Opening report · Japan after graduation and France in 1920",
+          "zh": "报告开头 · 毕业后赴日本及 1920 年赴法国",
+          "text": "1920年即去法国留学"
+        }
+      }
+    },
+    "seed_aw003": {
+      "url": "https://cpc.people.com.cn/GB/64162/126778/126780/7489937.html",
+      "events": {
+        "p_zhu_de:full:06": {
+          "en": "Years in Europe · Göttingen in 1924",
+          "zh": "旅欧经历 · 1924 年在哥廷根学习",
+          "text": "哥廷根市格奥尔格"
+        },
+        "p_zhu_de:full:07": {
+          "en": "July 1925 · departure for Moscow",
+          "zh": "1925 年 7 月赴莫斯科",
+          "text": "7月赴苏联莫斯科"
+        }
+      }
+    },
+    "full_prc_ye": {
+      "url": "https://www.zlb.gov.cn/2021-06/16/c_1211203544.htm",
+      "events": {
+        "p_ye_ting:full:06": {
+          "en": "Moscow training in 1924 and the account of party membership",
+          "zh": "1924 年段 · 莫斯科学习与入党经过",
+          "text": "莫斯科东方大学和红军学校"
+        },
+        "p_ye_ting:full:10": {
+          "en": "December 1927 · the Guangzhou Uprising",
+          "zh": "1927 年 12 月 · 广州起义",
+          "text": "一起领导了广州起义"
+        }
+      }
+    },
+    "full_prc_ye_jianying": {
+      "url": "https://cpc.people.com.cn/daohang/n/2013/0225/c357210-20593623.html",
+      "events": {
+        "p_ye_jianying:full:04": {
+          "en": "The 1928 entry after the Guangzhou Uprising",
+          "zh": "广州起义记载后的 1928 年求学经历",
+          "text": "１９２８年赴莫斯科学习"
+        },
+        "p_ye_jianying:full:03": {
+          "en": "December 1927 · the training regiment in Guangzhou",
+          "zh": "1927 年 12 月 · 率教导团参加广州起义",
+          "text": "教导团参加广州起义"
+        },
+        "p_ye_jianying:full:07": {
+          "en": "1946 assignment in Beiping at the Executive Headquarters",
+          "zh": "1946 年条 · 在北平军事调处执行部任职",
+          "text": "北平军事调处执行部中共首席代表"
+        }
+      }
+    },
+    "review_locpg_ye_jianying_moscow": {
+      "url": "https://www.locpg.gov.cn/jsdt/2021-07/15/c_1211240505.htm",
+      "events": {
+        "p_ye_jianying:full:04": {
+          "en": "Autumn 1928 · Moscow arrival and enrollment",
+          "zh": "1928 年秋 · 抵达莫斯科后入学",
+          "text": "到达莫斯科，进入中国劳动者共产主义大学"
+        }
+      }
+    },
+    "full_republic_he_library": {
+      "url": "https://edata.nlpi.edu.tw/CNH/Personage/personage.aspx?ID=0000003",
+      "events": {
+        "p_he_yingqin:full:japan": {
+          "en": "Biography · the 1908 departure and schools in Tokyo",
+          "zh": "人物简介 · 1908 年赴日与东京就学",
+          "text": "1908年赴日本"
+        },
+        "p_he_yingqin:full:graduate": {
+          "en": "Biography · return following graduation in 1916",
+          "zh": "人物简介 · 1916 年毕业返国",
+          "text": "1916年畢業返國"
+        },
+        "p_he_yingqin:full:whampoa": {
+          "en": "Biography · the 1924 list of posts in Guangzhou",
+          "zh": "人物简介 · 1924 年在广州的职务",
+          "text": "黃埔陸軍軍官學校總教官"
+        }
+      }
+    },
+    "full_republic_zhou_nlc": {
+      "url": "https://memory.nlc.cn/topic/resource/215",
+      "events": {
+        "p_zhou_baozhong:full:sovietstudy": {
+          "en": "Late 1928 · study in the Soviet Union",
+          "zh": "1928 年底赴苏联学习",
+          "text": "1928年底赴苏联"
+        }
+      }
+    },
+    "full_republic_zhou_party": {
+      "url": "https://fuwu.12371.cn/2012/07/17/ARTI1342491672149358.shtml",
+      "events": {
+        "p_zhou_baozhong:full:sovietstudy": {
+          "en": "1928 · dispatch to Moscow",
+          "zh": "1928 年被派赴莫斯科",
+          "text": "1928年受中共中央派遣赴苏联莫斯科"
+        }
+      }
+    },
+    "full_prc_liu_edu": {
+      "url": "https://www.bjwmb.gov.cn/kz2025/yxsj/10100300.html",
+      "events": {
+        "p_liu_shaoqi:full:02": {
+          "en": "Early life · Moscow study in 1921",
+          "zh": "早期经历 · 1921 年在莫斯科学习",
+          "text": "莫斯科东方劳动者共产主义大学"
+        }
+      }
+    },
+    "full_prc_nie": {
+      "url": "https://cpc.people.com.cn/daohang/n/2013/0225/c357210-20593527.html",
+      "events": {
+        "p_nie_rongzhen:full:04": {
+          "en": "1924 · study in the Soviet Union",
+          "zh": "1924 年赴苏联学习",
+          "text": "１９２４年到苏联学习"
+        },
+        "p_nie_rongzhen:full:05": {
+          "en": "Return in September of the following year · posts at Whampoa",
+          "zh": "次年 9 月回国及黄埔军校任职",
+          "text": "黄埔军校秘书兼政治教官"
+        }
+      }
+    },
+    "full_prc_supp_nie_arrival": {
+      "url": "https://cpc.people.com.cn/GB/67481/71472/4844025.html",
+      "events": {
+        "p_nie_rongzhen:supp:marseille": {
+          "en": "1920 chronology · 14 January arrival in Marseille",
+          "zh": "年表 1920 年 · 1 月 14 日抵达马赛港",
+          "text": "到达法国马赛港"
+        }
+      }
+    },
+    "moe_deng_bio": {
+      "url": "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s3579/moe_90/tnull_2554.html",
+      "events": {
+        "p_deng_xiaoping:full:05": {
+          "en": "January 1926 · the first two weeks of study in Moscow",
+          "zh": "1926 年 1 月 · 抵达莫斯科后最初两周的学习",
+          "text": "邓小平等人抵达莫斯科"
+        }
+      },
+      "furtherReading": {
+        "url": "https://cpc.people.com.cn/n1/2023/0704/c69113-40027197.html",
+        "title": "邓小平留苏学习述论 · 邓小平纪念网"
+      }
+    },
+    "review_deng_french_years_1988": {
+      "url": "https://www.persee.fr/doc/xxs_0294-1759_1988_num_20_1_2793?pageId=T1_19",
+      "events": {
+        "p_deng_xiaoping:full:03": {
+          "en": "French account of the crossing · September departure and October arrival. The atlas uses the year only.",
+          "zh": "法文航程叙述 · 9 月出发、10 月抵达。图谱仅采用年份。",
+          "text": "Le 11 septembre 1920"
+        }
+      }
+    },
+    "full_prc_jiang_notice": {
+      "url": "https://www.cac.gov.cn/2022-11/30/c_1671442612381476.htm",
+      "events": {
+        "p_jiang_zemin:full:06": {
+          "en": "1955 · internship at the Moscow automobile plant",
+          "zh": "1955 年 · 在莫斯科汽车厂实习",
+          "text": "莫斯科斯大林汽车制造厂实习"
+        }
+      }
+    },
+    "full_twhkmo_lee_ntu": {
+      "url": "https://www.agec.ntu.edu.tw/en/alumni_s/alumni2?locale=zh_tw",
+      "events": {
+        "p_lee_teng_hui:full:kyoto": {
+          "en": "Education · Kyoto enrollment in October 1943",
+          "zh": "求学经历 · 1943 年 10 月入读京都帝国大学",
+          "text": "進入日本京都帝國大學"
+        },
+        "p_lee_teng_hui:full:iowa": {
+          "en": "First U.S. scholarship · Iowa State and the 1953 degree",
+          "zh": "首次赴美获奖学金段 · 爱荷华州立大学与 1953 年学位",
+          "text": "到愛荷華州立大學"
+        }
+      }
+    },
+    "cornell_lee_2020": {
+      "url": "https://news.cornell.edu/stories/2020/07/lee-teng-hui-phd-68-former-taiwan-president-dies-97",
+      "events": {
+        "p_lee_teng_hui:event:cornell-study": {
+          "en": "Retrospective · years at Cornell, 1965–1968",
+          "zh": "回顾求学经历段 · 1965 至 1968 年在康奈尔",
+          "text": "years at Cornell from 1965 to 1968"
+        }
+      }
+    },
+    "cornell_tsai_2016": {
+      "url": "https://news.cornell.edu/stories/2016/01/taiwan-elects-its-second-cornell-alumnus-president",
+      "events": {
+        "p_tsai_ing_wen:event:cornell-degree": {
+          "en": "Photo caption and opening sentence · law degree, class of 1980",
+          "zh": "照片说明及首句 · 1980 届法学硕士",
+          "text": "Tsai Ing-wen, LL.M."
+        }
+      }
+    },
+    "expansion_url_009_01": {
+      "url": "https://english.president.gov.tw/Page/646",
+      "events": {
+        "p_tsai_ing_wen:event:cornell-degree": {
+          "en": "Education paragraph · Cornell law degree, without an award year here",
+          "zh": "教育经历段 · 康奈尔法学硕士，未注明授予年份",
+          "text": "Master of Laws degree"
+        },
+        "p_tsai_ing_wen:event:lse-degree": {
+          "en": "Education paragraph · law doctorate, without an award year here",
+          "zh": "教育经历段 · 法学博士，未注明授予年份",
+          "text": "Ph.D. in Law"
+        }
+      }
+    },
+    "lse_tsai_degree_2019": {
+      "url": "https://www.lse.ac.uk/news/latest-news-from-lse/j-october-2019/lse-statement-on-phd-of-dr-tsai-ing-wen",
+      "events": {
+        "p_tsai_ing_wen:event:lse-degree": {
+          "en": "Opening statement · award of a law doctorate in 1984",
+          "zh": "声明开头 · 1984 年获法学博士学位",
+          "text": "awarded a PhD in Law in 1984"
+        }
+      }
+    },
+    "full_twhkmo_chiang": {
+      "url": "https://english.president.gov.tw/Page/85",
+      "events": {
+        "p_chiang_ching_kuo:full:moscow": {
+          "en": "1927 timeline entry · graduation in Moscow",
+          "zh": "年表 1927 年 · 在莫斯科毕业",
+          "text": "Graduates from Moscow Sun Yat-sen University"
+        }
+      }
+    },
+    "expansion_url_010_01": {
+      "url": "https://www.ceo.gov.hk/archive/97-05/cinrig.htm",
+      "events": {
+        "p_tung_chee_hwa:event:liverpool-degree": {
+          "en": "Opening biography · University of Liverpool degree in 1960",
+          "zh": "简介开头 · 1960 年在利物浦大学取得学位",
+          "text": "取得海事工程理學士學位"
+        }
+      }
+    },
+    "full_twhkmo_leung": {
+      "url": "https://www.cppcc.gov.cn/zxww/2018/03/14/ARTI1521039821512535.shtml",
+      "events": {
+        "p_leung_chun_ying:full:bristol": {
+          "en": "1974–1977 entry · Bristol Polytechnic and award of the degree",
+          "zh": "简历 1974 至 1977 年条 · 布里斯托理工学院及所获学位",
+          "text": "英国布里斯托理工学院学习"
+        }
+      }
+    },
+    "expansion_url_011_01": {
+      "url": "https://www.mfa.gov.cn/ziliao_674904/zcwj_674915/200011/t20001107_9868774.shtml",
+      "events": {
+        "p_edmund_ho:event:canada-study": {
+          "en": "Opening paragraph · departure for study in Canada in 1969",
+          "zh": "首段 · 1969 年赴加拿大留学",
+          "text": "1969年留学加拿大"
+        },
+        "p_edmund_ho:event:york-degree": {
+          "en": "Opening paragraph · graduation from York University in 1978",
+          "zh": "首段 · 1978 年毕业于约克大学",
+          "text": "加拿大多伦多约克大学工商管理系毕业"
+        }
+      }
+    },
+    "full_republic_cai_natural": {
+      "url": "https://zrzyt.hunan.gov.cn/zrzyt/renwu/202103/t20210329_15075726.html",
+      "events": {
+        "p_cai_e:full:japan": {
+          "en": "Early career · military academy graduation in 1904",
+          "zh": "早期履历 · 1904 年从日本陆军士官学校毕业",
+          "text": "毕业于日本陆军士官学校"
+        }
+      }
+    },
+    "full_republic_zuo_history": {
+      "url": "https://www.dswxyjy.org.cn/n1/2020/1028/c434073-31909033.html",
+      "events": {
+        "p_zuo_quan:full:soviet": {
+          "en": "1925 biography · December departure and subsequent training",
+          "zh": "1925 年段 · 12 月赴莫斯科及后续深造",
+          "text": "同年12月赴莫斯科中山大学学习"
+        }
+      }
+    },
+    "full_lateqing_kang": {
+      "url": "https://www.beijinglu.yuexiu.gov.cn/bjl/pc_bjl/lydl_bjl/ls_bjl/gfrw_bjl/20181120/detail-210003.shtml",
+      "events": {
+        "p_kang_youwei:full:petition": {
+          "en": "1888 · petition while in the capital for examinations",
+          "zh": "1888 年入京应试及上书",
+          "text": "入京应试时"
+        },
+        "p_kang_youwei:full:academy": {
+          "en": "Between the 1888 and 1895 accounts · the school and its later name",
+          "zh": "1888 年和 1895 年记载之间 · 讲学与学舍更名",
+          "text": "迁址后易名万木草堂"
+        },
+        "p_kang_youwei:full:petition1895": {
+          "en": "1895 · petition and organization of the Qiangxue Society",
+          "zh": "1895 年段 · 公车上书与强学会",
+          "text": "在京组织强学会"
+        },
+        "p_kang_youwei:full:reform": {
+          "en": "1898 · imperial audience and reform duties",
+          "zh": "1898 年段 · 获召见及参与变法",
+          "text": "曾召见并命其在总理衙门"
+        }
+      }
+    },
+    "roc_founding": {
+      "url": "https://www.ey.gov.tw/state/62879155A536D543/bf75db05-30af-4c3a-bdda-3fe32e3f8e5a",
+      "events": {
+        "p_sun_yat_sen:full:president": {
+          "en": "Founding of the republic · the oath on 1 January 1912",
+          "zh": "民国肇建一段 · 1912 年 1 月 1 日宣誓就职",
+          "text": "孫中山宣誓就職"
+        }
+      }
+    },
+    "full_republic_li_library": {
+      "url": "https://edata.nlpi.edu.tw/CNH/Personage/personage.aspx?ID=0000016",
+      "events": {
+        "p_li_zongren:full:nanjing": {
+          "en": "Chronology · 25 February 1949 return to Nanjing",
+          "zh": "年表 1949 年 2 月 25 日 · 返回南京",
+          "text": "李宗仁返回南京，立即準備"
+        }
+      }
+    },
+    "expansion_url_002_03": {
+      "url": "https://www.bjtzb.gov.cn/wwwroot/sdtyzx/publish/article/40/8015.shtml",
+      "events": {
+        "p_li_zongren:full:return": {
+          "en": "Account of arriving at Guangzhou’s Baiyun Airport on 18 July 1965",
+          "zh": "回忆文章 · 1965 年 7 月 18 日抵广州白云机场",
+          "text": "同李宗仁夫妇飞抵广州白云机场"
+        }
+      },
+      "furtherReading": {
+        "url": "https://zhouenlai.people.com.cn/n1/2020/0921/c409117-31869478.html",
+        "title": "为争取李宗仁归国，周总理做了大量的工作 · 周恩来纪念网"
+      },
+      "title": "李宗仁 · bjtzb.gov.cn"
+    },
+    "review_pku_chen_history": {
+      "url": "https://www.pku.edu.cn/detail/905.html",
+      "events": {
+        "p_chen_duxiu:full:pku": {
+          "en": "Faculty appointments under Cai Yuanpei · role and year, without a month here",
+          "zh": "蔡元培延揽师资段及 1917 年受聘记载，未细到月份",
+          "text": "陈独秀任文科学长"
+        }
+      }
+    },
+    "expansion_url_006_01": {
+      "url": "https://cpc.people.com.cn/GB/64162/4507364.html",
+      "events": {
+        "p_chen_duxiu:full:guangzhou": {
+          "en": "Guangzhou paragraph · reorganization of the local group",
+          "zh": "广州一段 · 早期组织的重新组建",
+          "text": "重新组建广州共产党早期组织"
+        },
+        "p_li_dazhao:full:beijing": {
+          "en": "October 1920 · leadership of the Beijing group",
+          "zh": "1920 年 10 月 · 北京早期组织负责人",
+          "text": "李大钊为负责人"
+        }
+      },
+      "title": "共产主义小组的建立与中国共产党的成立 · 中国共产党新闻网"
+    },
+    "full_republic_he_taipei": {
+      "url": "https://www-ws.gov.taipei/Download.ashx?icon=.pdf&n=5Lit5q2j5Y2A6KqMLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMzE4L3JlbGZpbGUvMC8xMzM5OC8xMWM3ZmViYS1iNGJlLTRlNTMtOTc3MS02ZmEzNmFjOGJiMDIucGRm",
+      "events": {
+        "p_he_yingqin:full:whampoa": {
+          "en": "Printed p. 204 · He Yingqin, subsection 2 on the National Revolutionary Army",
+          "zh": "印刷页 204 · “何應欽”之“（二）參加國民革命軍”",
+          "pdfPage": 212
+        }
+      }
+    },
+    "full_republic_he_surrender": {
+      "url": "https://www.mjib.gov.tw/FileUploads/eBooks/e02260f0b33844b7ba9e84f03b155505/Book_file/5ececc3dc35447a3977da8a69075330a.pdf",
+      "events": {
+        "p_he_yingqin:full:surrender": {
+          "en": "Printed p. 28 · the 9 September ceremony in Nanjing",
+          "zh": "印刷页 28 · 9 月 9 日南京受降仪式",
+          "pdfPage": 31
+        }
+      }
+    },
+    "full_lateqing_liang": {
+      "url": "https://www.xinhui.gov.cn/zlxh/lsrw/xhmr/content/post_3307422.html",
+      "events": {
+        "p_liang_qichao:full:kang-student": {
+          "en": "Return to Guangzhou · autumn studies with Kang Youwei",
+          "zh": "返广州求学段 · 秋季拜康有为为师",
+          "text": "拜康有为为师"
+        },
+        "p_liang_qichao:full:petitions": {
+          "en": "1895 · reform petition and the Qiangxue Society",
+          "zh": "1895 年段 · 上书及组织强学会",
+          "text": "助康有为组织“强学会”"
+        },
+        "p_liang_qichao:full:reform": {
+          "en": "1898 reform · work on memorials to the throne",
+          "zh": "戊戌变法段 · 协助拟撰奏章",
+          "text": "参与改革政事"
+        }
+      }
+    },
+    "full_lateqing_liangtsinghua": {
+      "url": "https://www.tacl.tsinghua.edu.cn/info/1082/1222.htm",
+      "events": {
+        "p_liang_qichao:full:tsinghua": {
+          "en": "Liang Qichao section · Wu Mi’s invitation and the 1925 appointment",
+          "zh": "梁启超小传 · 1925 年应吴宓邀请受聘为导师",
+          "text": "应吴宓邀请，聘任清华国学院导师"
+        }
+      }
+    },
+    "review_nankai_liang_history": {
+      "url": "https://history.nankai.edu.cn/2019/0911/c16034a202501/page.htm",
+      "events": {
+        "p_liang_qichao:full:tsinghua": {
+          "en": "Closing paragraph · describes teaching after 1925, without an appointment date",
+          "zh": "末段 · 提及 1925 年后任教，未注明具体受聘时间",
+          "text": "1925年后，梁启超就任清华学校教授"
+        }
+      }
+    },
+    "full_lateqing_wulife": {
+      "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737800.html",
+      "events": {
+        "p_wu_peifu:full:academy": {
+          "en": "Early service · enrollment at Baoding in 1902",
+          "zh": "早期从军经历 · 1902 年入保定陆军速成学堂",
+          "text": "1902年入保定陆军速成学堂"
+        }
+      }
+    },
+    "full_lateqing_wu": {
+      "url": "https://www.dpm.org.cn/lemmas/245523.html",
+      "events": {
+        "p_wu_peifu:full:beiping": {
+          "en": "Closing lines · residence in Beiping after the September 18 Incident",
+          "zh": "生平末段 · 九一八事变后寓居北平",
+          "text": "蛰居北平"
+        }
+      },
+      "furtherReading": {
+        "url": "https://www.dpm.org.cn/lemmas/245439.html",
+        "title": "吴佩孚 · 故宫博物院"
+      }
+    },
+    "full_republic_songq_cppcc": {
+      "url": "https://www.cppcc.gov.cn/2011/09/28/ARTI1317197421328349.shtml",
+      "events": {
+        "p_song_qingling:full:cppcc": {
+          "en": "September 1949 · the first CPPCC plenary in Beiping and election",
+          "zh": "1949 年 9 月条 · 在北平参加政协全体会议及当选",
+          "text": "在北平参加中国人民政治协商会议"
+        }
+      },
+      "furtherReading": {
+        "url": "https://www.cppcc.gov.cn/2011/06/27/ARTI1309159173171135.shtml",
+        "title": "宋庆龄 · 全国政协"
+      }
+    },
+    "full_republic_zhangx_library": {
+      "url": "https://edata.nlpi.edu.tw/CNH/Personage/personage.aspx?ID=0000031",
+      "events": {
+        "p_zhang_xueliang:full:study": {
+          "en": "The year after the 1918 entry · artillery studies",
+          "zh": "1918 年记载的次年 · 入讲武堂炮兵科学习",
+          "text": "次年入東三省陸軍講武堂"
+        },
+        "p_zhang_xueliang:full:beiping": {
+          "en": "Second Zhili–Fengtian War · the biography uses the place name Beiping",
+          "zh": "第二次直奉战争段 · 该传记使用“北平”一名",
+          "text": "第三軍軍長，攻入北平"
+        },
+        "p_zhang_xueliang:full:mukden": {
+          "en": "September 18 Incident · the biography locates Zhang in Beiping and notes a different attribution of the order.",
+          "zh": "九一八事变段 · 记载张在北平养病，也列出命令归属的另一说法。",
+          "text": "張學良正在北平養病"
+        }
+      }
+    },
+    "full_republic_lid_tba": {
+      "url": "https://www.tba.gov.cn/slbthlyglj/dsxxjysflrw/content/8d80a4bb-d247-4f14-bcd8-517c89ce6b98.html",
+      "events": {
+        "p_li_dazhao:full:arrest": {
+          "en": "Account of arrest in Beijing on 6 April 1927",
+          "zh": "1927 年 4 月 6 日在北京被捕一段",
+          "text": "李大钊在北京被捕入狱"
+        }
+      }
+    },
+    "full_prc_mao_bio": {
+      "url": "https://cpc.people.com.cn/daohang/n/2013/0227/c357212-20620790.html",
+      "events": {
+        "p_mao_zedong:full:02": {
+          "en": "Schooling during 1914–1918 at Hunan First Normal",
+          "zh": "1914 至 1918 年 · 湖南第一师范学校求学",
+          "text": "在湖南第一师范学校求学"
+        }
+      }
+    },
+    "full_prc_mao": {
+      "url": "https://cpc.people.com.cn/GB/143527/143544/10536428.html",
+      "events": {
+        "p_mao_zedong:full:17": {
+          "en": "February 1972 · meeting with Nixon in Beijing",
+          "zh": "1972 年 2 月 · 在北京会见尼克松",
+          "text": "在北京中南海会见美国总统尼克松"
+        }
+      }
+    },
+    "full_prc_liu": {
+      "url": "https://cpc.people.com.cn/GB/143527/147174/10536454.html",
+      "events": {
+        "p_liu_shaoqi:full:04": {
+          "en": "Late February 1926 · acting union chair in Guangzhou",
+          "zh": "1926 年 2 月下旬 · 在广州代理总工会委员长",
+          "text": "在广州代理中华全国总工会委员长"
+        }
+      }
+    },
+    "full_prc_li_keqiang": {
+      "url": "https://www.cac.gov.cn/2023-11/02/c_1700583696696685.htm",
+      "events": {
+        "p_li_keqiang:full:02": {
+          "en": "Early schooling in Hefei · 1962–1974",
+          "zh": "早年在合肥求学 · 1962 至 1974 年",
+          "text": "合肥市南门小学、第八中学"
+        },
+        "p_li_keqiang:full:05": {
+          "en": "February 1982 onward · university Youth League position",
+          "zh": "1982 年 2 月起 · 北京大学团委职务",
+          "text": "北京大学团委书记"
+        },
+        "p_li_keqiang:full:04": {
+          "en": "University studies · law at Peking University from 1978 to 1982",
+          "zh": "大学经历 · 1978 至 1982 年在北京大学法律系学习",
+          "text": "在北京大学法律系学习"
+        }
+      }
+    },
+    "full_prc_leaders2017": {
+      "url": "https://www.sport.gov.cn/n10503/c830734/content.html",
+      "events": {
+        "p_li_qiang:full:04": {
+          "en": "1978–1982 · agricultural machinery program at the Ningbo branch",
+          "zh": "简历 1978 至 1982 年条 · 宁波分校农机系",
+          "text": "浙江农业大学宁波分校农机系"
+        },
+        "p_xi_jinping:full:03": {
+          "en": "1975–1979 entry · chemical engineering at Tsinghua",
+          "zh": "1975 至 1979 年条 · 在清华大学化工系学习",
+          "text": "清华大学化工系基本有机合成专业学习"
+        }
+      }
+    },
+    "full_prc_li_qiang_2023": {
+      "url": "https://www.cac.gov.cn/2023-03/12/c_1680256719146467.htm",
+      "events": {
+        "p_li_qiang:full:14": {
+          "en": "Lead paragraph · appointment by presidential order",
+          "zh": "导语 · 根据大会决定签署主席令任命总理",
+          "text": "任命李强为国务院总理"
+        }
+      }
+    },
+    "full_lateqing_zuo": {
+      "url": "https://css.hunan.gov.cn/tslm/hxws/gywc/201609/t20160905_3253837.html",
+      "events": {
+        "p_zuo_zongtang:full:beijing": {
+          "en": "February 1881 · arrival in the capital and appointment to the Grand Council",
+          "zh": "1881 年 2 月 · 入京及任军机大臣",
+          "text": "入京任军机大臣和总理衙门大臣"
+        }
+      }
+    },
+    "full_lateqing_zhangedu": {
+      "url": "https://pedia.cloud.edu.tw/Entry/Detail/?search=%E6%B9%96%E5%BB%A3&title=%E5%BC%B5%E4%B9%8B%E6%B4%9E",
+      "events": {
+        "p_zhang_zhidong:full:beijing": {
+          "en": "Longer dictionary entry · return to Beijing in Guangxu 33 (1907)",
+          "zh": "较长的人名释义 · 光绪三十三年返京任职",
+          "text": "返北京任軍機大臣，管理學部事務"
+        }
+      }
+    },
+    "full_lateqing_cixi": {
+      "url": "https://www.dpm.org.cn/court/figure/102753.html",
+      "events": {
+        "p_cixi:full:palace": {
+          "en": "Opening profile · the 1852 entry into the palace",
+          "zh": "人物传记开头 · 咸丰二年五月入宫",
+          "text": "封兰贵人，居储秀宫"
+        },
+        "p_cixi:full:coup1861": {
+          "en": "1861 coup · the two empress dowagers begin their regency",
+          "zh": "1861 年政变段 · 两宫太后开始垂帘听政",
+          "text": "慈安、慈禧开始垂帘听政"
+        },
+        "p_cixi:full:return": {
+          "en": "Return to Beijing after the Boxer Protocol. No precise date in the passage.",
+          "zh": "《辛丑条约》签订后回京，未注明具体日期",
+          "text": "《辛丑条约》签订后回到北京"
+        }
+      }
+    },
+    "full_lateqing_guangxudate": {
+      "url": "https://legalinfo.moj.gov.cn/zhfxfzwh/fzwhfsgs/202302/t20230223_472542.html",
+      "events": {
+        "p_guangxu:full:reform": {
+          "en": "The paragraph on 103 days of reform gives the 11 June start date and the edicts collectively, without naming this edict.",
+          "zh": "变法 103 天一段列明 6 月 11 日起始日期，概述多道上谕，未点明这道诏书的名称。",
+          "text": "1898年6月11日至9月21日"
+        }
+      }
+    },
+    "full_lateqing_coup": {
+      "url": "https://www.dpm.org.cn/lemmas/241776.html",
+      "events": {
+        "p_guangxu:full:confinement": {
+          "en": "The coup account · confinement at Yingtai in Zhongnanhai",
+          "zh": "戊戌政变条 · 幽禁于中南海瀛台",
+          "text": "幽禁光绪帝于中南海瀛台"
+        }
+      }
+    },
+    "full_lateqing_yuanmodern": {
+      "url": "https://www.bjrd.gov.cn/fwhd/bjrdzz/2025n/d4q/bjsq04/202504/t20250430_4079476.html",
+      "events": {
+        "p_yuan_shikai:full:recall": {
+          "en": "Final years of the Qing · recall to form a cabinet",
+          "zh": "清末政局段 · 奉诏进京组阁",
+          "text": "诏其进京组阁"
+        },
+        "p_yuan_shikai:full:empire": {
+          "en": "Beijing under the Beiyang government · December 1915 declaration",
+          "zh": "北洋军阀统治时期的北京 · 1915 年 12 月称帝",
+          "text": "袁世凯于当年12月宣布"
+        }
+      }
+    },
+    "full_lateqing_tanren": {
+      "url": "https://www.sxfj.gov.cn/jing_cai_zhuan_ti/267e63/10905280.shtml",
+      "events": {
+        "p_tan_sitong:full:beijing": {
+          "en": "Arrival in Beijing · imperial audience and appointment",
+          "zh": "到京后入觐光绪帝，参与新政",
+          "text": "被擢为四品钦衔军机章京"
+        },
+        "p_tan_sitong:full:coup": {
+          "en": "Arrest on the 22nd after the September coup",
+          "zh": "9 月政变段 · 22 日被捕",
+          "text": "谭嗣同被捕入狱"
+        }
+      }
+    },
+    "full_lateqing_jian": {
+      "url": "https://www.haimen.gov.cn/hmsrmzf/hmmr/content/71F310F9-7433-9DC8-E053-FD7F52026FB4.html",
+      "events": {
+        "p_zhang_jian:full:staff": {
+          "en": "Early work · appointment in Jiangning that summer",
+          "zh": "早年经历 · 当年夏天在江宁任职",
+          "text": "任江宁发审局书记"
+        },
+        "p_zhang_jian:full:zhuangyuan": {
+          "en": "Palace examinations · first place and the Hanlin Academy post",
+          "zh": "殿试及授职一段 · 一甲一名与翰林院修撰",
+          "text": "中一甲一名状元"
+        }
+      }
+    },
+    "full_lateqing_zzlmarshal": {
+      "url": "https://www.hebzx.gov.cn/system/2024/06/23/030294474.shtml",
+      "events": {
+        "p_zhang_zuolin:full:generalissimo": {
+          "en": "Paragraph dated 18 June 1927 · appointment in Beijing",
+          "zh": "1927 年 6 月 18 日 · 在北京就职",
+          "text": "张作霖在北京就任北洋政府陆海军大元帅"
+        }
+      }
+    },
+    "full_prc_peng_late": {
+      "url": "https://cpc.people.com.cn/GB/67481/71472/4844883.html",
+      "events": {
+        "p_peng_dehuai:full:14": {
+          "en": "Chronology, 27 December 1966 · taken from Chengdu to Beijing under guard",
+          "zh": "年表 1966 年 12 月 27 日 · 从成都被押送至北京",
+          "text": "从成都押回北京"
+        }
+      }
+    },
+    "full_prc_supp_zhao_may19": {
+      "url": "https://www.hrw.org/news/2007/06/01/china-tiananmen-legacy-defies-olympic-gloss",
+      "events": {
+        "p_zhao_ziyang:supp:may19": {
+          "en": "Paragraph on 19 May 1989 · Zhao’s visit to demonstrators in the square",
+          "zh": "1989 年 5 月 19 日段 · 赵紫阳赴广场看望示威者",
+          "text": "visited the demonstrators in Tiananmen Square"
+        }
+      }
+    },
+    "full_prc_supp_zhao_abc": {
+      "url": "https://www.abc.net.au/news/2005-01-17/former-chinese-communist-party-head-dies/620372",
+      "events": {
+        "p_zhao_ziyang:supp:house-arrest": {
+          "en": "Opening account · house arrest in central Beijing",
+          "zh": "报道开头 · 北京市区的软禁地点",
+          "text": "tightly guarded compound in central Beijing"
+        }
+      }
+    },
+    "full_prc_supp_zhao_voa": {
+      "url": "https://www.voachinese.com/amp/a-21-a-2005-01-17-17-1-57783572/1056666.html",
+      "events": {
+        "p_zhao_ziyang:supp:house-arrest": {
+          "en": "Closing biography · dismissal and confinement until death",
+          "zh": "简历末段 · 被解除职务及此后遭软禁",
+          "text": "却被软禁到去世"
+        }
+      }
+    },
+    "full_prc_hu": {
+      "url": "https://politics.people.com.cn/n/2012/1116/c1001-19601460.html",
+      "events": {
+        "p_hu_jintao:full:02": {
+          "en": "Two consecutive education entries at Tsinghua, 1959–1964 and 1964–1965",
+          "zh": "清华大学学习经历相邻两条 · 1959 至 1964 年、1964 至 1965 年",
+          "text": "清华大学水利工程系学习，并任政治辅导员"
+        },
+        "p_hu_jintao:full:03": {
+          "en": "1965–1968 entry · research at Tsinghua, with an interruption noted",
+          "zh": "1965 至 1968 年条 · 清华科研及工作中止的说明",
+          "text": "清华大学水利工程系参加科研工作"
+        }
+      }
+    },
+    "full_prc_current_xi": {
+      "url": "https://politics.people.com.cn/n1/2026/0930/c1024-40808431.html",
+      "events": {
+        "p_xi_jinping:full:16": {
+          "en": "30 September report · opening account of the National Day reception in Beijing",
+          "zh": "9 月 30 日报道 · 导语及北京人民大会堂招待会",
+          "text": "招待会30日晚在人民大会堂举行"
+        }
+      }
+    },
+    "full_twhkmo_john_beijing": {
+      "url": "https://www.info.gov.hk/gia/general/202205/30/P2022053000570.htm",
+      "events": {
+        "p_john_lee:full:beijing": {
+          "en": "Opening paragraph · reception and instrument of appointment in Beijing",
+          "zh": "新闻稿首段 · 在北京获接见并接受任命令",
+          "text": "awarded the instrument of appointment"
+        }
+      }
+    },
+    "full_twhkmo_chui_fiveyear": {
+      "url": "https://www.gcs.gov.mo/news/detail/zh-hant/N16HPYoqIn",
+      "events": {
+        "p_fernando_chui:full:fiveyear-beijing": {
+          "en": "Opening report · Beijing meeting on the five-year plan",
+          "zh": "新闻稿开头 · 五年规划团队在北京出席座谈会",
+          "text": "在北京出席國家相關部委"
+        }
+      }
+    },
+    "full_lateqing_linminhou": {
+      "url": "https://www.minhou.gov.cn/xjwz/mlmh/rwls/gjmr/201706/t20170619_949982.htm",
+      "events": {
+        "p_lin_zexu:full:guangzhou": {
+          "en": "Daoguang 19 · arrival in Guangzhou and the opium inquiry. The account dates it by lunar month.",
+          "zh": "道光十九年抵广州及查禁鸦片一段，原文按农历月份记述。",
+          "text": "正月抵广州"
+        }
+      }
+    },
+    "full_republic_feng_library": {
+      "url": "https://edata.nlpi.edu.tw/CNH/Personage/personage.aspx?ID=0000035",
+      "events": {
+        "p_feng_yuxiang:full:beijing": {
+          "en": "Second Zhili–Fengtian War · Beijing coup and reorganization of the National Army",
+          "zh": "第二次直奉战争段 · 在北京发动政变并改组国民军",
+          "text": "扣押曹錕並擊敗吳佩孚"
+        }
+      }
+    },
+    "full_republic_feng_palace": {
+      "url": "https://www.dpm.org.cn/lemmas/241802.html",
+      "events": {
+        "p_feng_yuxiang:full:beijing": {
+          "en": "1924 entry · Beijing coup and reorganization of the National Army",
+          "zh": "1924 年段 · 北京政变与改组为国民军",
+          "text": "1924年发动北京政变"
+        }
+      }
+    },
+    "full_lateqing_guangxu": {
+      "url": "https://www.dpm.org.cn/court/lineage/226254.html",
+      "events": {
+        "p_guangxu:full:school": {
+          "en": "Guangxu 2 (1876) · schooling at Yuqing Palace",
+          "zh": "光绪二年（1876）· 在毓庆宫读书",
+          "text": "载湉开始在毓庆宫入学读书"
+        }
+      }
+    },
+    "full_twhkmo_ma": {
+      "url": "https://english.president.gov.tw/Page/88",
+      "events": {
+        "p_ma_ying_jeou:full:harvard": {
+          "en": "Education · Harvard Law School doctorate. The atlas codes the institution only.",
+          "zh": "教育经历 · 哈佛大学法学博士。图谱仅标记授予学位的机构。",
+          "text": "degree from Harvard Law School"
+        },
+        "p_ma_ying_jeou:full:nyu": {
+          "en": "Education · master of laws degree at NYU. No campus location is inferred.",
+          "zh": "教育经历 · 纽约大学法学硕士。未根据学位推定到场地点。",
+          "text": "degree from New York University"
+        }
+      }
+    },
+    "full_twhkmo_lai": {
+      "url": "https://www.president.gov.tw/Page/694",
+      "events": {
+        "p_lai_ching_te:full:harvard": {
+          "en": "Opening biography · Harvard public health degree, with no campus assigned here",
+          "zh": "生平简介开头 · 哈佛公共卫生硕士。图谱未分配就读校区。",
+          "text": "哈佛大學公共衛生學院碩士"
+        }
+      }
+    },
+    "full_twhkmo_tsang": {
+      "url": "https://www.ceo.gov.hk/archive/2012/eng/biography.htm",
+      "events": {
+        "p_donald_tsang:full:harvard": {
+          "en": "Education paragraph · public administration degree at Harvard",
+          "zh": "教育经历 · 哈佛大学公共行政硕士",
+          "text": "Administration from Harvard University"
+        }
+      }
+    },
+    "full_twhkmo_chui": {
+      "url": "https://www.zlb.gov.cn/2014-12/20/d_127321150_2.htm",
+      "events": {
+        "p_fernando_chui:full:california": {
+          "en": "The profile mentions U.S. study and a California State degree. It does not specify the campus.",
+          "zh": "简历提及赴美留学及加州州立大学学位，未写明具体校区。",
+          "text": "加州州立大学城市卫生管理系"
+        },
+        "p_fernando_chui:full:oklahoma": {
+          "en": "The profile mentions U.S. study and graduate degrees in Oklahoma. The atlas does not infer a campus.",
+          "zh": "简历提及赴美留学及在俄克拉荷马取得的硕士和博士学位。图谱未据此推定具体校区。",
+          "text": "公共卫生学院公共卫生硕士及博士学位"
+        }
+      }
+    },
+    "expansion_url_001_01": {
+      "url": "https://www.dpm.org.cn/lemmas/245546.html",
+      "title": "张作霖 · 故宫博物院",
+      "events": {
+        "p_zhang_zuolin:full:fengtian": {
+          "en": "Biographical entry · Offices in Fengtian beginning in 1916",
+          "zh": "人物简介 · 1916 年起在奉天的职务",
+          "text": "任奉天督军兼省长"
+        }
+      }
+    },
+    "expansion_url_003_01": {
+      "url": "https://dfz.jl.gov.cn/dbkl/201603/t20160305_5217603.html",
+      "title": "东北抗日联军（抗战时期东北抗日武装） · 吉林省地方志编纂委员会",
+      "events": {
+        "p_zhou_baozhong:full:brigade": {
+          "en": "Paragraph on the formation of the training brigade on 1 August 1942 · Zhou’s appointment",
+          "zh": "1942 年 8 月 1 日组建教导旅的段落 · 周保中的职务",
+          "text": "周保中任旅长"
+        }
+      }
+    }
+  }
+}

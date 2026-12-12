@@ -1,0 +1,919 @@
+{
+  "source": "GeoNames",
+  "sourceUrl": "https://www.geonames.org/export/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved": "2026-12-12",
+  "scope": "Selected modern geographical references, rounded to 0.01°. These are not the coordinates of individual events.",
+  "places": {
+    "xiangshan": {
+      "id": 6986104,
+      "name": "Zhongshan",
+      "type": "PPLA2",
+      "lat": 22.52,
+      "lon": 113.38
+    },
+    "fenghua": {
+      "id": 1813658,
+      "name": "Fenghua",
+      "type": "PPLA3",
+      "lat": 29.66,
+      "lon": 121.41
+    },
+    "yangzhou": {
+      "id": 1787227,
+      "name": "Yangzhou",
+      "type": "PPL",
+      "lat": 32.4,
+      "lon": 119.44
+    },
+    "beijing": {
+      "id": 1816670,
+      "name": "Beijing",
+      "type": "PPLC",
+      "lat": 39.91,
+      "lon": 116.4
+    },
+    "yanan": {
+      "id": 1787765,
+      "name": "Yan’an",
+      "type": "PPLA2",
+      "lat": 36.6,
+      "lon": 109.49
+    },
+    "xian": {
+      "id": 1790630,
+      "name": "Xi’an",
+      "type": "PPLA",
+      "lat": 34.26,
+      "lon": 108.93
+    },
+    "huaian": {
+      "id": 1797873,
+      "name": "Huai'an",
+      "type": "PPL",
+      "lat": 33.59,
+      "lon": 119.02
+    },
+    "shanghai": {
+      "id": 1796236,
+      "name": "Shanghai",
+      "type": "PPLA",
+      "lat": 31.22,
+      "lon": 121.46
+    },
+    "nanjing": {
+      "id": 1799962,
+      "name": "Nanjing",
+      "type": "PPLA",
+      "lat": 32.06,
+      "lon": 118.78
+    },
+    "wuhan": {
+      "id": 1791247,
+      "name": "Wuhan",
+      "type": "PPLA",
+      "lat": 30.58,
+      "lon": 114.27
+    },
+    "chongqing": {
+      "id": 1814906,
+      "name": "Chongqing",
+      "type": "PPLA",
+      "lat": 29.56,
+      "lon": 106.56
+    },
+    "guangzhou": {
+      "id": 1809858,
+      "name": "Guangzhou",
+      "type": "PPLA",
+      "lat": 23.12,
+      "lon": 113.25
+    },
+    "hongkong": {
+      "id": 1819729,
+      "name": "Hong Kong",
+      "type": "PPLC",
+      "lat": 22.28,
+      "lon": 114.17
+    },
+    "macau": {
+      "id": 1821274,
+      "name": "Macau",
+      "type": "PPLC",
+      "lat": 22.2,
+      "lon": 113.55
+    },
+    "taipei": {
+      "id": 1668341,
+      "name": "Taipei",
+      "type": "PPLC",
+      "lat": 25.05,
+      "lon": 121.53
+    },
+    "qingdao": {
+      "id": 1797929,
+      "name": "Qingdao",
+      "type": "PPLA2",
+      "lat": 36.06,
+      "lon": 120.38
+    },
+    "baise": {
+      "id": 1816269,
+      "name": "Baise",
+      "type": "PPLA2",
+      "lat": 23.89,
+      "lon": 106.63
+    },
+    "tokyo": {
+      "id": 1850147,
+      "name": "Tokyo",
+      "type": "PPLC",
+      "lat": 35.69,
+      "lon": 139.69
+    },
+    "honolulu": {
+      "id": 5856195,
+      "name": "Honolulu",
+      "type": "PPLA",
+      "lat": 21.31,
+      "lon": -157.86
+    },
+    "shenyang": {
+      "id": 2034937,
+      "name": "Shenyang",
+      "type": "PPLA",
+      "lat": 41.79,
+      "lon": 123.43
+    },
+    "tianjin": {
+      "id": 1792947,
+      "name": "Tianjin",
+      "type": "PPLA",
+      "lat": 39.14,
+      "lon": 117.18
+    },
+    "changsha": {
+      "id": 1815577,
+      "name": "Changsha",
+      "type": "PPLA",
+      "lat": 28.2,
+      "lon": 112.97
+    },
+    "fuzhou": {
+      "id": 1810821,
+      "name": "Fuzhou",
+      "type": "PPLA",
+      "lat": 26.06,
+      "lon": 119.31
+    },
+    "nanchang": {
+      "id": 1800163,
+      "name": "Nanchang",
+      "type": "PPLA",
+      "lat": 28.68,
+      "lon": 115.85
+    },
+    "kunming": {
+      "id": 1804651,
+      "name": "Kunming",
+      "type": "PPLA",
+      "lat": 25.04,
+      "lon": 102.72
+    },
+    "hangzhou": {
+      "id": 1808926,
+      "name": "Hangzhou",
+      "type": "PPLA",
+      "lat": 30.29,
+      "lon": 120.16
+    },
+    "lanzhou": {
+      "id": 1804430,
+      "name": "Lanzhou",
+      "type": "PPLA",
+      "lat": 36.06,
+      "lon": 103.84
+    },
+    "urumqi": {
+      "id": 1529102,
+      "name": "Ürümqi",
+      "type": "PPLA",
+      "lat": 43.8,
+      "lon": 87.6
+    },
+    "dali": {
+      "id": 1814093,
+      "name": "Dali",
+      "type": "PPLA2",
+      "lat": 25.58,
+      "lon": 100.21
+    },
+    "sanzhi": {
+      "id": 1670157,
+      "name": "Sanzhi",
+      "type": "PPL",
+      "lat": 25.26,
+      "lon": 121.5
+    },
+    "shuangfeng": {
+      "id": 1794742,
+      "name": "Shuangfeng Xian",
+      "type": "ADM3",
+      "lat": 27.41,
+      "lon": 112.15
+    },
+    "huiyang": {
+      "id": 1806781,
+      "name": "Huiyang Qu",
+      "type": "ADM3",
+      "lat": 22.84,
+      "lon": 114.47
+    },
+    "york_university": {
+      "id": 6167865,
+      "name": "Toronto",
+      "type": "PPLA",
+      "lat": 43.65,
+      "lon": -79.38
+    },
+    "cornell": {
+      "id": 5122432,
+      "name": "Ithaca",
+      "type": "PPLA2",
+      "lat": 42.44,
+      "lon": -76.5
+    },
+    "london": {
+      "id": 2643743,
+      "name": "London",
+      "type": "PPLC",
+      "lat": 51.51,
+      "lon": -0.13
+    },
+    "liverpool": {
+      "id": 2644210,
+      "name": "Liverpool",
+      "type": "PPLA2",
+      "lat": 53.41,
+      "lon": -2.98
+    },
+    "xiangtan": {
+      "id": 1790492,
+      "name": "Xiangtan",
+      "type": "PPLA2",
+      "lat": 27.85,
+      "lon": 112.9
+    },
+    "yilong": {
+      "id": 1786680,
+      "name": "Yilong Xian",
+      "type": "ADM3",
+      "lat": 31.42,
+      "lon": 106.51
+    },
+    "jinggangshan": {
+      "id": 1805668,
+      "name": "Jinggang Shan",
+      "type": "MT",
+      "lat": 26.53,
+      "lon": 114.13
+    },
+    "ruijin": {
+      "id": 1797053,
+      "name": "Ruijin Shi",
+      "type": "ADM3",
+      "lat": 25.92,
+      "lon": 115.98
+    },
+    "zunyi": {
+      "id": 1783621,
+      "name": "Zunyi",
+      "type": "PPLA2",
+      "lat": 27.69,
+      "lon": 106.91
+    },
+    "pingjiang": {
+      "id": 1798781,
+      "name": "Pingjiang Xian",
+      "type": "ADM3",
+      "lat": 28.76,
+      "lon": 113.73
+    },
+    "lushan": {
+      "id": 1801743,
+      "name": "Lu Shan",
+      "type": "MTS",
+      "lat": 29.58,
+      "lon": 116.02
+    },
+    "chengdu": {
+      "id": 1815286,
+      "name": "Chengdu",
+      "type": "PPLA",
+      "lat": 30.67,
+      "lon": 104.07
+    },
+    "qingpu": {
+      "id": 1797798,
+      "name": "Qingpu",
+      "type": "PPLA3",
+      "lat": 31.15,
+      "lon": 121.11
+    },
+    "ningxiang": {
+      "id": 1799351,
+      "name": "Ningxiang Xian",
+      "type": "ADM3",
+      "lat": 28.13,
+      "lon": 112.37
+    },
+    "anyuan": {
+      "id": 6567614,
+      "name": "Anyuan Qu",
+      "type": "ADM3",
+      "lat": 27.64,
+      "lon": 113.81
+    },
+    "kaifeng": {
+      "id": 1804879,
+      "name": "Kaifeng",
+      "type": "PPL",
+      "lat": 34.8,
+      "lon": 114.31
+    },
+    "sangzhi": {
+      "id": 1796840,
+      "name": "Sangzhi Xian",
+      "type": "ADM3",
+      "lat": 29.52,
+      "lon": 110.19
+    },
+    "luochuan": {
+      "id": 1801979,
+      "name": "Luochuan Xian",
+      "type": "ADM3",
+      "lat": 35.76,
+      "lon": 109.49
+    },
+    "baoding": {
+      "id": 1816971,
+      "name": "Baoding",
+      "type": "PPLA2",
+      "lat": 38.87,
+      "lon": 115.46
+    },
+    "hongan": {
+      "id": 1808175,
+      "name": "Hong’an Xian",
+      "type": "ADM3",
+      "lat": 31.34,
+      "lon": 114.62
+    },
+    "longzhou": {
+      "id": 1802249,
+      "name": "Longzhou",
+      "type": "PPLA3",
+      "lat": 22.35,
+      "lon": 106.85
+    },
+    "changchun": {
+      "id": 2038180,
+      "name": "Changchun",
+      "type": "PPLA",
+      "lat": 43.88,
+      "lon": 125.32
+    },
+    "jiujiang": {
+      "id": 1805179,
+      "name": "Jiujiang",
+      "type": "PPLA2",
+      "lat": 29.7,
+      "lon": 116.0
+    },
+    "liujiaxia": {
+      "id": 1803036,
+      "name": "Liujiaxia",
+      "type": "PPLA3",
+      "lat": 35.93,
+      "lon": 103.32
+    },
+    "liangjiahe": {
+      "id": 1787734,
+      "name": "Yanchuan Xian",
+      "type": "ADM3",
+      "lat": 36.88,
+      "lon": 110.02
+    },
+    "hefei": {
+      "id": 1808722,
+      "name": "Hefei",
+      "type": "PPLA",
+      "lat": 31.86,
+      "lon": 117.28
+    },
+    "fengyang": {
+      "id": 1811185,
+      "name": "Fengyang Xian",
+      "type": "ADM3",
+      "lat": 32.78,
+      "lon": 117.61
+    },
+    "ruian": {
+      "id": 1797063,
+      "name": "Rui’an",
+      "type": "PPL",
+      "lat": 27.78,
+      "lon": 120.66
+    },
+    "ningbo": {
+      "id": 1799397,
+      "name": "Ningbo",
+      "type": "PPLA2",
+      "lat": 29.88,
+      "lon": 121.55
+    },
+    "shenzhen": {
+      "id": 1795565,
+      "name": "Shenzhen",
+      "type": "PPLA2",
+      "lat": 22.55,
+      "lon": 114.07
+    },
+    "zhuhai": {
+      "id": 1790437,
+      "name": "Zhuhai",
+      "type": "PPLA2",
+      "lat": 22.28,
+      "lon": 113.57
+    },
+    "foshan": {
+      "id": 1811103,
+      "name": "Foshan",
+      "type": "PPLA2",
+      "lat": 23.03,
+      "lon": 113.13
+    },
+    "taoyuan_hunan": {
+      "id": 1793095,
+      "name": "Taoyuan Xian",
+      "type": "ADM3",
+      "lat": 28.89,
+      "lon": 111.25
+    },
+    "anqing": {
+      "id": 1817993,
+      "name": "Anqing",
+      "type": "PPLA2",
+      "lat": 30.51,
+      "lon": 117.05
+    },
+    "wuhu": {
+      "id": 1791236,
+      "name": "Wuhu",
+      "type": "PPLA2",
+      "lat": 31.35,
+      "lon": 118.43
+    },
+    "jiangjin": {
+      "id": 1806348,
+      "name": "Jiangjin Qu",
+      "type": "ADM3",
+      "lat": 29.03,
+      "lon": 106.26
+    },
+    "leting": {
+      "id": 1804143,
+      "name": "Laoting",
+      "type": "PPLA3",
+      "lat": 39.43,
+      "lon": 118.9
+    },
+    "jinan": {
+      "id": 1805753,
+      "name": "Jinan",
+      "type": "PPLA",
+      "lat": 36.67,
+      "lon": 117.0
+    },
+    "linyi": {
+      "id": 1803318,
+      "name": "Linyi",
+      "type": "PPLA2",
+      "lat": 35.06,
+      "lon": 118.34
+    },
+    "huangchuan": {
+      "id": 1807553,
+      "name": "Huangchuan",
+      "type": "PPLA3",
+      "lat": 32.14,
+      "lon": 115.04
+    },
+    "yicheng": {
+      "id": 1786759,
+      "name": "Yicheng",
+      "type": "PPLA3",
+      "lat": 31.7,
+      "lon": 112.26
+    },
+    "queshan": {
+      "id": 1797335,
+      "name": "Queshan Xian",
+      "type": "ADM3",
+      "lat": 32.68,
+      "lon": 113.97
+    },
+    "fushun": {
+      "id": 2037355,
+      "name": "Fushun",
+      "type": "PPLA2",
+      "lat": 41.89,
+      "lon": 123.94
+    },
+    "shaoyang": {
+      "id": 1816920,
+      "name": "Shaoyang",
+      "type": "PPLA2",
+      "lat": 27.24,
+      "lon": 111.46
+    },
+    "chaoyang": {
+      "id": 2038120,
+      "name": "Chaoyang",
+      "type": "PPLA2",
+      "lat": 41.57,
+      "lon": 120.46
+    },
+    "liling": {
+      "id": 1803615,
+      "name": "Liling Shi",
+      "type": "ADM3",
+      "lat": 27.65,
+      "lon": 113.46
+    },
+    "harbin": {
+      "id": 2037013,
+      "name": "Harbin",
+      "type": "PPLA",
+      "lat": 45.75,
+      "lon": 126.65
+    },
+    "tainan": {
+      "id": 1668355,
+      "name": "Tainan",
+      "type": "PPLA2",
+      "lat": 22.99,
+      "lon": 120.21
+    },
+    "tamsui": {
+      "id": 1667982,
+      "name": "Danshui",
+      "type": "PPL",
+      "lat": 25.17,
+      "lon": 121.44
+    },
+    "wanli": {
+      "id": 1666147,
+      "name": "Wanli",
+      "type": "PPL",
+      "lat": 25.18,
+      "lon": 121.69
+    },
+    "kinmen": {
+      "id": 1676511,
+      "name": "Kinmen County",
+      "type": "ADM2",
+      "lat": 24.45,
+      "lon": 118.39
+    },
+    "hengqin": {
+      "id": 1916106,
+      "name": "Hengqin",
+      "type": "PPL",
+      "lat": 22.11,
+      "lon": 113.54
+    },
+    "kyoto": {
+      "id": 1857910,
+      "name": "Kyoto",
+      "type": "PPLA",
+      "lat": 35.02,
+      "lon": 135.75
+    },
+    "yokohama": {
+      "id": 1848354,
+      "name": "Yokohama",
+      "type": "PPLA",
+      "lat": 35.43,
+      "lon": 139.65
+    },
+    "nagoya": {
+      "id": 1856057,
+      "name": "Nagoya",
+      "type": "PPLA",
+      "lat": 35.18,
+      "lon": 136.91
+    },
+    "fukuoka": {
+      "id": 1863967,
+      "name": "Fukuoka",
+      "type": "PPLA",
+      "lat": 33.6,
+      "lon": 130.42
+    },
+    "hanoi": {
+      "id": 1581130,
+      "name": "Hanoi",
+      "type": "PPLC",
+      "lat": 21.02,
+      "lon": 105.84
+    },
+    "macon": {
+      "id": 4207400,
+      "name": "Macon",
+      "type": "PPLA2",
+      "lat": 32.84,
+      "lon": -83.63
+    },
+    "newyork": {
+      "id": 5128581,
+      "name": "New York City",
+      "type": "PPL",
+      "lat": 40.71,
+      "lon": -74.01
+    },
+    "iowa": {
+      "id": 4846834,
+      "name": "Ames",
+      "type": "PPL",
+      "lat": 42.03,
+      "lon": -93.62
+    },
+    "bristol": {
+      "id": 2654675,
+      "name": "Bristol",
+      "type": "PPLA2",
+      "lat": 51.46,
+      "lon": -2.6
+    },
+    "singapore": {
+      "id": 1880252,
+      "name": "Singapore",
+      "type": "PPLC",
+      "lat": 1.29,
+      "lon": 103.85
+    },
+    "manila": {
+      "id": 1701668,
+      "name": "Manila",
+      "type": "PPLC",
+      "lat": 14.6,
+      "lon": 120.98
+    },
+    "berlin": {
+      "id": 2950159,
+      "name": "Berlin",
+      "type": "PPLC",
+      "lat": 52.52,
+      "lon": 13.41
+    },
+    "gottingen": {
+      "id": 2918632,
+      "name": "Göttingen",
+      "type": "PPLA3",
+      "lat": 51.53,
+      "lon": 9.93
+    },
+    "moscow": {
+      "id": 524901,
+      "name": "Moscow",
+      "type": "PPLC",
+      "lat": 55.75,
+      "lon": 37.62
+    },
+    "washington": {
+      "id": 4140963,
+      "name": "Washington",
+      "type": "PPLC",
+      "lat": 38.9,
+      "lon": -77.04
+    },
+    "xiangyin": {
+      "id": 1790450,
+      "name": "Xiangyin Xian",
+      "type": "ADM3",
+      "lat": 28.7,
+      "lon": 112.81
+    },
+    "xinhuichakeng": {
+      "id": 1788858,
+      "name": "Xinhui Qu",
+      "type": "ADM3",
+      "lat": 22.44,
+      "lon": 113.01
+    },
+    "xiangcheng": {
+      "id": 1790596,
+      "name": "Xiangcheng Shi",
+      "type": "ADM3",
+      "lat": 33.27,
+      "lon": 114.88
+    },
+    "nantong": {
+      "id": 1799722,
+      "name": "Nantong",
+      "type": "PPLA2",
+      "lat": 32.03,
+      "lon": 120.87
+    },
+    "huangpi": {
+      "id": 1807308,
+      "name": "Huangpi",
+      "type": "PPLA3",
+      "lat": 30.88,
+      "lon": 114.38
+    },
+    "luan": {
+      "id": 1802206,
+      "name": "Lu’an",
+      "type": "PPLA2",
+      "lat": 31.74,
+      "lon": 116.52
+    },
+    "weihai": {
+      "id": 1791673,
+      "name": "Weihai",
+      "type": "PPLA2",
+      "lat": 37.51,
+      "lon": 122.11
+    },
+    "hejian": {
+      "id": 1808614,
+      "name": "Hejian",
+      "type": "PPLA3",
+      "lat": 38.44,
+      "lon": 116.1
+    },
+    "hengyang": {
+      "id": 1808370,
+      "name": "Hengyang",
+      "type": "PPL",
+      "lat": 26.89,
+      "lon": 112.62
+    },
+    "luoyang": {
+      "id": 1801792,
+      "name": "Luoyang",
+      "type": "PPLA2",
+      "lat": 34.67,
+      "lon": 112.44
+    },
+    "cairo": {
+      "id": 360630,
+      "name": "Cairo",
+      "type": "PPLC",
+      "lat": 30.06,
+      "lon": 31.25
+    },
+    "hsinchu": {
+      "id": 1675107,
+      "name": "Hsinchu County",
+      "type": "ADM2",
+      "lat": 24.67,
+      "lon": 121.16
+    },
+    "geneva": {
+      "id": 2660646,
+      "name": "Geneva",
+      "type": "PPLA",
+      "lat": 46.2,
+      "lon": 6.15
+    },
+    "bandung": {
+      "id": 1650357,
+      "name": "Bandung",
+      "type": "PPLA",
+      "lat": -6.92,
+      "lon": 107.61
+    },
+    "linqing": {
+      "id": 1803366,
+      "name": "Linqing Shi",
+      "type": "ADM3",
+      "lat": 36.76,
+      "lon": 115.74
+    },
+    "xinmin": {
+      "id": 2033675,
+      "name": "Xinmin",
+      "type": "PPL",
+      "lat": 41.99,
+      "lon": 122.83
+    },
+    "panshi": {
+      "id": 2035511,
+      "name": "Panshi",
+      "type": "PPLA3",
+      "lat": 42.94,
+      "lon": 126.06
+    },
+    "jingyu": {
+      "id": 2036461,
+      "name": "Jingyu Xian",
+      "type": "ADM3",
+      "lat": 42.52,
+      "lon": 126.89
+    },
+    "marseille": {
+      "id": 2995469,
+      "name": "Marseille",
+      "type": "PPLA",
+      "lat": 43.3,
+      "lon": 5.38
+    },
+    "ganzi": {
+      "id": 1810271,
+      "name": "Ganzi",
+      "type": "PPLA3",
+      "lat": 31.63,
+      "lon": 99.99
+    },
+    "huaxian": {
+      "id": 1807006,
+      "name": "Hua Xian",
+      "type": "ADM3",
+      "lat": 35.47,
+      "lon": 114.67
+    },
+    "xiamen": {
+      "id": 1790645,
+      "name": "Xiamen",
+      "type": "PPLA2",
+      "lat": 24.48,
+      "lon": 118.08
+    },
+    "humen": {
+      "id": 1806696,
+      "name": "Humen",
+      "type": "PPLA4",
+      "lat": 22.82,
+      "lon": 113.67
+    },
+    "puning": {
+      "id": 1802940,
+      "name": "Puning",
+      "type": "PPL",
+      "lat": 23.31,
+      "lon": 116.17
+    },
+    "qingxian": {
+      "id": 1797668,
+      "name": "Qing Xian",
+      "type": "ADM3",
+      "lat": 38.55,
+      "lon": 116.83
+    },
+    "wuyuan": {
+      "id": 2034070,
+      "name": "Wuyuan Xian",
+      "type": "ADM3",
+      "lat": 41.01,
+      "lon": 108.11
+    },
+    "taishan": {
+      "id": 9210554,
+      "name": "Taishan",
+      "type": "MT",
+      "lat": 36.25,
+      "lon": 117.08
+    },
+    "shangzhi": {
+      "id": 2035002,
+      "name": "Shangzhi",
+      "type": "PPLA3",
+      "lat": 45.21,
+      "lon": 128.0
+    },
+    "hegang": {
+      "id": 2036986,
+      "name": "Hegang",
+      "type": "PPLA2",
+      "lat": 47.35,
+      "lon": 130.29
+    },
+    "liaoxian": {
+      "id": 1783599,
+      "name": "Zuoquan Xian",
+      "type": "ADM3",
+      "lat": 37.02,
+      "lon": 113.45
+    },
+    "伊犁": {
+      "id": 1529443,
+      "name": "Huiyuan",
+      "type": "PPLA4",
+      "lat": 43.96,
+      "lon": 80.85
+    }
+  }
+}

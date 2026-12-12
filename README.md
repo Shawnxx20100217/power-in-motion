@@ -4,37 +4,58 @@ An English-first, bilingual digital humanities atlas of political lives in moder
 
 **[Explore the live website](https://shawnxx20100217.github.io/power-in-motion/)**
 
-The research edition combines 72 profiles and 1,098 source-supported events with an interactive schematic map, three reproducible descriptive findings, a Method page and an optional 90-second guided tour. Findings expose their denominators, contributing people and exact event records. The multi-center finding also compares dated evidence across five overlapping periods; a separate period-by-tier matrix makes sample coverage visible.
+Where did these political lives unfold after birth? The atlas connects 72 profiles and 1,098 sourced events to three descriptive findings. Follow a person, compare places or start with the optional 90-second tour.
+
+[中文首页](https://shawnxx20100217.github.io/power-in-motion/#?lang=zh) · [Across the sample](https://shawnxx20100217.github.io/power-in-motion/#findings/aggregate?lang=en) · [Evidence and method](https://shawnxx20100217.github.io/power-in-motion/#method/sources?lang=en)
 
 ## Exploring the atlas
 
-- Start with four sourced records from Sun Yat-sen's life, or search by a person's name, role or political entity in English or Chinese.
+- The opening map links four selected records from Sun Yat-sen’s life to their citations. Try the [1912 inauguration in Nanjing](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Apresident). Search the atlas in either language by name, role or political entity.
+- Choose [East Asia](https://shawnxx20100217.github.io/power-in-motion/#atlas?lang=en), [World](https://shawnxx20100217.github.io/power-in-motion/#atlas?frame=world&lang=en) or the [schematic view](https://shawnxx20100217.github.io/power-in-motion/#atlas?frame=schematic&lang=en). The place index includes locations outside the current map. Select a place for all its matching records. When several records share a marker, its color represents one category, with priority given to the selected person.
 - A period selection shows only dated events whose intervals intersect that period. **Full lives** shows the entire biographies of the associated people. The complete biographical record below the map always retains all recorded years.
-- Filter birthplaces, ancestral origins and upbringing separately. Click a shared place to inspect all matching people and their event references.
-- Open a full record, inspect source support, and return to the map or finding. Narrow screens use collapsible controls and a full-width record; the optional tour appears alongside the content being discussed.
+- Filter birthplaces, ancestral origins and upbringing separately. The link below the map opens sourced records outside the place index. When no indexed place matches, the same link appears on the map. For example, all 23 ancestral records can be read without assigning a personal visit.
+- Select a destination group, center or period to inspect the exact records contributing to its count. The five periods overlap. Their denominators differ. A separate period-by-tier matrix in Method gives profile coverage.
+- Open the [dated comparisons](https://shawnxx20100217.github.io/power-in-motion/#findings/learning-before-center?records=all&lang=en) to inspect a learning record and a later center record together. The 51 pairs belong to 18 people. Each person counts once in this result. The sequence alone cannot establish a causal effect.
+- Open a full record, inspect source support, and return to the map or finding. Narrow screens use collapsible controls and a full-width record. The optional tour appears alongside the content being discussed.
 
 ## Evidence and scope
 
 This is a curated research sample, not a census or ranking. As of the 5 October 2026 review, the catalog contains 301 source URLs. Of the 1,098 supported events, 1,037 cite one source URL and 61 cite multiple URLs. Multiple links do not automatically establish independent corroboration. There are 35 unresolved original place leads and 71 sourced events without established dates.
 
-Source-supported facts, jurisdictional associations, ancestral places and documented personal presence remain distinct. Map positions are schematic. The 215 available connecting segments are reading aids, not verified journeys: same-year multi-place ambiguity, overlapping date intervals and jurisdiction-only records cannot determine a travel order. Applying a period filter never creates new connections across excluded events.
+### The map and the index
 
-The targeted [evidence review](data/evidence-review.json) records political-entity chronology corrections, a review of the 17 profiles previously marked living, and additional references for nine existing events. It distinguishes review dates, source dates and the dates supported by those sources. It also records partial source support and retrieval limitations. This update does **not** claim a fresh independent verification of all 1,098 events; each person's status remains bounded by its own evidence date.
+The 1,098 sourced events consist of 523 events linked to an indexed place and 575 outside that index. The index also shows 19 unreviewed leads, separately identified. Use **Sourced events only** to exclude them. All 35 unresolved leads remain in the profiles.
 
-The project used AI-assisted research compilation, translation, programming and source checks. It is not an independently peer-reviewed dataset. The Method page states source limitations, selection bias, the research motivation and unresolved questions. Linked texts and documents remain with their original publishers; this repository stores concise event summaries and source references.
+For the two geographic maps an event needs a cited, verified record of personal presence, city-level precision, an explicit city-level map position and a reference point. World shows 411 events at 130 locality references. East Asia shows 376 of those events. The original schematic retains a wider set of associations, including jurisdiction and organization. A place key by itself is insufficient for geographic placement.
+
+The 215 available schematic segments show chronological order between eligible adjacent records. The geographic views retain only segments whose two endpoints qualify and fall within the frame. Same-year ambiguity, overlapping intervals and jurisdiction-only records cannot establish a travel order. Changing a frame or filter never creates a new segment across excluded records. The lines cannot establish a route, travel distance or continuous residence.
+
+### Reading sources
+
+The [passage index](data/source-locators.json) gives bilingual section, date, paragraph or page pointers for 133 events. It is keyed by source ID and event ID. Text fragments and PDF page links depend on the browser and publisher. The original citation stays available. The build checks that each guide corresponds to a supported event and its original URL.
+
+The three findings have 87 distinct contributing events. For 81 of these, the index points into at least one original citation. Six have only a separately labelled related reading because the original could not be confirmed in this pass. Related readings do not replace citations or enter the statistics. The guide date records a documentation pass, not a new historical data cutoff.
+
+The targeted [evidence review](data/evidence-review.json) records political-entity chronology corrections, a review of the 17 profiles previously marked living, and additional references for nine existing events. It distinguishes review dates, source dates and the dates supported by those sources. It also records partial source support and retrieval limitations. This update does **not** claim a fresh independent verification of all 1,098 events. Each person's status remains bounded by its own evidence date.
+
+The project used AI-assisted research compilation, translation, programming and source checks. It is not an independently peer-reviewed dataset. The Method page states source limitations, selection bias, the research motivation and unresolved questions. Linked texts and documents remain with their original publishers. This repository stores concise event summaries and source references.
 
 ## Structure
 
-- `index.html`: generated standalone website and GitHub Pages entry point; edit the source files below instead.
+- `index.html`: generated standalone website and GitHub Pages entry point. Edit the source files below instead.
 - `src/index.template.html`: page structure and build placeholders.
 - `src/styles.css`: responsive layout, bilingual typography and visual styling.
-- `src/atlas.js`: atlas filters, schematic map, place records and biographies.
+- `src/atlas.js`: filters, geographic and schematic views, place records and biographies.
+- `src/opening-map.svg` and `src/reference-maps.svg`: locally bundled physical map backgrounds.
+- `src/place-display.json`: short map labels, bilingual names and historical notes.
 - `src/research.js`: Findings, Method, evidence links and guided tour.
 - `data/atlas-data.json`: canonical research data and source catalog.
 - `data/editorial-en.json`: English editorial copy merged during the build.
+- `data/place-references.json`: modern orientation points matched to existing place keys.
+- `data/source-locators.json`: bilingual reading aids. Neither this file nor the reference points are inputs to `compute_findings.py`.
 - `data/findings.json`: generated counts, denominators, period comparisons and coverage statistics.
 - `data/method-content.json`: bilingual method content and tour script.
-- `data/research-synthesis.json`: bilingual closing synthesis and links to the existing findings and method; separate from generated statistics.
+- `data/research-synthesis.json`: bilingual closing synthesis and links to the existing findings and method, separate from generated statistics.
 - `data/review-coverage.json`: profile coverage and unresolved issues.
 - `data/evidence-review.json`: targeted correction and reference audit trail.
 - `scripts/compute_findings.py`: reproducible research queries.
@@ -49,6 +70,21 @@ python3 build.py
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. No package install, account or API key is required. The HTML also opens directly from disk; download links need the accompanying `data` directory. To regenerate only the findings, run `python3 scripts/compute_findings.py`.
+Open `http://localhost:8000`. No package install, account or API key is required. The HTML also opens directly from disk. Download links need the accompanying `data` directory. To regenerate only the findings, run `python3 scripts/compute_findings.py`.
+
+### Optional map regeneration
+
+The normal build uses the checked-in SVGs. Map display requires no external tile service. All map backgrounds use simplified modern physical features without political boundaries. The equirectangular projections use standard parallels of 30° for the opening and World maps and 34° for East Asia and its Pearl River Delta inset. Distortion increases toward the poles.
+
+- The interactive points come from the [GeoNames geographical database](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The selected references retain GeoNames IDs. Coordinates were rounded to 0.01° and joined to the atlas’s place keys. A reference can represent a nearby town, a county or a university’s city. Historical names remain attached to the original records.
+- The public-domain [Natural Earth physical layers](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) and [populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) supply the coastlines, rivers, lakes and four opening-map cities. The inset uses [1:10m land](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/). Source versions are 4.1.0 for 1:50m land, 5.0.0 for lakes and rivers, 5.1.1 for 1:10m land and 5.1.2 for populated places.
+
+To regenerate the map artwork, download the named Natural Earth ZIP archives, then run the following from the repository root with the input paths adjusted as needed.
+
+```sh
+python3 scripts/opening_map.py ne_50m_land.zip ne_10m_populated_places_simple.zip
+python3 scripts/reference_maps.py ne_50m_land.zip ne_50m_lakes.zip ne_50m_rivers_lake_centerlines.zip ne_10m_land.zip
+python3 build.py
+```
 
 GitHub Pages serves the `main` branch root. Commit the updated source/data and generated `index.html` together when publishing a change. This repository contains only the public website and its research materials.

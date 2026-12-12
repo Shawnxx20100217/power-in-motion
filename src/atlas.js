@@ -1,5 +1,6 @@
 
     const atlasData = __ATLAS_DATA__;
+    const researchData = __RESEARCH_DATA__;
     const normalizedPeriods = (atlasData.periods || []).map(period => ({ ...period, label: period.labelZh || period.label || '', labelEn: period.labelEn || period.label_en || '', range: period.range || `${period.startYear || period.start_year}—${period.endYear || period.end_year}`, start: period.start || period.startYear || period.start_year, end: period.end || period.endYear || period.end_year }));
     const periods = [{ id: 'all', label: '全时期', labelEn: 'All periods', range: '1840—2026', start: 1840, end: 2026 }, ...normalizedPeriods];
     const sourceCatalog = atlasData.sources || [];
@@ -27,6 +28,7 @@
     const places = placeDefs;
     // Presentation only: keys, coordinates and historical event records remain unchanged.
     const placeDisplay = __PLACE_DISPLAY__;
+    const placeReferences = __PLACE_REFERENCES__;
     const roleEn = {
       '革命': 'Revolutionary', '政党': 'Party leadership', '政治': 'Political leadership', '军事': 'Military', '改革': 'Reform', '思想': 'Political thought',
       '外交': 'Diplomacy', '行政': 'Public administration', '安全治理': 'Security governance', '组织': 'Organization', '司法': 'Judiciary', '港澳治理': 'Hong Kong & Macao governance',
@@ -49,7 +51,7 @@
     const eventLayerByType = new Map(eventLayers.flatMap(layer=>layer.types.map(type=>[type,layer])));
     const eventLayer = type => eventLayerByType.get(type) || eventLayerById.get('key');
     typeEn.upbringing='Upbringing / residence';typeZh.upbringing='成长 / 居住';
-    const state = { period: 'all', layer: 'all', mode: 'guided', search: '', verifiedOnly: false, timeScope: 'period', placeKey: null, selectedId: atlasData.people?.find(person => person.nameZh === '孙中山')?.id || atlasData.people?.[0]?.id || null, lang: 'en' };
+    const state = { frame:'east', period: 'all', layer: 'all', mode: 'guided', search: '', verifiedOnly: false, timeScope: 'period', placeKey: null, selectedId: atlasData.people?.find(person => person.nameZh === '孙中山')?.id || atlasData.people?.[0]?.id || null, lang: 'en' };
     const periodList = document.getElementById('periodList');
     const layerList = document.getElementById('layerList');
     const miniList = document.getElementById('miniList');
@@ -113,68 +115,107 @@
     function mapPlaceLabel(key, lang=state.lang) { return lang==='en' ? (placeDisplay[key]?.labelEn || places[key]?.name || key || 'Place pending') : (places[key]?.name || key || '待核地点'); }
     function pathLabel(item) { return state.lang === 'en' ? (typeEn[item.type] || item.label || 'Place lead') : (typeZh[item.type] || item.label || '地点线索'); }
     function pathNote(item) {
-      if (item.status === 'verified') return state.lang === 'en' ? (item.qualifierEn || (item.place ? 'Source checked; map position is schematic.' : 'Source checked; no map position assigned.')) : (item.qualifierZh || (item.place ? '已核对事件来源；地图位置为示意。' : '已核对来源，未指定地图坐标。'));
+      if (item.status === 'verified') {
+        const en=state.lang==='en';
+        // Retain the address and itinerary caveat from the schematic edition.
+        if (hasReference(item) && item.qualifierEn==='Source-backed place association; schematic position, not an exact address or complete itinerary.') {
+          return en?'The point gives the general location. It cannot establish an address or a complete itinerary.':'此点仅供辨认方位，不能据此确定具体地址或完整行程。';
+        }
+        return (en?item.qualifierEn:item.qualifierZh) ||
+          (hasReference(item)?(en?'Locality reference only.':'地图仅标示地点参考位置。'):
+          item.place?(en?'Shown in the schematic only.':'仅见于示意图。'):(en?'No map point assigned.':'未指定地图位置。'));
+      }
       if (item.note || item.noteEn || item.noteZh) return state.lang === 'en' ? (item.noteEn || item.note || item.noteZh) : (item.noteZh || item.note || item.noteEn);
       if (item.pending) return state.lang === 'en' ? 'Event-level verification pending.' : '事件级核验待完成。';
       return state.lang === 'en' ? (item.qualifierEn || item.qualifier || '') : (item.qualifierZh || item.qualifier || '');
     }
-    function evidenceTierLabel(refs) {
-      const tiers = [...new Set(refs.map(ref => sourceRecord(ref)?.tier).filter(Boolean))];
-      const labels = { A_official: ['Official', '官方'], A: ['Official', '官方'], B_academic: ['Academic', '学术'], B_reference: ['Reference', '参考'] };
-      const pairs = tiers.map(tier => labels[tier] || [tier, tier]);
-      const unique = (index) => [...new Set(pairs.map(pair => pair[index]))];
-      return tiers.length ? { en: unique(0), zh: unique(1) } : { en: ['Tier not assigned'], zh: ['来源等级未分配'] };
+    function spatialLabel(item) {
+      const labels = {
+        documented_presence: ['Documented presence', '本人到场'],
+        jurisdiction: ['Jurisdiction only · presence unconfirmed', '任职辖区，未据此认定到场'],
+        organizational_affiliation: ['Organizational link · presence unconfirmed', '组织或行动关联，未据此认定到场'],
+        ancestral_origin: ['Ancestral origin · no journey implied', '籍贯，不代表迁移']
+      };
+      return (labels[item.spatialRelation] || ['Spatial relation unassigned', '空间关系未定'])[state.lang==='en'?0:1];
     }
-    function evidenceMeta(item, refs) {
-      const en = state.lang === 'en';
-      const tier = evidenceTierLabel(refs);
-      const precision = { city: ['Schematic city', '示意城市'], region: ['Schematic region', '示意区域'], unknown: ['Location precision not assigned', '地点精度未分配'] }[item.coordinatePrecision || 'unknown'];
-      const relation = { documented_presence: ['Documented presence', '本人到场记录'], jurisdiction: ['Jurisdiction; presence not inferred', '任职辖区，不推断到场'], organizational_affiliation: ['Organizational affiliation', '组织或行动关联'], ancestral_origin: ['Ancestral origin; not a travel event', '籍贯，不代表迁移事件'], unknown: ['Spatial relation not assigned', '空间关系未分配'] }[item.spatialRelation || 'unknown'];
-      const date = item.chronologyStatus === 'dated' ? (item.temporalExtent === 'interval' ? ['Dated interval', '已定时间段'] : ['Dated year', '已定年份']) : ['Date not established', '时间未核定'];
-      return [en ? tier.en.join(' · ') : tier.zh.join(' · '), en ? precision[0] : precision[1], en ? relation[0] : relation[1], en ? date[0] : date[1]];
+    function evidenceMeta(item) {
+      const lang = state.lang==='en' ? 0 : 1;
+      const precision = { city: ['City-level record', '城市级记录'], region: ['Region-level record', '区域级记录'] };
+      const position = (precision[item.coordinatePrecision] || ['Location precision unassigned', '地点精度未定'])[lang];
+      const date = item.chronologyStatus !== 'dated' ? ['Date unestablished', '日期未定']
+        : item.temporalExtent === 'interval' || /[–→]/.test(item.dateText) ? ['Date range', '时间区间']
+        : /^\d{4}-\d\d-\d\d$/.test(item.dateText) ? ['Day recorded', '精确到日']
+        : /^\d{4}-\d\d$/.test(item.dateText) ? ['Month recorded', '精确到月']
+        : /[春夏秋冬]/.test(item.dateText) ? ['Season recorded','精确到季节'] : ['Year recorded', '精确到年'];
+      return [spatialLabel(item), position, date[lang]];
     }
     function sourceTierText(source) {
-      const raw = source?.tier || source?.tiers?.[0] || '';
-      const labels = { A_official: ['Official', '官方'], A_official_archive: ['Official archive', '官方档案'], A: ['Official', '官方'], B_academic: ['Academic', '学术'], B_reference: ['Reference', '参考'] };
-      const pair = labels[raw] || (raw ? [raw, raw] : ['Tier not assigned', '来源等级未分配']);
-      return state.lang === 'en' ? pair[0] : pair[1];
-    }
-    function sourceCatalogDetail(source) {
-      // Publisher and evidenceFamily are catalog notes, not inferred source
-      // types. Keep them visible under a neutral label rather than presenting
-      // a publisher as a formal classification.
-      const type = source?.sourceType || source?.type || '';
-      if (type) return { label: state.lang === 'en' ? 'Type' : '类型', value: type };
-      const detail = [source?.publisher, source?.evidenceFamily].filter(Boolean).join(' · ');
-      return { label: state.lang === 'en' ? 'Catalog note' : '目录信息', value: detail || (state.lang === 'en' ? 'Not assigned' : '未分配') };
-    }
-    function sourceScopeText(source) {
-      const scopes = Array.isArray(source?.scopes) ? source.scopes : [];
-      const value = source?.scope || scopes[0] || '';
-      return state.lang === 'zh' && value === 'Event-level historical evidence' ? '事件级历史证据' : value;
-    }
-    function sourceRelationText(ref) {
-      const labels = {
-        event_evidence: ['Event evidence', '事件依据'],
-        candidate_entrypoint: ['Candidate entry point', '候选入口'],
-        seed_record_source: ['Seed record source', '初始记录来源'],
-        expansion_record_source: ['Expansion record source', '扩展记录来源']
-      };
-      const pair = labels[ref?.relationship] || [ref?.relationship || 'Relationship not assigned', ref?.relationship || '关系未分配'];
-      const status = ref?.evidenceStatus === 'event_supported' ? (state.lang === 'en' ? ' · supports this event' : ' · 支持此事件') : '';
-      return (state.lang === 'en' ? pair[0] : pair[1]) + status;
-    }
-    function sourceLocatorCards(refs) {
+      const raw = source.tier || source.tiers?.[0];
+      const labels = {A_official:['Official or institutional','官方或机构资料'], A_official_archive:['Official archive','官方档案'],
+        A_institutional:['Institutional','机构'], B_academic:['Academic','学术'],
+        B_reference:['Reference','参考'], C_discovery:['Discovery lead','检索线索']};
       const en = state.lang === 'en';
+      if (!raw) return en ? 'Tier unassigned' : '未分级';
+      const label = labels[raw];
+      return (en ? 'Tier ' : '来源等级 ') + (label ? raw[0] + ' · ' + label[en?0:1] : raw);
+    }
+    function locatorFor(event, ref) {
+      const source = researchData.locators.references[ref.sourceId];
+      const passage = source?.events[event.id];
+      if (!passage) return null;
+      const link = source.furtherReading || source;
+      const fragment = passage.pdfPage ? '#page='+passage.pdfPage :
+        passage.text ? '#:~:text='+encodeURIComponent(passage.text).replaceAll('-', '%2D') : '';
+      return {href:link.url+fragment, fragment, label:passage[state.lang], page:passage.pdfPage,
+        extra:source.furtherReading, title:source.title};
+    }
+    function originalTitle(ref) {
+      const sid=ref.sourceId || ref.source_id || ref.id;
+      const title=researchData.locators.references[sid]?.title || ref.title;
+      if(title && title!=='Expansion candidate source')return title;
+      // An unresolved catalogue title must not be presented as a publication.
+      const host=/^https?:\/\//.test(ref.url)?new URL(ref.url).hostname:(state.lang==='en'?'Source':'来源');
+      return host+' · '+(state.lang==='en'?'Title not catalogued':'篇名待核');
+    }
+    function originalLink(ref, className='') {
+      return `<a class="${className}" href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(originalTitle(ref))} <span aria-hidden="true">↗</span></a>`;
+    }
+    function renderLocator(item, ref) {
+      const loc=locatorFor(item,ref);
+      if (!loc) return '';
+      const en=state.lang==='en';
+      const heading = loc.extra ? (en ? 'Further reading' : '补充阅读') :
+        loc.page ? 'PDF · '+(en?'p. ':'第 ')+loc.page+(en?'':' 页') : (en?'In the source':'原文位置');
+      const label = loc.extra ? loc.extra.title : heading;
+      const link=`<a href="${escapeHTML(loc.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`;
+      return `<div class="event-locator${loc.extra?' supplemental':''}">
+        ${loc.extra?`<p>${en?'The original link could not be confirmed in this review. This related text is separate from the findings.':'本次未能确认原链接。下列资料供对读，未计入研究统计。'}</p>`:''}
+        <p>${loc.extra?`<b>${heading}</b> `:''}${loc.extra||loc.fragment?link:`<b>${heading}</b>`} <span>${escapeHTML(loc.label)}</span></p>
+      </div>`;
+    }
+    function sourceLocatorCards(item, refs) {
+      const en = state.lang === 'en';
+      const fields = {institution:['institution','机构'], role:['role','职务'], year:['year','年份'], place:['place','地点'], graduation:['graduation','毕业'],
+        countries:['countries','国家'], study_sequence:['order of study','学习先后'],city:['city','城市'],education:['education','教育'],
+        country:['country','国家'],departure_and_arrival_chronology:['departure and arrival dates','启程与抵达时间'],degree:['degree','学位']};
       return refs.map((ref, index) => {
-        const source = sourceRecord(ref);
-        if (!source?.url) return '';
-        const note = en ? (ref.evidenceNoteEn || source.evidenceNoteEn || '') : (ref.evidenceNoteZh || source.evidenceNoteZh || '');
-        const scope = sourceScopeText(source);
-        const catalog = sourceCatalogDetail(source);
-        return `<article class="event-source-card"><div class="event-source-card-head"><a class="event-source-card-title" href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.title || (en ? 'Open source' : '打开来源'))} ↗</a><span>${en ? 'Source' : '来源'} ${index + 1}</span></div><p class="event-source-card-meta"><span><b>${en ? 'Tier' : '等级'}</b> ${escapeHTML(sourceTierText(source))}</span><span><b>${escapeHTML(catalog.label)}</b> ${escapeHTML(catalog.value)}</span><span><b>${en ? 'Relation' : '关系'}</b> ${escapeHTML(sourceRelationText(ref))}</span></p>${scope ? `<p class="event-source-card-field"><strong>${en ? 'Scope' : '范围'}</strong>${escapeHTML(scope)}</p>` : ''}${note ? `<p class="event-source-card-note"><strong>${en ? 'Evidence note' : '证据说明'}</strong>${escapeHTML(note)}</p>` : ''}</article>`;
+        const note=ref[en?'evidenceNoteEn':'evidenceNoteZh'];
+        const scope=ref.scope==='Event-level historical evidence' ? '' : ref.scope;
+        const metadata = [ref.sourceType || ref.type, ref.publisher, ref.evidenceFamily, scope].filter(Boolean);
+        const support=ref.supportedFields?.map(k=>fields[k]?.[en?0:1]||k).join(en?', ':'、');
+        return `<article class="event-source-card">
+          <div class="source-index">${String(index+1).padStart(2,'0')}</div>
+          <div>
+            <div class="event-source-card-head">${originalLink(ref,'event-source-card-title')}<span>${escapeHTML(sourceTierText(ref))}</span></div>
+            ${renderLocator(item, ref)}
+            ${support?`<p class="source-support"><b>${en?'Covers':'支持字段'}</b> ${escapeHTML(support)}</p>`:''}
+            ${note||metadata.length?`<details class="atlas-note"><summary>${en?'Atlas notes':'图谱编注'}</summary>
+              ${metadata.length?`<p>${escapeHTML(metadata.join(' · '))}</p>`:''}
+              ${note?`<p>${escapeHTML(note)}</p>`:''}</details>`:''}
+          </div></article>`;
       }).join('');
     }
+
     function eventEvidenceState(item) { return !item.pending && item.status === 'verified' ? 'verified' : item.type && item.type !== 'unknown' ? 'typed' : 'lead'; }
     function layerMatches(item, layer) {
       return layer === 'all' || eventLayer(item.type).id === layer;
@@ -219,13 +260,15 @@
       const midX = (x1 + x2) / 2;
       return `M ${x1} ${y1} Q ${midX} ${Math.min(y1, y2) - lift} ${x2} ${y2}`;
     }
-    function renderVerifiedRoutes(list) {
+    function renderVerifiedRoutes(list,points) {
       const routePeople = state.selectedId ? list.filter(person => person.id === state.selectedId) : list;
       routePeople.forEach(person => {
         for (const segment of routeSegments(person, true)) {
           if (!layerMatches(segment.from, state.layer) || !layerMatches(segment.to, state.layer)) continue;
-          const from = places[segment.from.place];
-          const to = places[segment.to.place];
+          if(state.frame!=='schematic'&&(!hasReference(segment.from)||!hasReference(segment.to)))continue;
+          const from = points[segment.from.place];
+          const to = points[segment.to.place];
+          if(!from||!to)continue;
           const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           path.setAttribute('d', routePath(from.x, from.y, to.x, to.y));
           path.setAttribute('class', `route verified-route ${person.id === state.selectedId ? 'selected' : 'dim'}`);
@@ -245,8 +288,12 @@
       const period = selectedPeriod();
       return start <= period.end && Math.max(start, end) >= period.start;
     }
-    function mappedEvents(person) {
-      return person.placeLeads.filter(event => eventInTimeScope(event) && layerMatches(event, state.layer) && (!state.verifiedOnly || (isVerified(event)&&supportedRefs(event).length)) && event.place && places[event.place]);
+    // Use the existing panel for evidence without a place key. This selection
+    // must never become a location, enter the index or supply a route endpoint.
+    const OFF_INDEX=':off-index';
+    function matchesEventFilter(item) {
+      return layerMatches(item,state.layer) && eventInTimeScope(item)
+        && (!state.verifiedOnly || (isVerified(item)&&supportedRefs(item).length));
     }
     function uniqueEventSources(event) {
       return [...new Map(supportedRefs(event).map(sourceRecord).filter(ref => ref?.url).map(ref => [ref.url, ref])).values()];
@@ -264,9 +311,12 @@
       document.querySelectorAll('[data-mode]').forEach(button=>{button.classList.toggle('active',button.dataset.mode===state.mode);button.setAttribute('aria-pressed',String(button.dataset.mode===state.mode));});
       document.documentElement.lang = en ? 'en' : 'zh-CN';
       document.documentElement.dataset.lang = state.lang;
+      document.querySelector('.skip-link').textContent=en?'Skip to atlas':'跳到地图';
+      document.querySelector('.site-nav').setAttribute('aria-label',en?'Main navigation':'主导航');
+      document.querySelector('.language-switch').setAttribute('aria-label',en?'Language':'语言');
+      document.querySelector('.hero-visual').setAttribute('aria-label',en?'Selected records':'履历选读');
       document.title = en ? 'Power in Motion — A Digital Atlas of Modern China' : '权力迁徙图 · 中国近现代政治人物地图';
-      document.querySelectorAll('.sea-label').forEach((label,index)=>{label.textContent=(en?['East China Sea','South China Sea','Schematic map']:['东海','南海','地理示意图'])[index];});
-      document.querySelectorAll('[data-lang]').forEach(button=>{button.classList.toggle('active',button.dataset.lang===state.lang);button.setAttribute('aria-pressed',String(button.dataset.lang===state.lang));});
+      document.querySelectorAll('button[data-lang]').forEach(button=>{button.classList.toggle('active',button.dataset.lang===state.lang);button.setAttribute('aria-pressed',String(button.dataset.lang===state.lang));});
       const allEvidence = evidenceCounts(people.flatMap(person=>person.placeLeads));
       labelText('topStatus',en ? `Research collection · ${atlasData.meta?.asOf || '2026-10-05'} · ${quality.people} people · ${allEvidence.supported} sourced events` : `研究样本 · ${atlasData.meta?.asOf || '2026-10-05'} · ${quality.people} 位人物 · ${allEvidence.supported} 条有来源事件`);
       document.querySelector('.brand-name').innerHTML=en?'POWER IN MOTION <span class="cn-note">权力迁徙图</span>':'权力迁徙图 <span class="cn-note">POWER IN MOTION</span>';
@@ -274,10 +324,8 @@
       document.querySelector('.brand-name').setAttribute('aria-label',en?'Power in Motion — Home':'权力迁徙图 — 返回首页');
       labelText('heroEyebrow',en?'1840 — 2026 · MODERN CHINA':'1840 — 2026 · 中国近现代');
       document.getElementById('hero-title').innerHTML=en?'Where do<br><em>political lives begin?</em><span class="cn-note">政治人物从哪里来？</span>':'政治人物<br><em>从哪里来？</em><span class="cn-note">Where do political lives begin?</span>';
-      labelText('heroDek',en?'Explore the places that shaped political lives in modern China: local communities, schools, movements, and centers of power. Open each biography to inspect its sources and limits.':'从地方社会、学校、政治组织到权力中心，探索中国近现代政治人物的空间经历。打开人物档案，逐项检查来源与证据边界。');
+      labelText('heroDek',en?'Trace where political figures in modern China studied, organized and held office. Check each record against its sources.':'从求学、参与政治活动到任职，中国近现代政治人物曾在哪里留下足迹？点开一条履历，查阅这段经历的出处。');
       document.getElementById('enterAtlas').innerHTML=en?'Explore the atlas <span aria-hidden="true">↗</span>':'进入地图 <span aria-hidden="true">↗</span>';
-      labelText('guidedMode',en?'Follow one life':'跟随一位人物');
-      const caption=document.querySelector('.hero-caption'); if(caption)caption.textContent=en?'Selected records, not a reconstructed journey.':'精选履历记录，不代表实际行程还原。';
       document.querySelector('.section-intro .eyebrow').textContent=en?'01 / EXPLORE THE ATLAS':'01 / 探索地图';
       labelText('atlas-title',en?'Start with a place. Follow a life.':'从一处地点，进入一段人生。');
       const subtitle=document.querySelector('.section-intro > div > .cn-note'); if(subtitle)subtitle.textContent=en?'从一处地点，进入一段人生。':'Start with a place. Follow a life.';
@@ -293,10 +341,10 @@
       coverageFilter.textContent=en?'Sourced events only':'仅显示有来源事件';
       coverageFilter.setAttribute('aria-pressed',String(state.verifiedOnly));coverageFilter.classList.toggle('active',state.verifiedOnly);
       personSearch.placeholder=en?'Search name, role, or entity':'搜索姓名、角色或政治实体';personSearch.setAttribute('aria-label',personSearch.placeholder);
-      document.querySelector('.map-panel').setAttribute('aria-label',en?'Schematic map of biographical places':'人物履历地点示意图');
+      document.querySelector('.map-panel').setAttribute('aria-label',en?'Map of biographical places':'人物履历地点图');
       document.querySelector('.map-key').setAttribute('aria-label',en?'Location legend':'地点图例');
       const legendGroups=new Map();eventLayers.forEach(layer=>{if(!legendGroups.has(layer.marker))legendGroups.set(layer.marker,[]);legendGroups.get(layer.marker).push(layer[en?'en':'zh']);});
-      document.querySelector('.map-key').innerHTML=[...legendGroups].map(([kind,labels])=>`<div class="key-row"><span class="key-mark ${kind}"></span>${escapeHTML(labels.join(' · '))}</div>`).join('')+`<div class="key-row"><span class="key-mark ghost"></span>${en?'Unreviewed lead':'待核线索'}</div>`;
+      document.querySelector('.map-key').innerHTML=[...legendGroups].map(([kind,labels])=>`<div class="key-row"><span class="key-mark ${kind}"></span>${escapeHTML(labels.join(' · '))}</div>`).join('')+`<div class="key-row" id="leadKey"><span class="key-mark ghost"></span>${en?'Unreviewed lead':'待核线索'}</div>`;
       document.querySelector('.timeline-head span').textContent=en?'OVERLAPPING PERIODS':'重叠时期';
       document.querySelector('.discovery-label').textContent=en?'RESEARCH NOTE · READING THE EVIDENCE':'研究说明 · 阅读证据';
       document.querySelector('#discovery h3').textContent=en?'A line is a way to read a life. It is not proof of a journey.':'连线帮助阅读履历，并不证明一次旅程。';
@@ -332,16 +380,26 @@
     function renderEvent(item) {
       const en = state.lang === 'en';
       const verified = isVerified(item);
-      const date = eventYear(item) === null ? (en ? 'Date not established' : '日期未核定') : ((en ? item.dateTextEn : item.dateTextZh) || item.dateText || String(eventYear(item))); 
+      const date = eventYear(item) === null ? (en ? 'Date not established' : '日期未核定') : ((en ? item.dateTextEn : item.dateTextZh) || item.dateText || String(eventYear(item)));
       const title = (en ? item.titleEn : item.titleZh) || item.placeText || item.raw || mapPlaceLabel(item.place);
       const refs = verified ? uniqueEventSources(item) : [];
-      const links = refs.map((ref, index) => `<a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHTML(ref.title)}"><span class="source-number">${en ? 'Source' : '来源'} ${index + 1}</span><span class="source-title">${escapeHTML(ref.title)} ↗</span></a>`).join('');
-      const notes = [...new Set(refs.map(ref => en ? ref.evidenceNoteEn : ref.evidenceNoteZh).filter(Boolean))];
-      const evidence = (notes.length || refs.length) ? `<details class="event-evidence"><summary>${en ? 'What the source supports' : '来源支持的内容'}</summary><p class="event-evidence-meta">${evidenceMeta(item, refs).map(value => `<span>${escapeHTML(value)}</span>`).join('')}</p>${refs.length ? `<div class="event-source-locator"><p class="event-source-locator-label">${en ? 'Source location' : '来源定位'}</p>${sourceLocatorCards(refs)}</div>` : ''}</details>` : '';
-      const strength = refs.length ? `<span class="evidence-strength">${refs.length === 1 ? (en ? '1 cited source' : '1 条引用来源') : (en ? `${refs.length} cited source URLs` : `${refs.length} 条引用来源`)}</span>` : '';
-      const unavailable = verified && !verifiedEvents({placeLeads:[item]}).length ? (en ? 'Shown in the record; excluded from route connections.' : '保留于档案，不参与路径连线。') : '';
-      return `<div id="event-${escapeHTML(item.id)}" class="path-item ${pathClass(item.type)} ${verified ? 'verified-event' : 'pending-event'}"><small>${escapeHTML(date)} · ${escapeHTML(pathLabel(item))}</small><strong>${escapeHTML(title)}</strong><span>${escapeHTML(verified ? ((en ? item.placeEn : item.placeText) || item.placeText || '') + ' · ' + (item.spatialRelation==='jurisdiction' ? (en?'Jurisdiction; presence not inferred':'任职辖区，不推断到场') : item.spatialRelation==='ancestral_origin' ? (en?'Native place; not a travel event':'籍贯，不代表迁移事件') : pathNote(item)) : (en ? 'Event details awaiting source review.' : '事件细节待逐项核验。'))} ${escapeHTML(unavailable)}</span>${links ? `<div class="event-sources">${links}</div>` : ''}${strength}${evidence}</div>`;
+      const countLabel = en ? `${refs.length} cited source${refs.length===1?'':'s'}` : `${refs.length} 条引用来源`;
+      const links = refs.map((ref,index)=>`<div><span class="source-number">${String(index+1).padStart(2,'0')}</span>${originalLink(ref,'source-title')}</div>`).join('');
+      const evidence = refs.length ? `<details class="event-evidence">
+        <summary>${countLabel} <span>${en?'View evidence':'查看依据'}</span></summary>
+        <div class="event-evidence-meta">${evidenceMeta(item).map(value => `<span>${escapeHTML(value)}</span>`).join('')}</div>
+        <div class="event-source-locator">${sourceLocatorCards(item,refs)}</div></details>
+        <div class="event-sources">${links}</div>` : '';
+      const place = (en?item.placeEn:item.placeText) || item.placeText || '';
+      const limited = ['jurisdiction','ancestral_origin','organizational_affiliation'].includes(item.spatialRelation);
+      const detail = limited ? spatialLabel(item) : pathNote(item);
+      const unavailable = verified && !verifiedEvents({placeLeads:[item]}).length ? (en ? 'Excluded from route connections.' : '不参与路径连线。') : '';
+      const description = verified ? [place,detail].filter(Boolean).join(' · ') : (en?'Event details awaiting source review.':'事件细节待逐项核验。');
+      return `<div id="event-${escapeHTML(item.id)}" class="path-item ${pathClass(item.type)} ${verified?'verified-event':'pending-event'}">
+        <small>${escapeHTML(date)} · ${escapeHTML(pathLabel(item))}</small>
+        <strong>${escapeHTML(title)}</strong><span>${escapeHTML(description)} ${escapeHTML(unavailable)}</span>${evidence}</div>`;
     }
+
     function renderDossier() {
       const person=selectedPerson(); const en=state.lang==='en';
       if(!person){dossier.innerHTML=en?'<div class="empty-dossier"><strong>Select a person</strong><span>Open a profile from the map or the people list.</span></div>':'<div class="empty-dossier"><strong>选择一位人物</strong><span>从地图或左侧人物列表进入档案。</span></div>';return;}
@@ -352,9 +410,9 @@
       const entityText=(en ? person.politicalEntitiesEn : person.politicalEntitiesZh)?.length ? (en ? person.politicalEntitiesEn : person.politicalEntitiesZh).join(' · ') : (person.entities||[]).length?person.entities.join(' · '):(person.coverage?`${en?'Coverage scope':'覆盖范围'}: ${person.coverage}`:(en?'Entity pending':'政治实体待核'));
       const status=en ? `Collection reviewed · ${atlasData.meta?.asOf || '2026-10-05'}` : `样本整理日 · ${atlasData.meta?.asOf || '2026-10-05'}`;
       const periodText=en?`${person.periods.length} linked ${person.periods.length===1?'period':'periods'}`:`${person.periods.length} 个关联时期`;
-      const sourceHtml=refs.length?refs.map(ref=>`<li><a href="${escapeHTML(ref.url||'#')}" target="_blank" rel="noreferrer">${escapeHTML(ref.title||ref.source_id||'Source')}</a><span>${escapeHTML(ref.tier||'')} ${ref.scope?`· ${escapeHTML(ref.scope)}`:''}</span></li>`).join(''):`<li>${en?'No normalized source link attached yet.':'尚未挂接规范化来源链接。'}</li>`;
+      const sourceHtml=refs.length?refs.map(ref=>`<li><a href="${escapeHTML(ref.url||'#')}" target="_blank" rel="noreferrer">${escapeHTML(originalTitle(ref))}</a><span>${escapeHTML(sourceTierText(ref))} ${ref.scope?`· ${escapeHTML(ref.scope)}`:''}</span></li>`).join(''):`<li>${en?'No normalized source link attached yet.':'尚未挂接规范化来源链接。'}</li>`;
       const claimHtml=`<p>${escapeHTML(en ? (person.summaryEn || person.claim) : (person.summaryZh || person.claimZh))}</p>`;
-      const fieldSources=key=>(person.fieldEvidence?.[key] || []).map(sid=>sourceRecord({sourceId:sid})).filter(ref=>ref?.url).map((ref,i)=>`<a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(ref.title)}">[${i+1}]</a>`).join(' ');
+      const fieldSources=key=>(person.fieldEvidence?.[key] || []).map(sid=>sourceRecord({sourceId:sid})).filter(ref=>ref?.url).map((ref,i)=>`<a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(originalTitle(ref))}">[${i+1}]</a>`).join(' ');
       const lifeHtml=`<div class="life-facts"><div><small>${en?'BORN':'出生日期'}</small><strong>${escapeHTML(person.birthDate || (en?'Unestablished':'尚未核定'))}</strong>${fieldSources('birthDate')}</div><div><small>${en?'DIED / STATUS':'卒日 / 状态'}</small><strong>${escapeHTML(person.deathDate || (person.lifeStatus==='living_as_of_source' ? (en?'Living at source date':'来源时点在世') : (en?'Unestablished':'尚未核定')))}</strong>${fieldSources(person.deathDate?'deathDate':'lifeStatus')}</div></div><p class="status-note">${escapeHTML(en?person.statusNoteEn:person.statusNoteZh)}${person.statusAsOf ? ` · ${escapeHTML(person.statusAsOf)}` : ''}</p>`;
       const gapsHtml=person.gaps?.length ? `<details class="profile-gaps"><summary>${en?'Research gaps & source conflicts':'缺证与史料分歧'} <span>${person.gaps.length}</span></summary>${person.gaps.map(gap=>`<p>${escapeHTML(en?gap.reasonEn:gap.reasonZh)}</p>`).join('')}</details>` : `<p class="coverage-note">${en?'No unresolved issue was logged in this review. This does not establish an exhaustive biography.':'本轮未登记未决项；这不等于已穷尽全部生平史料。'}</p>`;
       const claimEvidenceHtml=claims.length?claims.map(claim=>{ const claimText=en?(claim.textEn||claim.textZh):(claim.textZh||claim.textEn); const sourceCount=(claim.sourceRefs||[]).length; return `<div class="claim-evidence"><p>${escapeHTML(claimText||'—')}</p><span>${(en?'Summary based on cited events':'依据已列来源整理的概述')} · ${sourceCount} ${en?'linked sources':'条关联来源'}</span></div>`; }).join(''):`<div class="claim-evidence"><p>${en?'No structured claim has been entered yet.':'尚未录入结构化主张。'}</p></div>`;
@@ -378,130 +436,599 @@
         <div class="path-block"><div class="path-title"><strong>${en?'Sourced chronology':'有来源履历'}</strong><span>${verified.length} ${en?'EVENTS':'条事件'}</span></div><p class="record-scope-note">${en?'Full biographical record — this section keeps all recorded years, regardless of map filters.':'完整人物档案——此处保留全部已录入年份，不受地图筛选限制。'}</p><p class="evidence-strength">${en?`${evidence.single} single-source events · ${evidence.multiple} with multiple source URLs. Multiple links are not automatically independent corroboration.`:`${evidence.single} 条单一来源事件 · ${evidence.multiple} 条关联多个来源网址。多个链接不自动构成独立交叉核验。`}</p><p class="coverage-note">${en?`${verified.length} sourced events · ${pending.length} unresolved ${pending.length===1?'lead':'leads'}. This chronology covers major life stages; each entry retains its evidence limits.`:`${verified.length} 条有来源事件 · ${pending.length} 条未决线索。年表覆盖主要人生阶段，各项保留证据边界。`}</p><div class="path-list">${leadHtml}</div>${pendingHtml}${gapsHtml}</div>
         <details class="evidence-details"><summary>${en?'Sources & uncertainty':'来源与不确定性'} <span>${refs.length} ${en?'SOURCES':'个来源'}</span></summary><div class="claim-evidence-list"><div class="info-label">${en?'CLAIM EVIDENCE':'主张证据'}</div>${claimEvidenceHtml}</div><ul class="source-list">${sourceHtml}</ul>${notes?`<div class="uncertainty-note"><strong>${en?'Original notes / uncertainty':'原始备注 / 不确定性'}</strong><p>${escapeHTML(notes)}</p></div>`:''}</details>`;
     }
+    // Geographic reference points are independent of evidence and the original
+    // schematic layout. Only an explicit, sourced presence with city-level
+    // precision is drawn. Relationships outside the frame remain in the index.
+    function hasReference(item){
+      return isVerified(item) && item.spatialRelation==='documented_presence'
+        && item.coordinateStatus==='schematic_city' && item.coordinatePrecision==='city'
+        && supportedRefs(item).length>0 && !!placeReferences.places[item.place];
+    }
+    function mapFrame(){
+      const svg=document.getElementById('mapSvg');
+      const schematic=state.frame==='schematic', en=state.lang==='en';
+      svg.dataset.projection=state.frame;
+      svg.querySelectorAll('[data-frame]').forEach(node=>node.style.display=node.dataset.frame===state.frame?'':'none');
+      const frame=svg.querySelector(`[data-frame="${state.frame}"]`).dataset;
+      const height=Number(frame.height);
+      svg.setAttribute('viewBox',`0 0 900 ${height}`);
+      svg.style.aspectRatio=`900 / ${height}`;
+      document.getElementById('mapFrames').setAttribute('aria-label',en?'Map view':'地图视图');
+      const names={east:['East Asia','东亚'], world:['World','世界'], schematic:['Schematic','示意图']};
+      document.querySelectorAll('[data-map-frame]').forEach(button=>{
+        const key=button.dataset.mapFrame;
+        button.setAttribute('aria-pressed',String(key===state.frame));
+        button.textContent=names[key][en?0:1];
+      });
+      if(schematic)return places;
+      const west=Number(frame.west), north=Number(frame.north), scale=900/(Number(frame.east)-west);
+      const vertical=scale/Math.cos(Number(frame.parallel)*Math.PI/180);
+      const projected={};
+      for(const [key,p] of Object.entries(placeReferences.places)){
+        const x=(p.lon+(p.lon<west?360:0)-west)*scale;
+        const y=(north-p.lat)*vertical;
+        if(x>=0&&x<=900&&y>=0&&y<=height)projected[key]={x,y};
+      }
+      return projected;
+    }
+    function placeReferenceNote(key,entries){
+      const p=placeReferences.places[key], en=state.lang==='en';
+      const marked=entries.filter(({item})=>hasReference(item)).length;
+      if(!marked||!p)return `<p class="place-reference">${en?
+        'No point in the geographic views. These records are available in the schematic and in the index.':
+        '这些记录保留在示意图和地点索引中，未在地理视图单独落点。'}</p>`;
+      const label=p.type.startsWith('ADM')?(en?'Area reference':'县区参考点'):
+        p.type.startsWith('MT')?(en?'Terrain reference':'山地参考点'):(en?'Locality reference':'城镇参考点');
+      const info=en?`${marked} of ${entries.length} ${entries.length===1?'record meets':'records meet'} the map criteria. The point identifies a locality, not an event address.`:
+        `本地 ${entries.length} 条记录中有 ${marked} 条符合地理图条件。此点仅用于辨认方位，不代表事件发生的具体地址。`;
+      return `<p class="place-reference">${label} · <a href="https://www.geonames.org/${p.id}/" target="_blank" rel="noopener noreferrer">GeoNames · ${escapeHTML(p.name)} ↗</a><span>${info}</span></p>`;
+    }
+    function showMapContext(dots,visible,openPlace){
+      const en=state.lang==='en';
+      const aside=document.getElementById('otherPlaces');
+      aside.replaceChildren();
+      aside.hidden=true;
+      if(state.frame==='schematic')return;
+      const other=[], outside=[];
+      for(const [key,entries] of dots){
+        const selection=entries.filter(entry=>entry.person.id===state.selectedId);
+        if(!selection.length||visible.get(key)?.some(e=>e.person.id===state.selectedId))continue;
+        (selection.some(entry=>hasReference(entry.item))?outside:other).push(key);
+      }
+      for(const keys of [outside,other]){
+        if(!keys.length)continue;
+        const line=document.createElement('div');
+        const label=document.createElement('span');
+        label.textContent=keys===outside?(en?'Beyond the frame':'图幅之外'):(en?'Schematic only':'仅见于示意图');
+        line.appendChild(label);
+        keys.forEach(key=>{
+          const button=document.createElement('button');
+          button.type='button';
+          button.dataset.place=key;
+          button.dataset.focusKey='other-'+key;
+          button.setAttribute('aria-controls','placeDetails');
+          button.setAttribute('aria-expanded',String(key===state.placeKey));
+          button.textContent=mapPlaceLabel(key)+' ↗';
+          button.addEventListener('click',()=>openPlace(key));
+          line.appendChild(button);
+        });
+        aside.appendChild(line);
+        aside.hidden=false;
+      }
+    }
+    function updateFrame(frame){
+      if(state.frame===frame)return;
+      state.frame=frame;
+      renderMap();
+      window.atlasFrameChange?.();
+    }
+
+
+    // An inset uses the same projected points and coastline. It only appears
+    // for a tight group of selected places and never displaces a map point.
+    function localInset(entries,unit,openPlace,emphasize){
+      const mount=document.getElementById('localInset');
+      const en=state.lang==='en', ns=labelLayer.namespaceURI;
+      mount.replaceChildren();
+      mount.hidden=true;
+      if(state.frame!=='east')return;
+      const active=entries.filter(p=>p.selected);
+      let group=[];
+      for(const a of active){
+        const near=active.filter(b=>Math.hypot(a.point.x-b.point.x,a.point.y-b.point.y)<Math.max(25,13*unit));
+        if(near.length>group.length)group=near;
+      }
+      if(group.length<2)return;
+      const isDelta=group.every(e=>['hongkong','macau','guangzhou','xiangshan','shenzhen','zhuhai','foshan','huiyang','hengqin','humen','xinhuichakeng'].includes(e.key));
+      if(!isDelta)return;
+      const left=447,top=432,w=73,h=41;
+      const art=document.createElementNS(ns,'svg');
+      art.setAttribute('viewBox',`${left} ${top} ${w} ${h}`);
+      art.setAttribute('aria-hidden','true');
+      art.setAttribute('focusable','false');
+      const coast=document.createElementNS(ns,'use');
+      coast.setAttribute('href','#estuaryShore');art.appendChild(coast);
+      const anchors={
+        guangzhou:[-4,-3],xiangshan:[-6,0],macau:[-5,4.5],hongkong:[4.6,2.3],
+        shenzhen:[5,-3],foshan:[-4,1.2],zhuhai:[-6,3],hengqin:[-4,4],
+        humen:[6,-4],xinhuichakeng:[-4,-2],huiyang:[-3,-4]
+      };
+      const title=document.createElement('span');
+      title.textContent=en?'Pearl River Delta':'珠江三角洲';
+      mount.append(title,art);
+      mount.hidden=false;
+      const box=[];
+      for(const e of active){
+        if(!Object.hasOwn(anchors,e.key))continue;
+        const {x,y}=e.point;
+        if(x<left||x>left+w||y<top||y>top+h)continue;
+        const group=document.createElementNS(ns,'g');
+        group.dataset.insetPlace=e.key;
+        const point=e.circle.cloneNode();
+        point.setAttribute('r','1.22');
+        point.classList.add('inset-dot');
+        const name=document.createElementNS(ns,'text');
+        const [dx,dy]=anchors[e.key];
+        name.textContent=!en&&e.key==='xiangshan'?'香山':e.name;
+        name.setAttribute('text-anchor',dx>0?'start':'end');
+        name.setAttribute('x',x+dx);name.setAttribute('y',y+dy);
+        const leader=document.createElementNS(ns,'path');
+        leader.setAttribute('class','label-leader');
+        leader.setAttribute('d',`M${x} ${y} L${x+dx} ${y+dy}`);
+        group.append(leader,point,name);art.appendChild(group);
+        const bounds=name.getBBox();
+        if(bounds.x<left||bounds.x+bounds.width>left+w||bounds.y<top||bounds.y+bounds.height>top+h||
+          box.some(b=>bounds.x<b.x+b.width+1&&bounds.x+bounds.width+1>b.x&&bounds.y<b.y+b.height+.6&&bounds.y+bounds.height+.6>b.y)){
+          mount.hidden=true;mount.replaceChildren();return;
+        }
+        box.push(bounds);
+        group.addEventListener('click',()=>openPlace(e.key));
+        group.addEventListener('pointerenter',()=>emphasize(e));
+        group.addEventListener('pointerleave',()=>emphasize(null));
+      }
+    }
+
+
+    function drawPlaceLabels(entries,unit,openPlace,emphasize){
+      const ns=labelLayer.namespaceURI;
+      const size=Math.max(13,12.5*unit);
+      const height=labelLayer.ownerSVGElement.viewBox.baseVal.height;
+      const occupied=[];
+      const reserved=labelLayer.ownerSVGElement;
+      const transform=reserved.getScreenCTM();
+      const scaleBox=document.getElementById('mapScale').getBoundingClientRect();
+      if(transform&&scaleBox.width)occupied.push({x:(scaleBox.x-transform.e)*unit,y:(scaleBox.y-transform.f)*unit,w:scaleBox.width*unit,h:scaleBox.height*unit});
+      const overlap=(a,b,pad=0)=>a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.h+pad&&a.y+a.h+pad>b.y;
+      const protectedPoints=entries.filter(e=>e.selected).map(({point})=>({
+        x:point.x-7*unit,y:point.y-7*unit,w:14*unit,h:14*unit
+      }));
+      const visible=entries.filter(e=>e.selected||state.mode==='explore'||!state.selectedId)
+        .sort((a,b)=>Number(b.selected)-Number(a.selected));
+      for(const entry of visible){
+        const label=document.createElementNS(ns,'text');
+        label.setAttribute('class',`place-label ${entry.evidence} ${entry.selected?'selected-label':''}`);
+        label.setAttribute('aria-hidden','true');
+        label.style.fontSize=`${size}px`;
+        label.style.strokeWidth=`${3.4*unit}px`;
+        label.dataset.labelPlace=entry.key;
+        label.textContent=state.lang==='zh'&&entry.key==='xiangshan'?'香山':entry.name;
+        labelLayer.appendChild(label);
+        entry.label=label;
+      }
+      for(const entry of visible)entry.width=entry.label.getComputedTextLength();
+      for(const entry of visible){
+        const {point,key,label,width,selected}=entry;
+        // Allocate labels by their actual width. Prefer the free side of a
+        // line at its endpoints, then fall back to compact alternatives.
+        const left=-width-10*unit, right=10*unit;
+        const hints=state.frame==='east'?{
+          beijing:[right,-10],nanjing:[right,-9],guangzhou:[left,-16],xiangshan:[left-12*unit,6],
+          hongkong:[right+6*unit,11],macau:[left,26],tokyo:[left,-22],
+          shanghai:[right,9],taipei:[right,6],shenzhen:[right,-15]
+        }:state.frame==='world'?{
+          honolulu:[right,13],tokyo:[right,-14],beijing:[left,-17],nanjing:[right,2],
+          guangzhou:[left,0],xiangshan:[left,21],hongkong:[right,22],macau:[left,38]
+        }:{
+          honolulu:[right,13],nanjing:[left,-10],guangzhou:[right+6*unit,-14],
+          xiangshan:[left-8*unit,9],hongkong:[right+2*unit,14],macau:[left,24],
+          tokyo:[unit>1.25?left:right,-13],japan_region:[unit>1.25?left:right,11],
+          beijing:[right,-8]
+        };
+        const preferred=Object.hasOwn(hints,key)?hints[key]:null;
+        const candidates=[...(preferred?[preferred]:[]),[right,0],[left,0],[right,-14],[left,-14],[right,14],[left,14],[-width/2,18],[-width/2,-18]];
+        if(selected)candidates.push([right,-29],[left,-29],[right,31],[left,31],[-width/2,35],[-width/2,-35]);
+        let position=null;
+        for(const [dx,dy] of candidates){
+          const x=point.x+dx,y=point.y+dy*unit;
+          const box={x,y:y-size*.59,w:width,h:size*1.18};
+          if(box.x<8*unit||box.x+box.w>900-8*unit||box.y<12||box.y+box.h>height-6)continue;
+          if(occupied.some(other=>overlap(box,other,4*unit))||protectedPoints.some(other=>overlap(box,other)))continue;
+          position={x,y,box};break;
+        }
+        if(!position){label.remove();continue;}
+        const {x,y,box}=position;
+        occupied.push(box);
+        label.setAttribute('x',x);label.setAttribute('y',y);
+        label.addEventListener('click',()=>openPlace(key));
+        label.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')emphasize(entry);});
+        label.addEventListener('pointerleave',()=>emphasize(null));
+        const toX=Math.max(x,Math.min(point.x,x+width));
+        const toY=Math.max(box.y,Math.min(point.y,box.y+box.h));
+        const length=Math.hypot(toX-point.x,toY-point.y);
+        if(length>10.5*unit){
+          const leader=document.createElementNS(ns,'line');
+          const ux=(toX-point.x)/length,uy=(toY-point.y)/length;
+          leader.setAttribute('x1',point.x+ux*6*unit);leader.setAttribute('y1',point.y+uy*6*unit);
+          leader.setAttribute('x2',toX-ux*2*unit);leader.setAttribute('y2',toY-uy*2*unit);
+          leader.setAttribute('class','label-leader');labelLayer.prepend(leader);
+        }
+      }
+    }
+
     function renderMap() {
       const list=currentPeople(); const focus=selectedPerson(); const en=state.lang==='en';
       routeLayer.innerHTML=''; placeLayer.innerHTML=''; labelLayer.innerHTML='';
-      renderVerifiedRoutes(list);
-      const dots=new Map();
+      const points=mapFrame();
+      renderVerifiedRoutes(list,points);
+      const dots=new Map(), offIndex=[];
       list.forEach(person=>(person.placeLeads||[]).forEach(item=>{
-        if(!item.place || !places[item.place] || !layerMatches(item,state.layer) || !eventInTimeScope(item) || (state.verifiedOnly && !(isVerified(item)&&supportedRefs(item).length))) return;
+        if(!matchesEventFilter(item))return;
+        if(!item.place || !places[item.place]){
+          if(isVerified(item)&&supportedRefs(item).length)offIndex.push({item,person});
+          return;
+        }
         if(!dots.has(item.place)) dots.set(item.place, []);
         dots.get(item.place).push({item,person});
       }));
-      const labels = [];
-      dots.forEach((entries,key)=>{
+      const visible=new Map();
+      for(const [key,entries] of dots){
+        const mapped=state.frame==='schematic'?entries:entries.filter(entry=>hasReference(entry.item));
+        if(points[key]&&mapped.length)visible.set(key,mapped);
+      }
+      if(!dots.has(state.placeKey)&&!(state.placeKey===OFF_INDEX&&offIndex.length))state.placeKey=null;
+      const svg=document.getElementById('mapSvg'), ns=svg.namespaceURI;
+      // The viewBox is letterboxed on small screens. Work in CSS pixels even
+      // when the SVG is constrained by its height rather than its width.
+      const unit=1/(svg.getScreenCTM()?.a || 1);
+      const labels=[];
+      const picker=document.getElementById('placeSelect');
+      const submit=document.querySelector('#placeForm button');
+      const nameplate=document.getElementById('mapScale');
+      const scaleText=state.frame==='schematic'?(en?'Schematic · not to scale':'地点示意 · 非等比例'):(en?'Place references':'地点参考位置');
+      nameplate.textContent=scaleText;
+      picker.setAttribute('aria-label',en?'All places matching filters':'筛选下的全部地点');
+      picker.replaceChildren(new Option(en?`Place index (${dots.size})`:`地点索引（${dots.size}）`,''));
+      picker.disabled=!dots.size;
+      submit.textContent=en?'View':'查看';
+      const selectedPlaces=[], allPlaces=[];
+      for(const [key,all] of dots){
+        const entries=visible.get(key);
+        const name=mapPlaceLabel(key);
+        const count=new Set(all.map(e=>e.person.id)).size;
+        (all.some(e=>e.person.id===state.selectedId)?selectedPlaces:allPlaces).push({key,name,summary:`${name} · ${count} ${en?(count===1?'person':'people'):'位人物'}`});
+        if(!entries)continue;
         entries.sort((a,b)=>(Number(b.person.id===state.selectedId)-Number(a.person.id===state.selectedId)) || (Number(isVerified(b.item))-Number(isVerified(a.item))));
-        const {item,person}=entries[0], point=places[key], evidence=eventEvidenceState(item);
+        const {item,person}=entries[0], point=points[key], evidence=eventEvidenceState(item);
         const selected=person.id===state.selectedId;
-        const atPlace=[...new Set(entries.map(entry=>entry.person.id))];
-        const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
-        circle.setAttribute('cx',point.x);circle.setAttribute('cy',point.y);circle.setAttribute('r',selected?'7':'4');
+        const peopleCount=new Set(entries.map(entry=>entry.person.id)).size;
+        const summary=en?`${name} · ${peopleCount} ${peopleCount===1?'person':'people'} on map`:`${name} · 图中 ${peopleCount} 人`;
+        const circle=document.createElementNS(ns,'circle');
+        circle.setAttribute('cx',point.x);circle.setAttribute('cy',point.y);
+        circle.setAttribute('r',selected?Math.max(6.5,unit*4):Math.max(3.8,unit*1.7));
         circle.setAttribute('class',`place-dot ${pathClass(item.type)} ${evidence} ${selected?'selected-place':'context-place'}`);
-        circle.setAttribute('pointer-events','none');
-        const hit=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        const hit=document.createElementNS(ns,'circle');
         hit.setAttribute('cx',point.x);hit.setAttribute('cy',point.y);
-        hit.setAttribute('r',22*900/Math.max(280,document.getElementById('mapSvg').getBoundingClientRect().width));
-        hit.setAttribute('class','place-hit');hit.setAttribute('fill','transparent');hit.setAttribute('pointer-events','all');
-        hit.setAttribute('tabindex','0');hit.setAttribute('role','button');hit.dataset.place=key;hit.dataset.focusKey=`place-${key}`;
-        const name=`${mapPlaceLabel(key)} · ${atPlace.length}${en?' people; open all matching records':' 位人物；查看所有匹配记录'}`;
-        hit.setAttribute('aria-label',name);
-        const tip=document.createElementNS('http://www.w3.org/2000/svg','title');tip.textContent=name;hit.appendChild(tip);
-        placeLayer.appendChild(circle);placeLayer.appendChild(hit);
-        labels.push({key,point,evidence,selected});
-      });
-      const occupied=[];
-      const labelSize=Math.min(42, Math.max(13, 12*900/Math.max(280,document.getElementById('mapSvg').getBoundingClientRect().width)));
-      labels.sort((a,b)=>Number(b.selected)-Number(a.selected)).forEach(({key,point,evidence,selected})=>{
-        // Guided mode prioritizes one biography; free exploration labels the wider index.
-        if(state.mode==='guided' && focus && !selected) return;
-        const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-        label.setAttribute('class',`place-label ${evidence} ${selected?'selected-label':''}`);label.textContent=mapPlaceLabel(key);labelLayer.appendChild(label);
-        label.style.fontSize=`${labelSize}px`;
-        const width=label.getComputedTextLength();
-        const mapWidth=document.getElementById('mapSvg').getBoundingClientRect().width;
-        const unit=900/Math.max(280,mapWidth);
-        // Close Pearl River Delta points need more label clearance on small maps.
-        const deltaOffsets=mapWidth<600?{
-          guangzhou:[20*unit,-10*unit], xiangshan:[-width-10*unit,-2*unit],
-          hongkong:[12*unit,18*unit], macau:[-width-10*unit,22*unit]
-        }:{};
-        const preferred=deltaOffsets[key];
-        const candidates=[...(preferred?[preferred]:[]),[10,3],[-width-10,3],[10,-15],[-width-10,-15],[10,20],[-width-10,20],[12,-31],[-width-12,36]];
-        let position=null;
-        for(const [dx,dy] of candidates){
-          const box={x:point.x+dx,y:point.y+dy-labelSize/2,w:width,h:labelSize+3};
-          if(box.x<14 || box.x+box.w>886 || box.y<12 || box.y+box.h>(preferred?545:510)) continue;
-          if(occupied.some(other=>box.x<other.x+other.w+5 && box.x+box.w+5>other.x && box.y<other.y+other.h+3 && box.y+box.h+3>other.y)) continue;
-          position={dx,dy,box};break;
+        hit.setAttribute('r',18*unit);
+        hit.setAttribute('class','place-hit');hit.setAttribute('pointer-events','all');
+        // Keep the selected life keyboard-accessible without making Tab go
+        // through every background dot. The picker includes every place.
+        hit.setAttribute('tabindex',selected?'0':'-1');
+        hit.setAttribute('role','button');hit.dataset.place=key;hit.dataset.focusKey=`place-${key}`;
+        hit.setAttribute('aria-expanded',String(state.placeKey===key));
+        hit.setAttribute('aria-controls','placeDetails');
+        hit.setAttribute('aria-label',summary+(en?' · open matching records':' · 查看全部匹配记录'));
+        placeLayer.append(circle,hit);
+        labels.push({key,name,summary,point,evidence,selected,circle,hit});
+      }
+      // Dense clusters must not cover the selected person's markers.
+      for(const {selected,circle,hit} of labels)if(selected)placeLayer.append(circle,hit);
+      for(const group of [selectedPlaces,allPlaces]){
+        if(!group.length)continue;
+        const options=document.createElement('optgroup');
+        options.label=group===selectedPlaces ? (en?'Selected life':'当前人物') : (en?'Other places':'其他地点');
+        group.sort((a,b)=>a.name.localeCompare(b.name,en?'en':'zh-CN'));
+        for(const {key,summary} of group)options.appendChild(new Option(summary,key));
+        picker.appendChild(options);
+      }
+      picker.value=dots.has(state.placeKey)?state.placeKey:'';
+      submit.disabled=!picker.value;
+      picker.onchange=()=>{submit.disabled=!picker.value;};
+      document.getElementById('placeForm').onsubmit=event=>{
+        event.preventDefault();
+        if(picker.value)openPlace(picker.value);
+      };
+      function openPlace(key){
+        if(!dots.has(key)&&!(key===OFF_INDEX&&offIndex.length))return;
+        state.placeKey=key;
+        picker.value=key===OFF_INDEX?'':key;submit.disabled=key===OFF_INDEX;
+        for(const entry of labels)entry.hit.setAttribute('aria-expanded',String(entry.key===key));
+        for(const button of document.querySelectorAll('#otherPlaces button'))button.setAttribute('aria-expanded',String(button.dataset.place===key));
+        renderPlaceDetails(dots,offIndex);
+        scrollToElement(document.getElementById('placeDetails'));
+      }
+      // Resolve overlapping hit targets by the nearest real point. The label
+      // itself always goes to its own record, even in a crowded cluster.
+      function nearest(event,entry){
+        const matrix=svg.getScreenCTM();
+        if(!matrix||!event)return entry;
+        const at=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+        let result=entry,min=Infinity;
+        for(const current of labels){
+          const d=(current.point.x-at.x)**2+(current.point.y-at.y)**2;
+          if(d<min){min=d;result=current;}
         }
-        if(!position){label.remove();return;}
-        occupied.push(position.box);label.setAttribute('x',point.x+position.dx);label.setAttribute('y',point.y+position.dy);
-        if(preferred||Math.abs(position.dy)>8){const leader=document.createElementNS('http://www.w3.org/2000/svg','line');leader.setAttribute('x1',point.x);leader.setAttribute('y1',point.y);leader.setAttribute('x2',preferred?(position.dx>0?position.box.x-4:position.box.x+position.box.w+4):point.x+(position.dx>0?8:-8));leader.setAttribute('y2',point.y+position.dy);leader.setAttribute('class','label-leader');labelLayer.insertBefore(leader,label);}
-      });
-      placeLayer.querySelectorAll('[data-place]').forEach(point=>{
-        const open=event=>{
-          let key=point.dataset.place;
-          if(event?.type==='click'&&event.detail!==0){const svg=document.getElementById('mapSvg'),matrix=svg.getScreenCTM();if(matrix){const position=svg.createSVGPoint();position.x=event.clientX;position.y=event.clientY;const at=position.matrixTransform(matrix.inverse());key=[...dots.keys()].sort((a,b)=>Math.hypot(places[a].x-at.x,places[a].y-at.y)-Math.hypot(places[b].x-at.x,places[b].y-at.y))[0]||key;}}
-          state.placeKey=key;renderPlaceDetails(dots);scrollToElement(document.getElementById('placeDetails'));
-        };
-        point.addEventListener('click',open);point.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
-      });
+        return result;
+      }
+      let hovered=null;
+      function emphasize(entry){
+        if(entry===hovered)return;
+        hovered?.circle.classList.remove('over');
+        hovered?.label?.classList.remove('over');
+        hovered=entry;
+        hovered?.circle.classList.add('over');
+        hovered?.label?.classList.add('over');
+        nameplate.textContent=entry?.summary||scaleText;
+      }
+      for(const entry of labels){
+        const {hit,key}=entry;
+        hit.addEventListener('click',event=>openPlace(event.detail===0?key:nearest(event,entry).key));
+        hit.addEventListener('keydown',event=>{
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();openPlace(key);}
+        });
+        hit.addEventListener('focus',()=>emphasize(entry));
+        hit.addEventListener('blur',()=>emphasize(null));
+        hit.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')emphasize(nearest(e,entry));});
+        hit.addEventListener('pointerleave',()=>emphasize(null));
+      }
+      drawPlaceLabels(labels,unit,openPlace,emphasize);
+      localInset(labels,unit,openPlace,emphasize);
       const period=selectedPeriod();
       document.getElementById('mapTitle').textContent=state.period==='all'?(en?'All recorded years':'全部已录入年份'):`${periodLabel(period)} · ${state.timeScope==='life'?(en?'full lives':'完整生平'):(en?'period events':'本时期事件')}`;
-      const entries=[...dots.values()].flat();
+      showMapContext(dots,visible,openPlace);
+      const entries=[...visible.values()].flat();
+      const indexed=[...dots.values()].flat();
+      const total=indexed.length;
+      const selectedCount=entries.filter(e=>e.person.id===state.selectedId).length;
+      const geographic=state.frame!=='schematic';
       const mappedPeople=new Set(entries.map(entry=>entry.person.id)).size;
       document.getElementById('mapCount').textContent=en?`${mappedPeople} ON MAP / ${list.length} PROFILES`:`地图 ${mappedPeople} 人 / 档案 ${list.length} 人`;
       document.getElementById('timelineReadout').textContent=state.timeScope==='life'&&state.period!=='all'?(en?'Cohort: ':'人物时期：')+period.range:period.range;
-      const selectedRouteCount=focus?routeSegments(focus,true).filter(segment=>layerMatches(segment.from,state.layer)&&layerMatches(segment.to,state.layer)).length:0;
-      document.getElementById('mapStatus').textContent=en?`${entries.length} mapped records · ${selectedRouteCount} selected schematic links`:`${entries.length} 条地图记录 · 当前人物 ${selectedRouteCount} 段示意连接`;
-      document.getElementById('annotationTitle').textContent=focus?`${displayName(focus)} · ${en?'selected life':'当前人物'}`:(en?'A map of records, not a ranking.':'一张档案地图，不是历史排名。');
-      document.getElementById('annotationText').textContent=en?'Schematic connections between sourced, dated places — not reconstructed travel. Click any place to see every matching person.':'连线示意有来源、有日期的履历地点，不代表实际行程。点击地点可查看全部匹配人物。';
-      document.getElementById('mapDesc').textContent=en?`${entries.length} location records for ${mappedPeople} people match the active filters. The selected life has ${selectedRouteCount} schematic connections. Undated records never enter a period-specific map; jurisdictions and unordered dates do not form routes.`:`当前筛选显示 ${mappedPeople} 位人物的 ${entries.length} 条地点记录。当前人物有 ${selectedRouteCount} 段示意连接。日期不明的记录不进入时期地图，任职辖区和顺序不明的日期不组成路线。`;
-      renderSelectionBar();renderPlaceDetails(dots);
+      const links=routeLayer.childElementCount;
+      const linkText=en?`${links} ${links===1?'link':'links'}${focus?' for this life':''}`:`${focus?'当前人物 ':''}${links} 段连线`;
+      document.getElementById('leadKey').hidden=!entries.some(e=>!isVerified(e.item));
+      const countText=!total&&offIndex.length?
+        (en?`0 plotted · ${offIndex.length} outside index`:`图中 0 条 · 索引外 ${offIndex.length} 条`):geographic?(en?`${entries.length} plotted · ${total} indexed`:`图中 ${entries.length} 条 · 索引 ${total} 条`):
+        (en?`${total} indexed records`:`索引 ${total} 条记录`);
+      document.getElementById('mapStatus').textContent=countText+' · '+linkText;
+      document.getElementById('annotationTitle').textContent=geographic?
+        (en?'Where is presence documented?':'哪些地方有到场记录？'):(en?'How do the records connect?':'履历记录如何相连？');
+      document.getElementById('annotationText').textContent=geographic?
+        (en?'Points mark documented presence at city level. A dot shows one event type. Select a place to see all matching records. Lines show chronology, not travel routes.':'点位标示有城市级到场记录的地点，每个点只显示一种事件类型。点选地点可查阅全部匹配记录。连线仅表示先后，不代表实际行程。'):
+        (en?'Positions are schematic. Lines connect dated records and do not reconstruct journeys. Choose a place to see all matching people and events.':'点位仅作示意，连线表示有时间和来源依据的记录次序，不代表实际行程。选择地点查看相关人物与事件。');
+      const counts=document.getElementById('mapCoverage');
+      const world=indexed.filter(e=>hasReference(e.item)).length;
+      const sourced=indexed.filter(e=>isVerified(e.item)&&supportedRefs(e.item).length).length;
+      const leads=total-sourced;
+      counts.hidden=!total;
+      const coverage=en?
+        `Place index · ${sourced} sourced ${sourced===1?'event':'events'}${leads?` and ${leads} unreviewed ${leads===1?'lead':'leads'}`:''}.`:
+        `地点索引含 ${sourced} 条有来源事件${leads?`和 ${leads} 条待核线索`:''}。`;
+      counts.textContent=coverage+(geographic?(en?
+        ` ${world} ${world===1?'event meets':'events meet'} the map criteria${state.frame==='east'?`, ${entries.length} in this frame`:''}.`:
+        `其中 ${world} 条事件符合地理图条件${state.frame==='east'?`，本图幅内有 ${entries.length} 条`:''}。`):'');
+      document.getElementById('mapDesc').textContent=document.getElementById('mapStatus').textContent+(en?'. ':'。')+document.getElementById('annotationText').textContent;
+      const empty=document.getElementById('mapEmpty');
+      const note=document.getElementById('offIndexNote');
+      note.replaceChildren();
+      empty.hidden=entries.length>0;
+      const originLayer=state.layer==='ancestral';
+      const noPoints=originLayer?
+        (en?'Ancestral origin does not establish a visit. These records have no map points.':'籍贯或祖籍不能证明本人曾经到场，这些记录没有标为地图点位。'):
+        (en?'These sourced records have no place in the map index.':'这些有来源记录尚未关联地图索引中的地点。');
+      const excludedByDate=!total&&!offIndex.length&&state.period!=='all'&&state.timeScope==='period'&&
+        list.some(p=>p.placeLeads.some(item=>layerMatches(item,state.layer)&&!eventInTimeScope(item)&&isVerified(item)&&supportedRefs(item).length));
+      let message='';
+      if(!entries.length){
+        if(world)message=en?'The matching places are outside this frame. Switch to World.':'匹配的地点在图幅外，请切换至世界图。';
+        else if(total)message=en?'No city-level presence point. Open the schematic or place index.':'没有城市级到场点位，请查看示意图或地点索引。';
+        else if(offIndex.length)message=noPoints;
+        else if(excludedByDate)message=en?'No match in this period. Select “Full lives” for other years and undated records.':'本期没有匹配记录。切换为“完整生平”可包含其他年份与日期未定的记录。';
+        else message=en?'No records match. Try a different filter.':'没有匹配记录，请更换筛选条件。';
+      }
+      empty.textContent=message;
+      if(offIndex.length){
+        const action=document.createElement('button');
+        action.type='button';action.id='openOffIndex';
+        action.dataset.focusKey='off-index';
+        action.setAttribute('aria-controls','placeDetails');
+        action.textContent=en?`View ${offIndex.length} sourced ${offIndex.length===1?'record':'records'}${total?' outside the index':''} ↓`:
+          `查看${total?'索引外的':''} ${offIndex.length} 条有来源记录 ↓`;
+        action.addEventListener('click',()=>openPlace(OFF_INDEX));
+        (total?note:empty).appendChild(action);
+      }
+      renderSelectionBar(selectedCount);renderPlaceDetails(dots,offIndex);
     }
-    function renderSelectionBar() {
+    function renderSelectionBar(selectedCount) {
       const bar=document.getElementById('selectionBar');if(!bar)return;
       const person=selectedPerson(),en=state.lang==='en';
       if(!person){bar.innerHTML=`<span>${en?'No matching people. Try clearing a filter.':'没有匹配人物，请清除部分筛选。'}</span>`;return;}
-      bar.innerHTML=`<div class="selection-summary"><span class="eyebrow">${en?'SELECTED LIFE':'当前人物'}</span><strong>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></strong><span>${en?`${mappedEvents(person).length} mapped records in this view · ${person.placeLeads.length} in full record`:`本视图 ${mappedEvents(person).length} 条地图记录 · 完整档案 ${person.placeLeads.length} 条记录`}</span></div><div class="selection-actions"><button type="button" id="choosePerson">${en?'Choose person':'更换人物'}</button><button type="button" id="openFullRecord">${en?'Open full record ↓':'查看完整档案 ↓'}</button></div>`;
+      bar.innerHTML=`<div class="selection-summary"><span class="eyebrow">${en?'SELECTED LIFE':'当前人物'}</span><strong>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></strong><span>${en?`${selectedCount} shown · ${person.placeLeads.length} in full record`:`图中 ${selectedCount} 条 · 完整档案 ${person.placeLeads.length} 条`}</span></div><div class="selection-actions"><button type="button" id="choosePerson">${en?'Choose person':'更换人物'}</button><button type="button" id="openFullRecord">${en?'Open full record ↓':'查看完整档案 ↓'}</button></div>`;
       document.getElementById('openFullRecord').addEventListener('click',()=>window.atlasShowRecord());
       document.getElementById('choosePerson').addEventListener('click',()=>{if(disclosure)disclosure.open=true;const offset=atlasTopOffset();window.scrollTo({top:window.scrollY+personSearch.getBoundingClientRect().top-offset,behavior:'instant'});personSearch.focus({preventScroll:true});});
     }
-    function renderPlaceDetails(dots) {
-      const panel=document.getElementById('placeDetails');if(!panel)return;
-      const entries=dots.get(state.placeKey)||[],en=state.lang==='en';
-      panel.hidden=!entries.length;if(!entries.length){panel.innerHTML='';return;}
-      const grouped=new Map();entries.forEach(entry=>{if(!grouped.has(entry.person.id))grouped.set(entry.person.id,{person:entry.person,events:[]});grouped.get(entry.person.id).events.push(entry.item);});
+    function renderPlaceDetails(dots,offIndex) {
+      const panel=document.getElementById('placeDetails');
+      const unindexed=state.placeKey===OFF_INDEX;
+      const action=document.getElementById('openOffIndex');
+      action?.setAttribute('aria-expanded',String(unindexed));
+      const entries=unindexed?offIndex:(dots.get(state.placeKey)||[]),en=state.lang==='en';
+      panel.hidden=!entries.length;
+      if(!entries.length){panel.innerHTML='';return;}
+      const compact=unindexed&&entries.length>30;
+      const continuing=compact && panel.querySelector('[data-record-group]');
+      const expanded=new Set([...panel.querySelectorAll('details[data-record-group][open]')].map(d=>d.dataset.recordGroup));
+      const grouped=new Map();
+      entries.forEach(({item,person})=>{
+        if(!grouped.has(person.id))grouped.set(person.id,{person,events:[]});
+        grouped.get(person.id).events.push(item);
+      });
       const naming=placeDisplay[state.placeKey]||{};
       const nameNote=en?naming.noteEn:naming.noteZh;
-      panel.innerHTML=`<div class="place-details-head"><div><p class="eyebrow">${en?'SHARED PLACE':'共同地点'}</p><h4 tabindex="-1">${escapeHTML(en?(naming.detailEn||mapPlaceLabel(state.placeKey)):mapPlaceLabel(state.placeKey))}</h4>${en?`<p class="place-original-name" lang="zh-CN">${escapeHTML(mapPlaceLabel(state.placeKey,'zh'))}</p>`:''}${nameNote?`<p class="place-name-note">${escapeHTML(nameNote)}</p>`:''}<p>${en?`${grouped.size} ${grouped.size===1?'person':'people'} · ${entries.length} ${entries.length===1?'record':'records'} within the current filters`:`当前筛选下 ${grouped.size} 位人物 · ${entries.length} 条记录`}</p></div><button type="button" id="closePlaceDetails" aria-label="${en?'Close place records':'关闭地点记录'}">${en?'Close':'关闭'} ×</button></div><div class="place-people">${[...grouped.values()].map(({person,events})=>`<section class="place-person"><h5>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></h5><ul class="place-event-list">${events.sort((a,b)=>(eventYear(a)??9999)-(eventYear(b)??9999)).map(event=>`<li><button type="button" data-open-person="${escapeHTML(person.id)}" data-open-event="${escapeHTML(event.id)}"><strong>${escapeHTML((en?event.dateTextEn:event.dateTextZh)||event.dateText||eventYear(event)||(en?'Undated':'日期未定'))}</strong> ${escapeHTML((en?event.titleEn:event.titleZh)||event.raw||pathLabel(event))}<span class="place-record-location">${escapeHTML(en?(event.placeEn||mapPlaceLabel(event.place)):(event.placeText||mapPlaceLabel(event.place)))}${en&&event.placeText?`<span lang="zh-CN">${escapeHTML(event.placeText)}</span>`:''}</span><span>${en?'Open event & source ↗':'查看事件与来源 ↗'}</span></button></li>`).join('')}</ul></section>`).join('')}</div>`;
-      panel.querySelectorAll('[data-open-person]').forEach(button=>button.addEventListener('click',()=>openAtlasRecord(button.dataset.openPerson,[button.dataset.openEvent])));
-      document.getElementById('closePlaceDetails').addEventListener('click',()=>{const key=state.placeKey;state.placeKey=null;panel.hidden=true;window.atlasScrollMap();placeLayer.querySelector(`[data-place="${CSS.escape(key)}"]`)?.focus({preventScroll:true});});
+      const label=unindexed?(state.layer==='ancestral'?(en?'Ancestral origins':'籍贯与祖籍'):(en?'Outside the place index':'未关联索引地点的记录')):
+        en?(naming.detailEn||mapPlaceLabel(state.placeKey)):mapPlaceLabel(state.placeKey);
+      const local=unindexed?'':mapPlaceLabel(state.placeKey,'zh');
+      const rows=({person,events})=>{
+        const records=events.sort((a,b)=>(eventYear(a)??9999)-(eventYear(b)??9999)).map(event=>{
+          const sourced=isVerified(event)&&supportedRefs(event).length;
+          const date=(en?event.dateTextEn:event.dateTextZh)||event.dateText||eventYear(event)||(en?'Undated':'日期未定');
+          const title=(en?event.titleEn:event.titleZh)||event.raw||pathLabel(event);
+          const location=(en?event.placeEn:event.placeText)||(unindexed?'':mapPlaceLabel(event.place));
+          const original=en&&event.placeText!==local?event.placeText:'';
+          const placeText=[location!==label&&!title.includes(location)?location:'',original].filter(Boolean).join(' · ');
+          const action=sourced?(en?'Event & sources':'事件与来源'):(en?'Unreviewed lead':'待核线索');
+          const relation=sourced&&event.spatialRelation!=='documented_presence'?
+            (unindexed&&state.layer==='ancestral'?'':spatialLabel(event)):
+            unindexed?'':!hasReference(event)?(en?'Schematic only':'仅见于示意图'):'';
+          return `<li><button type="button" data-open-person="${escapeHTML(person.id)}" data-open-event="${escapeHTML(event.id)}">
+            <time>${escapeHTML(date)}</time><span class="place-event-text">${escapeHTML(title)}
+            ${placeText?`<span class="place-record-location">${escapeHTML(placeText)}</span>`:''}
+            ${relation?`<span class="place-record-limit">${escapeHTML(relation)}</span>`:''}
+            </span><span class="place-event-action">${action} ↗</span>
+          </button></li>`;
+        }).join('');
+        const name=`${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small>`;
+        const list=`<ul class="place-event-list">${records}</ul>`;
+        if(!compact)return `<section class="place-person"><h5>${name}</h5>${list}</section>`;
+        const id=escapeHTML(person.id);
+        const open=expanded.has(person.id)||(!continuing&&person.id===state.selectedId);
+        return `<details class="record-group" data-record-group="${id}" ${open?'open':''}>
+          <summary data-focus-key="unmapped-${id}"><span>${name}</span>
+          <span>${events.length} ${en?(events.length===1?'record':'records'):'条记录'}</span></summary>${list}</details>`;
+      };
+      panel.innerHTML=`<div class="place-details-head"><div>
+        <p class="eyebrow">${en?'Place records':'地点记录'}</p>
+        <h4 id="placeHeading" tabindex="-1">${escapeHTML(label)}${en&&local?`<span class="place-original-name" lang="zh-CN">${escapeHTML(local)}</span>`:''}</h4>
+        ${unindexed&&state.layer==='ancestral'?`<p class="place-name-note">${en?'These references identify ancestral origins. They do not establish a birthplace or a visit.':'下列记录说明籍贯或祖籍，不能据此推定出生地或本人到场。'}</p>`:''}
+        ${unindexed?'':placeReferenceNote(state.placeKey,entries)}
+        ${nameNote?`<p class="place-name-note">${escapeHTML(nameNote)}</p>`:''}
+        <p>${en?`${grouped.size} ${grouped.size===1?'person':'people'} · ${entries.length} ${entries.length===1?'record':'records'} within the current filters`:`当前筛选下 ${grouped.size} 位人物 · ${entries.length} 条记录`}</p>
+        </div><button type="button" id="closePlaceDetails" aria-label="${en?'Close place records':'关闭地点记录'}">${en?'Close':'关闭'} ×</button></div>
+        <div class="place-people">${[...grouped.values()].sort((a,b)=>Number(b.person.id===state.selectedId)-Number(a.person.id===state.selectedId)).map(rows).join('')}</div>`;
+      panel.querySelectorAll('[data-open-person]').forEach(button=>button.addEventListener('click',()=>openAtlasRecord(button.dataset.openPerson,[button.dataset.openEvent],button)));
+      document.getElementById('closePlaceDetails').addEventListener('click',()=>{
+        const key=state.placeKey;state.placeKey=null;panel.hidden=true;panel.replaceChildren();
+        const picker=document.getElementById('placeSelect');
+        picker.value='';document.querySelector('#placeForm button').disabled=true;
+        document.querySelectorAll('#otherPlaces [aria-expanded="true"],#placeLayer [aria-expanded="true"]').forEach(point=>point.setAttribute('aria-expanded','false'));
+        window.atlasScrollMap();
+        const point=document.querySelector(`[data-place="${CSS.escape(key)}"]`);
+        action?.setAttribute('aria-expanded','false');
+        const target=unindexed&&action?action:point?.tabIndex===0?point:picker;
+        const rect=target.getBoundingClientRect();
+        target.focus({preventScroll:rect.bottom<=innerHeight&&rect.top>=atlasTopOffset()});
+      });
     }
+
+    function openingMap(events) {
+      const map = document.getElementById('openingPlate').content.firstElementChild.cloneNode(true);
+      const en=state.lang==='en', ns='http://www.w3.org/2000/svg';
+      const labels={honolulu:[-13,-4],tokyo:[14,0],nanjing:[-12,-9],guangzhou:[14,10]};
+      const ocean=document.createElementNS(ns,'text');
+      ocean.setAttribute('class','ocean-name');
+      ocean.setAttribute('x',358);
+      ocean.setAttribute('y',106);
+      ocean.textContent=en?'Pacific Ocean':'太平洋';
+      map.appendChild(ocean);
+      for(const event of events){
+        const group=map.querySelector(`[data-city="${CSS.escape(event.place)}"]`);
+        if(!group)continue;
+        const [x,y]=labels[event.place];
+        const label=document.createElementNS(ns,'text');
+        label.setAttribute('x',x);label.setAttribute('y',y);
+        label.setAttribute('text-anchor',x<0?'end':'start');
+        label.textContent=mapPlaceLabel(event.place);
+        const hit=document.createElementNS(ns,'circle');
+        hit.setAttribute('r','21');hit.setAttribute('class','opening-hit');
+        group.append(label,hit);
+      }
+      return map;
+    }
+    function bindOpeningMap(container,events) {
+      const map=openingMap(events);
+      container.querySelector('.hero-record-head').after(map);
+      events.forEach(event=>{
+        const button=container.querySelector(`[data-hero-event="${CSS.escape(event.id)}"]`);
+        const point=map.querySelector(`[data-city="${CSS.escape(event.place)}"]`);
+        if(!point||!button)return;
+        const emphasize=on=>{
+          point.classList.toggle('highlighted',on);
+          button.classList.toggle('highlighted',on);
+        };
+        [point,button].forEach(node=>{
+          node.addEventListener('pointerenter',()=>emphasize(true));
+          node.addEventListener('pointerleave',()=>emphasize(false));
+        });
+        button.addEventListener('focus',()=>emphasize(true));
+        button.addEventListener('blur',()=>emphasize(false));
+        point.addEventListener('click',()=>button.click());
+      });
+    }
+
     function renderHeroRecord() {
-      const container=document.getElementById('heroRecord');if(!container)return;
-      const person=peopleById.get('p_sun_yat_sen'),en=state.lang==='en';if(!person)return;
+      const container=document.getElementById('heroRecord');
+      const person=peopleById.get('p_sun_yat_sen'), en=state.lang==='en';
+      if(!container || !person)return;
       const ids=['honolulu-school','tongmenghui','president','reorganization'].map(id=>`p_sun_yat_sen:full:${id}`);
       const events=ids.map(id=>person.placeLeads.find(event=>event.id===id)).filter(Boolean);
-      container.innerHTML=`<div class="hero-record-head"><span class="eyebrow">${en?'ONE LIFE · FOUR SOURCED RECORDS':'一位人物 · 四条有来源记录'}</span><h2>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></h2></div><ol class="hero-record-timeline">${events.map((event,index)=>`<li class="hero-record-step${index===0?' hero-record-step--anchor':''}"><button type="button" data-hero-event="${escapeHTML(event.id)}">${index===0?`<span class="hero-record-anchor-label">${en?'FIRST SOURCED RECORD':'第一条有来源记录'}</span>`:''}<time>${eventYear(event)}</time><strong>${escapeHTML(en?(event.placeEn||mapPlaceLabel(event.place)):mapPlaceLabel(event.place))}<span lang="${en?'zh-CN':'en'}">${escapeHTML(en?mapPlaceLabel(event.place,'zh'):(event.placeEn||mapPlaceLabel(event.place)))}</span></strong><span>${escapeHTML((en?event.titleEn:event.titleZh)||'')}</span><span class="hero-record-source">${en?'Read event & source ↗':'查看事件与来源 ↗'}</span></button></li>`).join('')}</ol><p class="hero-record-note">${en?'Selected biographical records; connecting marks are schematic, not a reconstructed travel route.':'精选履历记录；连接标记为示意，不是实际行程还原。'}</p>`;
-      container.querySelectorAll('[data-hero-event]').forEach(button=>button.addEventListener('click',()=>openAtlasRecord(person.id,[button.dataset.heroEvent])));
+      container.innerHTML=`<div class="hero-record-head">
+          <span class="eyebrow">${en?'Selected records':'履历选读'}</span>
+          <h2>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></h2>
+          <span class="hero-record-dates">${eventYear(events[0])}–${eventYear(events.at(-1))}</span>
+        </div><ol class="hero-record-timeline">${events.map(event=>{
+          const location=mapPlaceLabel(event.place);
+          const second=en?mapPlaceLabel(event.place,'zh'):(event.placeEn||mapPlaceLabel(event.place));
+          return `<li class="hero-record-step"><button type="button" data-hero-event="${escapeHTML(event.id)}" aria-describedby="heroRecordHint">
+            <time>${eventYear(event)}</time>
+            <strong>${escapeHTML(location)}<span lang="${en?'zh-CN':'en'}">${escapeHTML(second)}</span></strong>
+            <span class="step-description">${escapeHTML((en?event.titleEn:event.titleZh)||'')}</span>
+            <span aria-hidden="true" class="step-arrow">↗</span>
+          </button></li>`;
+        }).join('')}</ol>
+        <p class="hero-record-note" id="heroRecordHint">${en?'Select a city or year to inspect a record. Points mark cities, not exact addresses.':'点选城市或年份，查看事件与出处。点位只标示城市，不代表具体地址。'}</p>`;
+      bindOpeningMap(container,events);
+      container.querySelectorAll('[data-hero-event]').forEach(button=>button.addEventListener('click',()=>openAtlasRecord(person.id,[button.dataset.heroEvent],button)));
     }
-    function openAtlasRecord(personId,eventIds=[]) {
-      if(window.atlasOpenRecord){window.atlasOpenRecord(personId,eventIds);return;}
+
+    function openAtlasRecord(personId,eventIds=[],trigger=null) {
+      if(window.atlasOpenRecord){window.atlasOpenRecord(personId,eventIds,null,{trigger});return;}
       state.selectedId=personId;state.period='all';state.layer='all';state.timeScope='period';state.search='';personSearch.value='';state.verifiedOnly=false;state.placeKey=null;syncUI();window.atlasShowRecord(eventIds);
     }
     function atlasTopOffset() {
       return (document.querySelector('.topbar')?.getBoundingClientRect().height||0)+24;
     }
     window.atlasRecordOffset=node=>node&&node!==dossier&&dossier.contains(node)?(document.getElementById('recordContext')?.getBoundingClientRect().height||0)+10:0;
-    function scrollToElement(node) {
-      if(!node)return;const offset=atlasTopOffset()+window.atlasRecordOffset(node);
+    function scrollToElement(node,focus=true) {
+      if(!node)return;
+      const offset=atlasTopOffset()+window.atlasRecordOffset(node);
       const rect=node.getBoundingClientRect();
       window.scrollTo({top:window.scrollY+rect.top-offset,behavior:'instant'});
-      if(!node.matches('button,input,select,textarea,a[href],[tabindex]'))node.setAttribute('tabindex','-1');node.focus({preventScroll:true});
+      if(!focus)return;
+      const target=node.querySelector('.event-evidence>summary, .profile-map-return, #filterToggle, #choosePerson, .place-details-head h4')||node;
+      if(!target.matches('button,input,select,textarea,a[href],summary,[tabindex]'))target.tabIndex=-1;
+      target.focus({preventScroll:true});
     }
-    window.atlasShowRecord=(eventIds=[])=>{const event=eventIds.map(id=>document.getElementById(`event-${id}`)).find(Boolean);if(event){let parent=event.parentElement;while(parent&&parent!==dossier){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}}scrollToElement(event||dossier);};
-    window.atlasScrollMap=()=>scrollToElement(document.querySelector('.map-panel'));
+    window.atlasShowRecord=(eventIds=[],focus=true)=>{const event=eventIds.map(id=>document.getElementById(`event-${id}`)).find(Boolean);if(event){let parent=event.parentElement;while(parent&&parent!==dossier){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}}scrollToElement(event||dossier,focus);};
+    window.atlasScrollMap=()=>scrollToElement(document.querySelector(compactFilters.matches&&disclosure.open?'.map-panel':'.workspace'));
     function focusFilterControl() {
       (disclosure?.open ? personSearch : document.getElementById('filterToggle')).focus({preventScroll:true});
     }
@@ -544,16 +1071,27 @@
     const disclosure=document.getElementById('filterDisclosure');
     const compactFilters=window.matchMedia('(max-width:1199px)');
     if(disclosure){disclosure.open=!compactFilters.matches;compactFilters.addEventListener('change',event=>{disclosure.open=!event.matches;});}
-    document.addEventListener('click',event=>{if(event.target.closest('[data-back-map]'))window.atlasScrollMap();});
-    document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{window.researchBeforeLanguageChange?.();state.lang=button.dataset.lang;syncUI();}));
+    document.querySelectorAll('button[data-lang]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.lang!==state.lang){window.researchBeforeLanguageChange?.();state.lang=button.dataset.lang;syncUI();}}));
     document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{state.mode=button.dataset.mode;document.querySelectorAll('[data-mode]').forEach(item=>item.classList.toggle('active',item===button));syncUI();}));
-    personSearch.addEventListener('input',event=>{state.search=event.target.value.trim();syncUI();});
-    coverageFilter.addEventListener('click',()=>{state.verifiedOnly=!state.verifiedOnly;syncUI();});
+    personSearch.addEventListener('input',event=>{state.search=event.target.value.trim();state.placeKey=null;syncUI();});
+    coverageFilter.addEventListener('click',()=>{state.verifiedOnly=!state.verifiedOnly;state.placeKey=null;syncUI();});
+    document.querySelectorAll('[data-map-frame]').forEach(b=>b.addEventListener('click',()=>updateFrame(b.dataset.mapFrame)));
     let resizeFrame;
-    window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(renderMap);});
-    document.getElementById('enterAtlas').addEventListener('click',()=>window.atlasScrollMap());
+    window.addEventListener('resize',()=>{
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame=requestAnimationFrame(()=>{
+        if(document.getElementById('atlas').hidden)return;
+        const focus=document.activeElement;
+        const key=focus?.dataset?.focusKey, id=focus?.dataset?.openEvent;
+        const button=focus.closest('#selectionBar,#placeDetails')&&focus.id;
+        renderMap();
+        if(id)document.querySelector(`[data-open-event="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+        else if(key)document.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
+        else if(button)document.getElementById(button)?.focus({preventScroll:true});
+      });
+    });
+    document.getElementById('enterAtlas').dataset.view='atlas';
 
     syncUI();
 
-    const researchData = __RESEARCH_DATA__;
 /* Findings, method, stable evidence links and an opt-in four-stop tour. */
