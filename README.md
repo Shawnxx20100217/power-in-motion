@@ -49,6 +49,7 @@ The project used AI-assisted research compilation, translation, programming and 
 - `src/atlas.js`: filters, geographic and schematic views, place records and biographies.
 - `src/opening-map.svg` and `src/reference-maps.svg`: locally bundled physical map backgrounds.
 - `src/place-display.json`: short map labels, bilingual names and historical notes.
+- `src/inclusion-zh.json` holds Chinese translations of the existing selection rationales in `data/editorial-en.json`, keyed by person ID. The build checks both languages separately from review notes.
 - `src/research.js`: Findings, Method, evidence links and guided tour.
 - `data/atlas-data.json`: canonical research data and source catalog.
 - `data/editorial-en.json`: English editorial copy merged during the build.

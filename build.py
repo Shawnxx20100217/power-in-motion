@@ -138,9 +138,15 @@ place_references = load_place_references()
 check_opening_records()
 
 editorial = json.loads((root / 'data/editorial-en.json').read_text())
+inclusion_zh = json.loads((root / 'src/inclusion-zh.json').read_text(encoding='utf-8'))
+if inclusion_zh.keys() != {person['id'] for person in data['people']}:
+    raise ValueError('Selection rationales must match the person IDs in the atlas')
 for person in data['people']:
-    if person['nameZh'] in editorial:
-        person['editorial'] = editorial[person['nameZh']]
+    person['editorial'] = editorial.get(person['nameZh'], {})
+    person['inclusionBasisZh'] = inclusion_zh[person['id']]
+    for reason in (person['inclusionBasisZh'], person['editorial'].get('inclusion_en')):
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"Missing selection rationale for {person['id']}")
     if person.get('summaryEn'):
         person.setdefault('editorial', {})['summary_en'] = person['summaryEn']
 research = {

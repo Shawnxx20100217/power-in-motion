@@ -507,7 +507,8 @@
       const entityText=(en ? person.politicalEntitiesEn : person.politicalEntitiesZh)?.length ? (en ? person.politicalEntitiesEn : person.politicalEntitiesZh).join(' · ') : (person.entities||[]).length?person.entities.join(' · '):(person.coverage?`${en?'Coverage scope':'覆盖范围'}: ${person.coverage}`:(en?'Entity pending':'政治实体待核'));
       const status=en ? `Collection reviewed · ${atlasData.meta?.asOf || '2026-10-05'}` : `样本整理日 · ${atlasData.meta?.asOf || '2026-10-05'}`;
       const periodText=periods.filter(period=>person.periods.includes(period.id)).map(periodLabel).join(en?', ':'、')||'—';
-      const sourceHtml=refs.length?refs.map(ref=>`<li><a href="${escapeHTML(ref.url||'#')}" target="_blank" rel="noreferrer">${escapeHTML(originalTitle(ref))}</a><span>${escapeHTML(sourceTierText(ref))} ${ref.scope?`· ${escapeHTML(ref.scope)}`:''}</span></li>`).join(''):`<li>${en?'No normalized source link attached yet.':'尚未挂接规范化来源链接。'}</li>`;
+      const sourceScope=ref=>!en&&ref.scope==='Event-level historical evidence'?'事件级史料':ref.scope;
+      const sourceHtml=refs.length?refs.map(ref=>`<li><a href="${escapeHTML(ref.url||'#')}" target="_blank" rel="noreferrer">${escapeHTML(originalTitle(ref))}</a><span>${escapeHTML(sourceTierText(ref))} ${ref.scope?`· ${escapeHTML(sourceScope(ref))}`:''}</span></li>`).join(''):`<li>${en?'No normalized source link attached yet.':'尚未挂接规范化来源链接。'}</li>`;
       const claimHtml=`<p>${escapeHTML(en ? (person.summaryEn || person.claim) : (person.summaryZh || person.claimZh))}</p>`;
       const fieldSources=key=>(person.fieldEvidence?.[key] || []).map(sid=>sourceRecord({sourceId:sid})).filter(ref=>ref?.url).map((ref,i)=>`<a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" aria-label="${i+1} · ${escapeHTML(originalTitle(ref))}" title="${escapeHTML(originalTitle(ref))}">[${i+1}]</a>`).join(' ');
       const lifeHtml=`<div class="life-facts"><div><small>${en?'Born':'出生日期'}</small><strong>${escapeHTML(person.birthDate || (en?'Unestablished':'尚未核定'))}</strong>${fieldSources('birthDate')}</div><div><small>${en?'Died / status':'卒日 / 状态'}</small><strong>${escapeHTML(person.deathDate || (person.lifeStatus==='living_as_of_source' ? (en?'Living at source date':'来源时点在世') : (en?'Unestablished':'尚未核定')))}</strong>${fieldSources(person.deathDate?'deathDate':'lifeStatus')}</div></div><p class="status-note">${escapeHTML(en?person.statusNoteEn:person.statusNoteZh)}${person.statusAsOf ? ` · ${escapeHTML(person.statusAsOf)}` : ''}</p>`;
@@ -541,7 +542,7 @@
           </div>
         </div>
         <div class="info-section"><h4 class="info-label">${en?'Education & early career':'教育与早期经历'}</h4><p>${escapeHTML(en?person.educationSummaryEn:person.educationSummaryZh)}</p></div>
-        <div class="info-section"><h4 class="info-label">${en?'Why this record is included':'纳入理由'}</h4><p>${escapeHTML(en?(person.inclusionBasisEn||'Included under the project’s political influence criteria.'):(person.inclusionBasisZh||person.notesZh||'按项目纳入标准记录。'))}</p></div>
+        <div class="info-section"><h4 class="info-label">${en?'Why this record is included':'纳入理由'}</h4><p>${escapeHTML(en?person.inclusionBasisEn:person.inclusionBasisZh)}</p></div>
         
         <div class="path-block">
           <div class="path-title"><h4 id="chronology" tabindex="-1">${en?'Sourced chronology':'有来源履历'}</h4><span>${verified.length} ${en?'events':'条事件'}</span></div>
