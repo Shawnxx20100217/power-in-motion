@@ -69,6 +69,7 @@
     const y=anchor?window.scrollY+anchor.getBoundingClientRect().top-headerHeight()-
       Math.max(focus?24:0,Math.min(mark.offset||0,Math.max(24,innerHeight-headerHeight()-120))):mark.scroll;
     window.scrollTo({top:y,behavior:'instant'});
+    holdReadingPosition(anchor);
     if(focus)anchor?.focus({preventScroll:true});
     if(activeView==='method')updateMethodPosition();
     return true;
@@ -96,6 +97,7 @@
     const header = document.querySelector('.topbar').getBoundingClientRect().height + (window.atlasRecordOffset?.(node)||0);
     const rect=node.getBoundingClientRect();
     window.scrollTo({top:window.scrollY + rect.top - header - 22, behavior:'instant'});
+    holdReadingPosition(node);
   }
   function personName(id) {const p = peopleById.get(id); return p ? displayName(p) : id;}
   function sourceLinks(event) {
@@ -263,10 +265,13 @@
         (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)${tr(',', '，')}
         ${tr('rounded to 0.01° for display. The date refers to the gazetteer extract.','经纬度四舍五入到 0.01°。下列日期为地名表提取日期。')}
         <a href="data/place-references.json" download>${tr('Download place references','下载地点参考表')} · ${safe(placeReferences.retrieved)} ↓</a></p>
-      <p>${tr('The opening map uses four city points. All geographic maps use modern physical features with no political boundaries. The Pearl River Delta inset enlarges closely spaced places. Map layers from','首页小图使用四个城市参考点。各地理图只显示现代自然地理背景，不绘政治边界。珠三角局部图用于分辨相近地点。底图与首页城市点来自')}
+      <p>${tr('The opening map uses four city points. All geographic maps use modern physical features with no political boundaries. The Pearl River Delta inset enlarges closely spaced places. Map layers from','首页地图使用四个城市参考点。各地理图只显示现代自然地理背景，不绘政治边界。珠三角局部图用于分辨相近地点。底图与首页城市点来自')}
         <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/" target="_blank" rel="noopener noreferrer">Natural Earth · ${tr('land and water','陆地与水系')} 1:50m</a> ·
         <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/" target="_blank" rel="noopener noreferrer">${tr('land','陆地')} 1:10m</a> ·
-        <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/" target="_blank" rel="noopener noreferrer">${tr('populated places','聚落')} 1:10m</a></p></div>`;
+        <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/" target="_blank" rel="noopener noreferrer">${tr('populated places','聚落')} 1:10m</a> ·
+        <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/" target="_blank" rel="noopener noreferrer">${tr('shaded relief','地形晕渲')}</a> ·
+        <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-ocean-bottom/" target="_blank" rel="noopener noreferrer">${tr('ocean bottom','海底地形')}</a></p>
+      <p>${tr('Cover portrait','首页肖像')} · <a href="https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg" target="_blank" rel="noopener noreferrer">${tr('Sun Yat-sen, 1911','孙中山，1911 年')}</a> · ${tr('K. T. Thompson, Shanghai, via Wikimedia Commons. The portrait illustrates the profile and does not enter the event evidence.','上海同生照相馆，取自维基共享资源。肖像供辨识人物，不计入事件证据。')}</p></div>`;
   }
   function renderMethod() {
     const contentsOpen=viewNodes.method.querySelector('#methodContents')?.open ?? (window.innerWidth>850);
@@ -364,9 +369,9 @@
       else a.removeAttribute('aria-current');
     });
     document.querySelector('[data-home]').setAttribute('aria-current',atHome?'page':'false');
-    document.getElementById('startTour').textContent=tr('90-second tour','90秒导览');
-    document.getElementById('guidedMode').textContent=tr('Take the 90-second tour','开始90秒导览');
-    document.getElementById('heroResearchLine').innerHTML=`<span>${quality.people} ${tr('people','位人物')} · ${research.findings.meta.eventCount.toLocaleString('en')} ${tr('sourced events','条有来源事件')}</span><a href="${withLanguage('#findings')}" data-view="findings">${tr('Findings','研究发现')} ↗</a>`;
+    document.getElementById('startTour').textContent=tr('90-second tour','90 秒导览');
+    document.getElementById('guidedMode').textContent=tr('Take the 90-second tour','开始 90 秒导览');
+    document.getElementById('heroResearchLine').innerHTML=`<span>${quality.people} ${tr('people','位人物')}<i aria-hidden="true"></i>${research.findings.meta.eventCount.toLocaleString('en')} ${tr('sourced events','条有来源事件')}</span><a href="${withLanguage('#findings')}" data-view="findings">${tr('Findings','研究发现')}</a>`;
     const origin=history.state?.origin;
     const fromMethod=origin?.mark.kind==='method';
     const showReturn=!!returnFinding||fromMethod;
@@ -416,6 +421,7 @@
     if(!node||!node.getBoundingClientRect().height)return;
     const offset=node.classList.contains('path-item')?Math.min(innerHeight*.35,Math.max(12,mark.offset)):mark.offset;
     window.scrollTo({top:window.scrollY+node.getBoundingClientRect().top-recordOffset(node)-offset,behavior:'instant'});
+    holdReadingPosition(node);
   }
   function updateViews() {
     const newLanguage=lastLanguage!==state.lang;

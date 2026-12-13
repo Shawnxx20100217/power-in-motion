@@ -102,6 +102,9 @@ def build(land, lakes, rivers, inset_land):
             d=shape_path(source, layer, *frame)
             if d:
                 result.append(f'  <path class="ref-{layer}" fill-rule="evenodd" d="{d}"/>')
+            if layer == 'land':
+                pad = 395 if name == 'east' else 0
+                result.append(f'  <image href="assets/{name}-relief.webp" x="{-pad}" width="{WIDTH + 2*pad}" height="{height}" preserveAspectRatio="none"/>')
         result.append('</g>')
     with ZipFile(inset_land) as archive:
         d = shape_path(shapes(archive,'inset'), 'inset', *FRAMES['east'])

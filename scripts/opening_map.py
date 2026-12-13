@@ -11,8 +11,8 @@ from struct import unpack_from
 import sys
 from zipfile import ZipFile
 
-WIDTH = 600
-WEST, EAST, NORTH, SOUTH = 100, 214, 48, 12
+WIDTH = 720
+WEST, EAST, NORTH, SOUTH = 64, 216, 80, -25
 SCALE = WIDTH / (EAST - WEST)
 LAT_SCALE = SCALE / cos(radians(30))
 HEIGHT = round((NORTH - SOUTH) * LAT_SCALE, 1)
@@ -108,17 +108,22 @@ def build(land_path, cities_path):
     with ZipFile(land_path) as land, ZipFile(cities_path) as places:
         points = cities(places)
         outlines = ''.join(shoreline(land))
-    grid = ' '.join(f'M{project(lon,0)[0]:.1f},0v{HEIGHT}' for lon in range(105,214,15))
-    grid += ' '+' '.join(f'M0,{project(0,lat)[1]:.1f}h600' for lat in range(15,48,10))
+    grid = ' '.join(f'M{project(lon,0)[0]:.1f},0v{HEIGHT}' for lon in range(75,216,15))
+    grid += ' '+' '.join(f'M0,{project(0,lat)[1]:.1f}h{WIDTH}' for lat in range(-20,80,10))
     marks = []
     for city in CITIES:
         x, y = points[city]
         marks.append(f'  <g data-city="{city.lower()}" transform="translate({x:.1f} {y:.1f})"><circle r="4.5"/></g>')
     return '\n'.join([
         '<!-- Natural Earth land 1:50m v4.1 and populated places 1:10m v5.1.2. No routes. -->',
-        f'<svg id="openingMap" aria-hidden="true" viewBox="0 0 {WIDTH} {HEIGHT}" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg id="openingMap" aria-hidden="true" data-west="{WEST}" data-east="{EAST}" data-north="{NORTH}" data-parallel="30" viewBox="0 0 {WIDTH} {HEIGHT}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">',
+        '  <defs>',
+        '    <linearGradient id="coast-fade"><stop offset="0.12" stop-color="#f8f7f1"/><stop offset="0.39" stop-color="#f8f7f1" stop-opacity="0"/></linearGradient>',
+        '  </defs>',
         f'  <path class="coast" fill-rule="evenodd" d="{outlines}"/>',
+        f'  <image href="assets/opening-relief.webp" width="{WIDTH}" height="{HEIGHT}" preserveAspectRatio="none"/>',
         f'  <path class="graticule" d="{grid}"/>',
+        f'  <rect class="plate-fade" width="{WIDTH}" height="{HEIGHT}" fill="url(#coast-fade)"/>',
         *marks,
         '</svg>\n'
     ])

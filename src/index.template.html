@@ -7,6 +7,8 @@
   <meta name="description" content="An English–Chinese digital humanities atlas of 72 political lives in modern China. Explore sourced biographies, reproducible findings and an explicit research method." />
   <title>Power in Motion — A Digital Atlas of Modern China</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23192d3d%22%2F%3E%3Cpath%20d%3D%22M6%2023Q8%209%2025%208%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2223%22%20r%3D%223.6%22%20fill%3D%22%23f2efe7%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%225.5%22%20fill%3D%22%23c8533e%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/SourceSans3VF-Upright.ttf.woff2" as="font" type="font/woff2" crossorigin>
   <style>__SITE_CSS__</style>
 </head>
 <body>
@@ -24,21 +26,27 @@
   <div class="site-shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <span class="brand-kicker">POLITICAL ATLAS / 1840–2026</span>
-        <a class="brand-name" href="#?lang=en" data-home aria-label="Power in Motion — Home">POWER IN MOTION <span class="cn-note" style="display:inline;font-size:11px;letter-spacing:.08em">权力迁徙图</span></a>
+        <a class="brand-name" href="#?lang=en" data-home aria-label="Power in Motion — Home">
+          <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+            <path d="M5 29Q10 8 31 8M6 29Q26 28 31 8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="6" cy="29" r="4.2" fill="currentColor"/>
+            <circle cx="31" cy="8" r="6" fill="var(--vermilion)" stroke="var(--paper)" stroke-width="2"/>
+          </svg>
+          <span class="brand-wordmark">Power in Motion <span class="cn-note" lang="zh-CN">权力迁徙图</span></span>
+        </a>
       </div>
       <nav class="site-nav" aria-label="Main navigation"><a href="#atlas" data-view="atlas">Atlas</a><a href="#findings" data-view="findings">Findings</a><a href="#method" data-view="method">Method</a><button id="startTour" type="button">90-second tour</button></nav>
-      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span id="topStatus">Research edition · 05 Oct 2026</span><div class="language-switch" aria-label="Language"><button class="active" data-lang="en">EN</button><button data-lang="zh">中文</button></div></div>
+      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span id="topStatus">Research edition · 05 Oct 2026</span><div class="language-switch" aria-label="Language"><button class="active" data-lang="en" lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button></div></div>
     </header>
 
     <main>
       <section class="hero" tabindex="-1" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" id="heroEyebrow">1840 — 2026 · MODERN CHINA</p>
-          <h1 id="hero-title">Where do<br><em>political lives begin?</em><span class="cn-note">政治人物从哪里来？</span></h1>
-          <p class="hero-dek" id="heroDek">Trace where political figures in modern China studied, organized and held office. Check each record against its sources.</p>
+          <p class="atlas-imprint"><span id="heroEyebrow">An atlas of modern China</span><span>1840–2026</span></p>
+          <h1 id="hero-title"><span><em>Where</em> do</span> political lives begin?</h1>
+          <p class="hero-dek" id="heroDek"></p>
           <div class="hero-actions">
-            <button class="button-primary" id="enterAtlas">Explore the atlas <span aria-hidden="true">↗</span></button>
+            <button class="button-primary" id="enterAtlas">Explore the atlas <span aria-hidden="true">→</span></button>
             <button class="button-quiet" id="guidedMode">Follow a path</button>
           </div>
           <div id="heroResearchLine" class="hero-research-line"></div>
@@ -48,7 +56,7 @@
 
       <section class="atlas-wrap" id="atlas" aria-labelledby="atlas-title">
         <div class="section-intro">
-          <div><p class="eyebrow">01 / EXPLORE THE ATLAS</p><h2 id="atlas-title">Start with the map. Follow the people.</h2><span class="cn-note">先看地图，再进入人物。</span></div>
+          <h2 id="atlas-title">Explore the atlas</h2>
           <p>Periods can overlap. Counts on this map describe the current sample; they do not rank historical importance.</p>
         </div>
 
@@ -85,12 +93,10 @@
 
           <section class="map-panel" aria-label="Political life paths map">
             <div id="selectionBar" class="selection-bar"></div>
-            <div class="map-header">
-              <div class="map-heading"><h3 id="mapTitle">All periods · Life paths</h3><span id="mapCount">SAMPLE</span></div>
-              <div class="map-status" id="mapStatus" role="status">Indicative coordinates · field-level verification in progress</div>
-            </div>
+            <div id="selectionStatus" class="sr-only" role="status" aria-atomic="true"></div>
             <div class="map-stage">
               <div class="map-tools">
+                <h3 id="mapTitle">All recorded years</h3>
                 <div id="mapFrames" role="group" aria-label="Map view">
                   <button type="button" data-map-frame="east">East Asia</button>
                   <button type="button" data-map-frame="world">World</button>
@@ -111,6 +117,10 @@
               <span id="mapScale"></span><p id="mapEmpty" hidden></p>
               <div id="localInset" hidden></div>
               </div>
+              <div class="map-header">
+                <span id="mapCount"></span>
+                <div class="map-status" id="mapStatus" role="status"></div>
+              </div>
               <div id="otherPlaces" hidden></div>
               <div class="map-annotation"><strong id="annotationTitle">Five overlapping eras, one field of view.</strong><span id="mapCoverage"></span><span id="offIndexNote"></span><span id="annotationText">Switch periods to watch political entities and life paths enter the same map.</span></div>
               <div class="map-key" aria-label="Location legend"><div class="key-row"><span class="key-mark birth"></span>Birthplace</div><div class="key-row"><span class="key-mark education"></span>Education</div><div class="key-row"><span class="key-mark activity"></span>Political activity</div><div class="key-row"><span class="key-mark appointment"></span>Public office</div></div>
@@ -123,8 +133,8 @@
             <section id="placeDetails" class="place-details" hidden aria-labelledby="placeHeading"></section>
           </section>
 
-          <aside class="dossier" id="dossier" tabindex="-1"></aside>
         </div>
+        <aside class="dossier" id="dossier" tabindex="-1" aria-labelledby="profileHeading"></aside>
 
         <div class="discovery-strip" id="discovery">
           <div>

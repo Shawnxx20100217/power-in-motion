@@ -10,9 +10,9 @@ Where did these political lives unfold after birth? The atlas connects 72 profil
 
 ## Exploring the atlas
 
-- The opening map links four selected records from Sun Yat-sen’s life to their citations. Try the [1912 inauguration in Nanjing](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Apresident). Search the atlas in either language by name, role or political entity.
+- The opening map links four selected records from Sun Yat-sen’s life to their citations. Try the [1912 inauguration in Nanjing](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Apresident). Search the atlas in either language by name, role or political entity. A full name appears before mentions in other biographies. Press Enter to confirm an exact name or a single matching result.
 - Choose [East Asia](https://shawnxx20100217.github.io/power-in-motion/#atlas?lang=en), [World](https://shawnxx20100217.github.io/power-in-motion/#atlas?frame=world&lang=en) or the [schematic view](https://shawnxx20100217.github.io/power-in-motion/#atlas?frame=schematic&lang=en). The place index includes locations outside the current map. Select a place for all its matching records. When several records share a marker, its color represents one category, with priority given to the selected person.
-- A period selection shows only dated events whose intervals intersect that period. **Full lives** shows the entire biographies of the associated people. The complete biographical record below the map always retains all recorded years.
+- A period selection shows only dated events whose intervals intersect that period. **Full lives** shows the entire biographies of the associated people. The complete biographical record below the map always retains all recorded years. A filter never substitutes a different person. For instance, Sun Yat-sen died in 1925. Selecting 1937–1945 keeps his record available and shows other people’s locations without drawing a route for him. **All periods** restores his timeline. A missing date or a profile outside the designated group is described separately.
 - Filter birthplaces, ancestral origins and upbringing separately. The link below the map opens sourced records outside the place index. When no indexed place matches, the same link appears on the map. For example, all 23 ancestral records can be read without assigning a personal visit.
 - Select a destination group, center or period to inspect the exact records contributing to its count. The five periods overlap. Their denominators differ. A separate period-by-tier matrix in Method gives profile coverage.
 - Open the [dated comparisons](https://shawnxx20100217.github.io/power-in-motion/#findings/learning-before-center?records=all&lang=en) to inspect a learning record and a later center record together. The 51 pairs belong to 18 people. Each person counts once in this result. The sequence alone cannot establish a causal effect.
@@ -42,7 +42,8 @@ The project used AI-assisted research compilation, translation, programming and 
 
 ## Structure
 
-- `index.html`: generated standalone website and GitHub Pages entry point. Edit the source files below instead.
+- `index.html`: generated GitHub Pages entry point. Edit the source files below, then rebuild.
+- `assets/`: local relief images, a portrait and [OFL fonts](assets/fonts/README.md).
 - `src/index.template.html`: page structure and build placeholders.
 - `src/styles.css`: responsive layout, bilingual typography and visual styling.
 - `src/atlas.js`: filters, geographic and schematic views, place records and biographies.
@@ -70,14 +71,17 @@ python3 build.py
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. No package install, account or API key is required. The HTML also opens directly from disk. Download links need the accompanying `data` directory. To regenerate only the findings, run `python3 scripts/compute_findings.py`.
+Open `http://localhost:8000`. No package install, account or API key is required. For offline reading, keep `index.html` alongside the `assets` directory and the `data` directory used by download links. External references still need a connection. To regenerate only the findings, run `python3 scripts/compute_findings.py`.
 
 ### Optional map regeneration
 
-The normal build uses the checked-in SVGs. Map display requires no external tile service. All map backgrounds use simplified modern physical features without political boundaries. The equirectangular projections use standard parallels of 30° for the opening and World maps and 34° for East Asia and its Pearl River Delta inset. Distortion increases toward the poles.
+The normal build uses the checked-in SVGs and WebP images. Map display requires no external tile service. All map backgrounds use simplified modern physical features without political boundaries. The equirectangular projections use standard parallels of 30° for the opening and World maps and 34° for East Asia and its Pearl River Delta inset. Distortion increases toward the poles.
 
 - The interactive points come from the [GeoNames geographical database](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The selected references retain GeoNames IDs. Coordinates were rounded to 0.01° and joined to the atlas’s place keys. A reference can represent a nearby town, a county or a university’s city. Historical names remain attached to the original records.
 - The public-domain [Natural Earth physical layers](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) and [populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) supply the coastlines, rivers, lakes and four opening-map cities. The inset uses [1:10m land](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/). Source versions are 4.1.0 for 1:50m land, 5.0.0 for lakes and rivers, 5.1.1 for 1:10m land and 5.1.2 for populated places.
+
+- The relief combines Natural Earth [shaded relief](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/) and [ocean bottom](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-ocean-bottom/) in the same map frames. It supplies geographic context only. It conveys no historical boundaries or evidence of travel.
+- The opening portrait of [Sun Yat-sen in 1911](https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg) is credited to K. T. Thompson, Shanghai, via Wikimedia Commons. The credit links to the image record and its public-domain statement.
 
 To regenerate the map artwork, download the named Natural Earth ZIP archives, then run the following from the repository root with the input paths adjusted as needed.
 
@@ -85,6 +89,12 @@ To regenerate the map artwork, download the named Natural Earth ZIP archives, th
 python3 scripts/opening_map.py ne_50m_land.zip ne_10m_populated_places_simple.zip
 python3 scripts/reference_maps.py ne_50m_land.zip ne_50m_lakes.zip ne_50m_rivers_lake_centerlines.zip ne_10m_land.zip
 python3 build.py
+```
+
+If a map frame changes, regenerate its relief after the SVG step. This optional step uses Node.js and `sharp` (tested with 0.35.6) with the unzipped 16,200 × 8,100 Natural Earth grids.
+
+```sh
+node scripts/relief.cjs SR_LR.tif OB_LR.tif
 ```
 
 GitHub Pages serves the `main` branch root. Commit the updated source/data and generated `index.html` together when publishing a change. This repository contains only the public website and its research materials.

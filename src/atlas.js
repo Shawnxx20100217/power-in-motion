@@ -237,7 +237,62 @@
       return layer === 'all' || eventLayer(item.type).id === layer;
     }
     function selectedPerson() { return peopleById.get(state.selectedId) || null; }
-    function currentPeople() { return people.filter(person => { const periodMatch = state.period === 'all' || person.periods.includes(state.period); const haystack = [person.nameZh, person.nameEn, ...(person.roles || []), ...(person.rolesEn || []), ...(person.entities || []), ...(person.politicalEntitiesEn || []), ...(person.politicalEntitiesZh || []), person.notesZh, person.notesEn, person.claim, person.claimZh, person.inclusionBasisEn, person.officeImpactEn].filter(Boolean).join(' ').toLowerCase(); return periodMatch && (!state.verifiedOnly || person.placeLeads.some(item=>isVerified(item)&&supportedRefs(item).length)) && (!state.search || haystack.includes(state.search.toLowerCase())); }); }
+    // A filter describes the map population. Only choosing a person (or
+    // following a record link) changes the biography the reader is following.
+    function inPeriod(person) {
+      return state.period==='all'||person.periods.includes(state.period);
+    }
+    function inSearch(person) {
+      if(!state.search)return true;
+      const text=[person.nameZh,person.nameEn,...(person.roles||[]),...(person.rolesEn||[]),
+        ...(person.entities||[]),...(person.politicalEntitiesEn||[]),...(person.politicalEntitiesZh||[]),
+        person.notesZh,person.notesEn,person.claim,person.claimZh,person.inclusionBasisEn,person.officeImpactEn];
+      return text.filter(Boolean).join(' ').toLowerCase().includes(state.search.toLowerCase());
+    }
+    function nameMatch() {
+      if(!state.search)return null;
+      const term=state.search.toLowerCase();
+      const exact=people.filter(p=>[p.nameZh,p.nameEn].some(name=>name?.toLowerCase()===term));
+      return exact.length===1?exact[0]:null;
+    }
+    function currentPeople() {
+      const matches=people.filter(person=>inPeriod(person)&&inSearch(person)&&
+        (!state.verifiedOnly||person.placeLeads.some(item=>isVerified(item)&&supportedRefs(item).length)));
+      // Keep contextual mentions searchable. An exact name takes precedence.
+      const exact=nameMatch(),index=exact?matches.indexOf(exact):-1;
+      if(index>0)matches.unshift(...matches.splice(index,1));
+      return matches;
+    }
+    function profileYear(value) {
+      const match=String(value||'').match(/^(\d{4})(?:-|$)/);
+      return match ? Number(match[1]) : null;
+    }
+    function lifeDates(person) {
+      const born=profileYear(person.birthDate),died=profileYear(person.deathDate);
+      if(born&&died)return `${born}–${died}`;
+      if(born)return state.lang==='en'?`b. ${born}`:`${born} 年生`;
+      if(died)return state.lang==='en'?`d. ${died}`:`${died} 年卒`;
+      return '';
+    }
+    function periodNote(person) {
+      if(!person||state.period==='all')return '';
+      const en=state.lang==='en',period=selectedPeriod();
+      const born=profileYear(person.birthDate),died=profileYear(person.deathDate);
+      // The period boundaries are inclusive years. Never infer participation
+      // or absence from overlapping dates or a gap in the catalogue.
+      if(!inPeriod(person)){
+        if(died&&died<period.start)return en?
+          `Died in ${died}, before this period began in ${period.start}.`:
+          `${died} 年去世，早于所选时期（${period.start}–${period.end}）。`;
+        if(born&&born>period.end)return en?
+          `Born in ${born}, after this period ended in ${period.end}.`:
+          `${born} 年出生，晚于所选时期（${period.start}–${period.end}）。`;
+        return en?'This profile is not grouped with this period.':'本图谱未将这位人物归入所选时期。';
+      }
+      if(state.timeScope==='period'&&!person.placeLeads.some(eventInTimeScope))
+        return en?'No dated record for this person falls in this period.':'档案中暂无日期落在这一时期的记录。';
+      return '';
+    }
     function pathClass(type) { return eventLayer(type).marker; }
     function eventYear(event) {
       const value = event.yearStart ?? event.year ?? event.startYear ?? event.dateYear;
@@ -277,7 +332,7 @@
       return `M ${x1} ${y1} Q ${midX} ${Math.min(y1, y2) - lift} ${x2} ${y2}`;
     }
     function renderVerifiedRoutes(list,points) {
-      const routePeople = state.selectedId ? list.filter(person => person.id === state.selectedId) : list;
+      const routePeople = list.filter(person=>person.id===state.selectedId);
       routePeople.forEach(person => {
         for (const segment of routeSegments(person, true)) {
           if (!layerMatches(segment.from, state.layer) || !layerMatches(segment.to, state.layer)) continue;
@@ -335,22 +390,24 @@
       document.querySelectorAll('button[data-lang]').forEach(button=>{button.classList.toggle('active',button.dataset.lang===state.lang);button.setAttribute('aria-pressed',String(button.dataset.lang===state.lang));});
       const allEvidence = evidenceCounts(people.flatMap(person=>person.placeLeads));
       labelText('topStatus',en ? `Research collection · ${atlasData.meta?.asOf || '2026-10-05'} · ${quality.people} people · ${allEvidence.supported} sourced events` : `研究样本 · ${atlasData.meta?.asOf || '2026-10-05'} · ${quality.people} 位人物 · ${allEvidence.supported} 条有来源事件`);
-      document.querySelector('.brand-name').innerHTML=en?'POWER IN MOTION <span class="cn-note">权力迁徙图</span>':'权力迁徙图 <span class="cn-note">POWER IN MOTION</span>';
+      document.querySelector('.brand-wordmark').innerHTML=en?'Power in Motion <span class="cn-note" lang="zh-CN">权力迁徙图</span>':'权力迁徙图 <span class="cn-note" lang="en">Power in Motion</span>';
       document.querySelector('.brand-name').href=`#?lang=${state.lang}`;
       document.querySelector('.brand-name').setAttribute('aria-label',en?'Power in Motion — Home':'权力迁徙图 — 返回首页');
-      labelText('heroEyebrow',en?'1840 — 2026 · MODERN CHINA':'1840 — 2026 · 中国近现代');
-      document.getElementById('hero-title').innerHTML=en?'Where do<br><em>political lives begin?</em><span class="cn-note">政治人物从哪里来？</span>':'政治人物<br><em>从哪里来？</em><span class="cn-note">Where do political lives begin?</span>';
-      labelText('heroDek',en?'Trace where political figures in modern China studied, organized and held office. Check each record against its sources.':'从求学、参与政治活动到任职，中国近现代政治人物曾在哪里留下足迹？点开一条履历，查阅这段经历的出处。');
-      document.getElementById('enterAtlas').innerHTML=en?'Explore the atlas <span aria-hidden="true">↗</span>':'进入地图 <span aria-hidden="true">↗</span>';
-      document.querySelector('.section-intro .eyebrow').textContent=en?'01 / EXPLORE THE ATLAS':'01 / 探索地图';
-      labelText('atlas-title',en?'Start with a place. Follow a life.':'从一处地点，进入一段人生。');
-      const subtitle=document.querySelector('.section-intro > div > .cn-note'); if(subtitle)subtitle.textContent=en?'从一处地点，进入一段人生。':'Start with a place. Follow a life.';
-      document.querySelector('.section-intro > p').textContent=en?`${quality.people} curated profiles across five overlapping periods. Select a person, inspect an event, then follow its source.`:`${quality.people} 份人物档案，横跨五个重叠时期。选择人物、查看事件，再追溯来源。`;
+      labelText('heroEyebrow',en?'An atlas of modern China':'中国近现代政治人物图谱');
+      document.getElementById('hero-title').innerHTML=en?'<span><em>Where</em> do</span> political lives begin?':'政治人物<br>从哪里来？';
+      document.getElementById('heroDek').innerHTML=en?
+        'Sun Yat-sen studied in Honolulu and took office in Nanjing. Where did the other people in this atlas study, organize and hold office?':
+        '孙中山在檀香山求学，<span>在南京就任</span><span>临时大总统。</span><span>其他人的求学、</span><span>政治活动与任职，</span><span>又发生在哪里？</span>';
+      document.getElementById('enterAtlas').innerHTML=en?'Explore the atlas <span aria-hidden="true">→</span>':'进入地图 <span aria-hidden="true">→</span>';
+      labelText('atlas-title',en?'Explore the atlas':'人物地图');
+      document.querySelector('.section-intro > p').textContent=en?
+        `Select a person or a place. The five periods overlap. Filtering the map keeps the selected biography open.`:
+        '从人物或地点开始。五个时期可以重叠，调整地图筛选时会保留当前人物的档案。';
       labelText('modeLabel',en?'Viewing mode':'查看模式',document.querySelector('.mode-switch')?.previousElementSibling);
       labelText('periodsLabel',en?'Periods':'历史时期',periodList.previousElementSibling);
       labelText('layersLabel',en?'Event type':'事件类型',layerList.previousElementSibling);
       labelText('peopleLabel',en?`People · ${currentPeople().length}/${quality.people}`:`人物 · ${currentPeople().length}/${quality.people}`,personSearch.closest('.control-block')?.querySelector('.panel-label'));
-      labelText('filterToggle',en?'Explore & filter':'探索与筛选');
+      labelText('filterToggle',en?'People & filters':'人物与筛选');
       document.querySelector('.mode-switch').setAttribute('aria-label',en?'Viewing mode':'查看模式');
       document.querySelector('[data-mode="guided"]').textContent=en?'Focus on one life':'聚焦一位人物';
       document.querySelector('[data-mode="explore"]').textContent=en?'Explore shared places':'探索共同地点';
@@ -361,7 +418,7 @@
       document.querySelector('.map-key').setAttribute('aria-label',en?'Location legend':'地点图例');
       const legendGroups=new Map();eventLayers.forEach(layer=>{if(!legendGroups.has(layer.marker))legendGroups.set(layer.marker,[]);legendGroups.get(layer.marker).push(layer[en?'en':'zh']);});
       document.querySelector('.map-key').innerHTML=[...legendGroups].map(([kind,labels])=>`<div class="key-row"><span class="key-mark ${kind}"></span>${escapeHTML(labels.join(' · '))}</div>`).join('')+`<div class="key-row" id="leadKey"><span class="key-mark ghost"></span>${en?'Unreviewed lead':'待核线索'}</div>`;
-      document.querySelector('.timeline-head span').textContent=en?'OVERLAPPING PERIODS':'重叠时期';
+      document.querySelector('.timeline-head span').textContent=en?'Overlapping periods':'重叠时期';
       document.querySelector('.discovery-label').textContent=en?'RESEARCH NOTE · READING THE EVIDENCE':'研究说明 · 阅读证据';
       document.querySelector('#discovery h3').textContent=en?'A line is a way to read a life. It is not proof of a journey.':'连线帮助阅读履历，并不证明一次旅程。';
       document.querySelector('#discovery > div:first-child > p:last-child').textContent=en?`${quality.people} curated biographies contain ${allEvidence.supported} source-backed events. ${allEvidence.single} events cite one source URL; ${allEvidence.multiple} cite more than one. Multiple URLs do not necessarily mean independent corroboration. The collection is not a representative census.`:`${quality.people} 份选定人物档案收录 ${allEvidence.supported} 条有来源事件，其中 ${allEvidence.single} 条引用单一来源网址，${allEvidence.multiple} 条引用多个网址。多个链接并不等于独立交叉核验；这一样本不构成历史人物的代表性普查。`;
@@ -372,15 +429,27 @@
       document.querySelector('footer span:last-child').textContent=en?'Digital humanities · history × geography × evidence':'数字人文 · 历史 × 地理 × 证据';
       renderHeroRecord();
     }
+    function selectPeriod(id,showMap=false){
+      state.period=id;state.timeScope='period';state.placeKey=null;
+      syncUI();
+      if(showMap)window.atlasScrollMap();
+    }
     function renderPeriods() {
       periodList.innerHTML=periods.map(period=>`<button class="${state.period===period.id?'active':''}" data-period="${period.id}" data-focus-key="period-${period.id}" aria-pressed="${state.period===period.id}">${escapeHTML(periodLabel(period))}<span class="period-range">${period.range}</span></button>`).join('');
-      periodList.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{state.period=button.dataset.period;state.timeScope='period';state.placeKey=null;syncUI();}));
-      document.getElementById('timelineTrack').innerHTML=periods.slice(1).map(period=>`<button class="timeline-segment ${state.period===period.id?'active':''}" data-period="${period.id}" data-focus-key="timeline-${period.id}" aria-pressed="${state.period===period.id}"><span>${escapeHTML(periodLabel(period))}</span></button>`).join('');
-      document.querySelectorAll('.timeline-segment').forEach(button=>button.addEventListener('click',()=>{state.period=button.dataset.period;state.timeScope='period';state.placeKey=null;syncUI();}));
+      periodList.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>selectPeriod(button.dataset.period)));
+      const track=document.getElementById('timelineTrack');
+      track.innerHTML=periods.slice(1).map(period=>`<button class="timeline-segment ${state.period===period.id?'active':''}" data-period="${period.id}" data-focus-key="timeline-${period.id}" aria-pressed="${state.period===period.id}"><span>${escapeHTML(periodLabel(period))}</span><small>${period.range}</small></button>`).join('');
+      track.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>selectPeriod(button.dataset.period,true)));
       let controls=document.getElementById('timeScopeControls');
       if(!controls){controls=document.createElement('div');controls.id='timeScopeControls';periodList.insertAdjacentElement('afterend',controls);}
       const en=state.lang==='en';controls.hidden=state.period==='all';
       controls.innerHTML=`<div class="scope-switch" role="group" aria-label="${en?'Event time scope':'事件时间范围'}"><button type="button" data-scope="period" data-focus-key="scope-period" aria-pressed="${state.timeScope==='period'}">${en?'In this period':'本时期事件'}</button><button type="button" data-scope="life" data-focus-key="scope-life" aria-pressed="${state.timeScope==='life'}">${en?'Full lives':'完整生平'}</button></div><p class="scope-note">${en?(state.timeScope==='period'?'The map shows dated events intersecting this period. Undated records remain in the full biography.':'The map shows complete lives of people associated with this period, including events outside it.'):(state.timeScope==='period'?'地图仅显示日期与本时期相交的事件。日期不明的记录保留在完整档案中。':'地图显示与本时期相关人物的完整生平，包含时期以外的事件。')}</p>`;
+      const note=periodNote(selectedPerson());
+      if(note)controls.insertAdjacentHTML('afterbegin',`<div class="scope-person"><strong>${escapeHTML(displayName(selectedPerson()))}</strong>${escapeHTML(note)} <button type="button" data-clear-period>${en?'All periods':'回到全时期'}</button></div>`);
+      controls.querySelector('[data-clear-period]')?.addEventListener('click',()=>{
+        selectPeriod('all');
+        periodList.querySelector('[data-period="all"]').focus();
+      });
       controls.querySelectorAll('[data-scope]').forEach(button=>button.addEventListener('click',()=>{state.timeScope=button.dataset.scope;state.placeKey=null;syncUI();}));
     }
     function renderLayers() {
@@ -390,7 +459,7 @@
     }
     function renderPeopleList() {
       const list=currentPeople(); const noMatch=state.lang==='en'?'No matching people':'没有匹配人物';
-      miniList.innerHTML=list.length?list.map(person=>`<button class="mini-person ${person.id===state.selectedId?'active':''}" data-person="${person.id}" data-focus-key="person-${person.id}" aria-pressed="${person.id===state.selectedId}"><span>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></span><small>${escapeHTML(person.layer)}</small></button>`).join(''):`<span style="color:var(--muted);font-size:11px;padding:8px">${noMatch}</span>`;
+      miniList.innerHTML=list.length?list.map(person=>`<button class="mini-person ${person.id===state.selectedId?'active':''}" data-person="${person.id}" data-focus-key="person-${person.id}" aria-pressed="${person.id===state.selectedId}"><span>${escapeHTML(displayName(person))}<small lang="${state.lang==='en'?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small></span><small>${escapeHTML(person.layer)}</small></button>`).join(''):`<span class="mini-empty">${noMatch}</span>`;
       miniList.querySelectorAll('[data-person]').forEach(button=>button.addEventListener('click',()=>{state.selectedId=button.dataset.person;state.placeKey=null;syncUI();if(compactFilters.matches&&disclosure){disclosure.open=false;window.atlasScrollMap();}}));
     }
     function renderEvent(item) {
@@ -425,11 +494,11 @@
       const placeLeads=person.placeLeads||[];
       const entityText=(en ? person.politicalEntitiesEn : person.politicalEntitiesZh)?.length ? (en ? person.politicalEntitiesEn : person.politicalEntitiesZh).join(' · ') : (person.entities||[]).length?person.entities.join(' · '):(person.coverage?`${en?'Coverage scope':'覆盖范围'}: ${person.coverage}`:(en?'Entity pending':'政治实体待核'));
       const status=en ? `Collection reviewed · ${atlasData.meta?.asOf || '2026-10-05'}` : `样本整理日 · ${atlasData.meta?.asOf || '2026-10-05'}`;
-      const periodText=en?`${person.periods.length} linked ${person.periods.length===1?'period':'periods'}`:`${person.periods.length} 个关联时期`;
+      const periodText=periods.filter(period=>person.periods.includes(period.id)).map(periodLabel).join(en?', ':'、')||'—';
       const sourceHtml=refs.length?refs.map(ref=>`<li><a href="${escapeHTML(ref.url||'#')}" target="_blank" rel="noreferrer">${escapeHTML(originalTitle(ref))}</a><span>${escapeHTML(sourceTierText(ref))} ${ref.scope?`· ${escapeHTML(ref.scope)}`:''}</span></li>`).join(''):`<li>${en?'No normalized source link attached yet.':'尚未挂接规范化来源链接。'}</li>`;
       const claimHtml=`<p>${escapeHTML(en ? (person.summaryEn || person.claim) : (person.summaryZh || person.claimZh))}</p>`;
       const fieldSources=key=>(person.fieldEvidence?.[key] || []).map(sid=>sourceRecord({sourceId:sid})).filter(ref=>ref?.url).map((ref,i)=>`<a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(originalTitle(ref))}">[${i+1}]</a>`).join(' ');
-      const lifeHtml=`<div class="life-facts"><div><small>${en?'BORN':'出生日期'}</small><strong>${escapeHTML(person.birthDate || (en?'Unestablished':'尚未核定'))}</strong>${fieldSources('birthDate')}</div><div><small>${en?'DIED / STATUS':'卒日 / 状态'}</small><strong>${escapeHTML(person.deathDate || (person.lifeStatus==='living_as_of_source' ? (en?'Living at source date':'来源时点在世') : (en?'Unestablished':'尚未核定')))}</strong>${fieldSources(person.deathDate?'deathDate':'lifeStatus')}</div></div><p class="status-note">${escapeHTML(en?person.statusNoteEn:person.statusNoteZh)}${person.statusAsOf ? ` · ${escapeHTML(person.statusAsOf)}` : ''}</p>`;
+      const lifeHtml=`<div class="life-facts"><div><small>${en?'Born':'出生日期'}</small><strong>${escapeHTML(person.birthDate || (en?'Unestablished':'尚未核定'))}</strong>${fieldSources('birthDate')}</div><div><small>${en?'Died / status':'卒日 / 状态'}</small><strong>${escapeHTML(person.deathDate || (person.lifeStatus==='living_as_of_source' ? (en?'Living at source date':'来源时点在世') : (en?'Unestablished':'尚未核定')))}</strong>${fieldSources(person.deathDate?'deathDate':'lifeStatus')}</div></div><p class="status-note">${escapeHTML(en?person.statusNoteEn:person.statusNoteZh)}${person.statusAsOf ? ` · ${escapeHTML(person.statusAsOf)}` : ''}</p>`;
       const gapsHtml=person.gaps?.length ? `<details class="profile-gaps"><summary>${en?'Research gaps & source conflicts':'缺证与史料分歧'} <span>${person.gaps.length}</span></summary>${person.gaps.map(gap=>`<p>${escapeHTML(en?gap.reasonEn:gap.reasonZh)}</p>`).join('')}</details>` : `<p class="coverage-note">${en?'No unresolved issue was logged in this review. This does not establish an exhaustive biography.':'本轮未登记未决项；这不等于已穷尽全部生平史料。'}</p>`;
       const claimEvidenceHtml=claims.length?claims.map(claim=>{ const claimText=en?(claim.textEn||claim.textZh):(claim.textZh||claim.textEn); const sourceCount=(claim.sourceRefs||[]).length; return `<div class="claim-evidence"><p>${escapeHTML(claimText||'—')}</p><span>${(en?'Summary based on cited events':'依据已列来源整理的概述')} · ${sourceCount} ${en?'linked sources':'条关联来源'}</span></div>`; }).join(''):`<div class="claim-evidence"><p>${en?'No structured claim has been entered yet.':'尚未录入结构化主张。'}</p></div>`;
       const missingFields=Array.isArray(person.missingFields)?person.missingFields:[];
@@ -441,15 +510,26 @@
       const pendingHtml = pending.length ? `<details class="pending-details"><summary>${en?'Leads awaiting review':'待核验线索'} <span>${pending.length}</span></summary><div class="path-list">${pending.map(renderEvent).join('')}</div></details>` : '';
       const noteValue=en?(person.notesEn||person.notes||person.uncertainty||''):(person.notesZh||person.notes||person.uncertainty||'');
       const notes=(Array.isArray(noteValue)?noteValue.join(' · '):String(noteValue)).trim();
-      dossier.innerHTML=`<div class="record-context" id="recordContext"><span>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></span><button class="profile-map-return" data-back-map type="button">${en?'↑ Back to map':'↑ 返回地图'}</button></div><div class="dossier-kicker"><span>${en?'BIOGRAPHICAL RECORD':'人物档案'}</span><span class="dossier-badge">${escapeHTML(status)}</span></div>
-        <h3>${escapeHTML(displayName(person))}</h3><div class="dossier-name-en">${escapeHTML(secondaryName(person))}</div>
-        <div class="tag-row">${(en?(person.rolesEn||[]):(person.roleLabelsZh||person.roles||[])).map(role=>`<span class="tag">${escapeHTML(role)}</span>`).join('')}</div>
-        <div class="record-summary">${claimHtml}</div>${lifeHtml}
-        <div class="meta-grid"><div class="meta-item"><small>${en?'PERIODS':'时期'}</small><span>${periodText}</span></div><div class="meta-item"><small>${en?'POLITICAL ENTITY':'政治实体'}</small><span>${escapeHTML(entityText)}</span></div><div class="meta-item"><small>${en?'INCLUSION TIER':'纳入层级'}</small><span>${escapeHTML(person.layer||'—')}</span></div><div class="meta-item"><small>${en?'RECORD STATUS':'记录状态'}</small><span>${en?'Sources attached; limits retained':'已关联来源，保留证据边界'}</span></div></div>
-        <div class="info-section"><div class="info-label">${en?'EDUCATION & EARLY CAREER':'教育与早期经历'}</div><p>${escapeHTML(en?person.educationSummaryEn:person.educationSummaryZh)}</p></div>
-        <div class="info-section"><div class="info-label">${en?'WHY THIS RECORD IS INCLUDED':'纳入理由'}</div><p>${escapeHTML(en?(person.inclusionBasisEn||'Included under the project’s political influence criteria.'):(person.inclusionBasisZh||person.notesZh||'按项目纳入标准记录。'))}</p></div>
+      const scope=periodNote(person);
+      dossier.innerHTML=`<div class="record-context" id="recordContext">
+        <h3 id="profileHeading">${escapeHTML(displayName(person))}<small lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small></h3>
+        <button class="profile-map-return" data-back-map type="button">${en?'↑ Back to map':'↑ 返回地图'}</button></div>
+        ${scope?`<p class="profile-scope">${escapeHTML(scope)}${en?' The full biography follows.':'下方为完整生平。'}</p>`:''}
+        <div class="profile-spread">
+          <div class="profile-intro">
+            <div class="dossier-kicker"><span>${en?'Biographical record':'人物档案'}</span><span class="dossier-badge">${escapeHTML(status)}</span></div>
+            <div class="record-summary">${claimHtml}</div>
+            <div class="tag-row">${(en?(person.rolesEn||[]):(person.roleLabelsZh||person.roles||[])).map(role=>`<span class="tag">${escapeHTML(role)}</span>`).join('')}</div>
+          </div>
+          <div class="profile-index">
+            ${lifeHtml}
+            <div class="meta-grid"><div class="meta-item"><small>${en?'Periods':'时期'}</small><span>${escapeHTML(periodText)}</span></div><div class="meta-item"><small>${en?'Political entity':'政治实体'}</small><span>${escapeHTML(entityText)}</span></div><div class="meta-item"><small>${en?'Inclusion tier':'纳入层级'}</small><span>${escapeHTML(person.layer||'—')}</span></div><div class="meta-item"><small>${en?'Record status':'记录状态'}</small><span>${en?'Sources linked with evidence limits':'已关联来源，保留证据边界'}</span></div></div>
+          </div>
+        </div>
+        <div class="info-section"><div class="info-label">${en?'Education & early career':'教育与早期经历'}</div><p>${escapeHTML(en?person.educationSummaryEn:person.educationSummaryZh)}</p></div>
+        <div class="info-section"><div class="info-label">${en?'Why this record is included':'纳入理由'}</div><p>${escapeHTML(en?(person.inclusionBasisEn||'Included under the project’s political influence criteria.'):(person.inclusionBasisZh||person.notesZh||'按项目纳入标准记录。'))}</p></div>
         
-        <div class="path-block"><div class="path-title"><strong>${en?'Sourced chronology':'有来源履历'}</strong><span>${verified.length} ${en?'EVENTS':'条事件'}</span></div><p class="record-scope-note">${en?'Full biographical record — this section keeps all recorded years, regardless of map filters.':'完整人物档案——此处保留全部已录入年份，不受地图筛选限制。'}</p><p class="evidence-strength">${en?`${evidence.single} single-source events · ${evidence.multiple} with multiple source URLs. Multiple links are not automatically independent corroboration.`:`${evidence.single} 条单一来源事件 · ${evidence.multiple} 条关联多个来源网址。多个链接不自动构成独立交叉核验。`}</p><p class="coverage-note">${en?`${verified.length} sourced events · ${pending.length} unresolved ${pending.length===1?'lead':'leads'}. This chronology covers major life stages; each entry retains its evidence limits.`:`${verified.length} 条有来源事件 · ${pending.length} 条未决线索。年表覆盖主要人生阶段，各项保留证据边界。`}</p><div class="path-list">${leadHtml}</div>${pendingHtml}${gapsHtml}</div>
+        <div class="path-block"><div class="path-title"><strong>${en?'Sourced chronology':'有来源履历'}</strong><span>${verified.length} ${en?'EVENTS':'条事件'}</span></div><p class="record-scope-note">${en?'The chronology includes all recorded years, regardless of map filters.':'此处保留全部已录入年份，不受地图筛选限制。'}</p><p class="evidence-strength">${en?`${evidence.single} single-source events · ${evidence.multiple} with multiple source URLs. Multiple links are not automatically independent corroboration.`:`${evidence.single} 条单一来源事件 · ${evidence.multiple} 条关联多个来源网址。多个链接不自动构成独立交叉核验。`}</p><p class="coverage-note">${en?`${verified.length} sourced events · ${pending.length} unresolved ${pending.length===1?'lead':'leads'}. This chronology covers major life stages; each entry retains its evidence limits.`:`${verified.length} 条有来源事件 · ${pending.length} 条未决线索。年表覆盖主要人生阶段，各项保留证据边界。`}</p><div class="path-list">${leadHtml}</div>${pendingHtml}${gapsHtml}</div>
         <details class="evidence-details"><summary>${en?'Sources & uncertainty':'来源与不确定性'} <span>${refs.length} ${en?'SOURCES':'个来源'}</span></summary><div class="claim-evidence-list"><div class="info-label">${en?'CLAIM EVIDENCE':'主张证据'}</div>${claimEvidenceHtml}</div><ul class="source-list">${sourceHtml}</ul>${notes?`<div class="uncertainty-note"><strong>${en?'Original notes / uncertainty':'原始备注 / 不确定性'}</strong><p>${escapeHTML(notes)}</p></div>`:''}</details>`;
     }
     // Geographic reference points are independent of evidence and the original
@@ -615,10 +695,11 @@
       const scaleBox=document.getElementById('mapScale').getBoundingClientRect();
       if(transform&&scaleBox.width)occupied.push({x:(scaleBox.x-transform.e)*unit,y:(scaleBox.y-transform.f)*unit,w:scaleBox.width*unit,h:scaleBox.height*unit});
       const overlap=(a,b,pad=0)=>a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.h+pad&&a.y+a.h+pad>b.y;
-      const protectedPoints=entries.filter(e=>e.selected).map(({point})=>({
+      const contextOnly=!entries.some(e=>e.selected);
+      const protectedPoints=entries.filter(e=>e.selected||contextOnly).map(({point})=>({
         x:point.x-7*unit,y:point.y-7*unit,w:14*unit,h:14*unit
       }));
-      const visible=entries.filter(e=>e.selected||state.mode==='explore'||!state.selectedId)
+      const visible=entries.filter(e=>e.selected||state.mode==='explore'||contextOnly)
         .sort((a,b)=>Number(b.selected)-Number(a.selected));
       for(const entry of visible){
         const label=document.createElementNS(ns,'text');
@@ -806,6 +887,7 @@
         hit.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')emphasize(nearest(e,entry));});
         hit.addEventListener('pointerleave',()=>emphasize(null));
       }
+      placeLayer.classList.toggle('group-map',!labels.some(e=>e.selected));
       drawPlaceLabels(labels,unit,openPlace,emphasize);
       localInset(labels,unit,openPlace,emphasize);
       const period=selectedPeriod();
@@ -817,7 +899,7 @@
       const selectedCount=entries.filter(e=>e.person.id===state.selectedId).length;
       const geographic=state.frame!=='schematic';
       const mappedPeople=new Set(entries.map(entry=>entry.person.id)).size;
-      document.getElementById('mapCount').textContent=en?`${mappedPeople} ON MAP / ${list.length} PROFILES`:`地图 ${mappedPeople} 人 / 档案 ${list.length} 人`;
+      document.getElementById('mapCount').textContent=en?`${mappedPeople} on map / ${list.length} ${list.length===1?"profile":"profiles"}`:`地图 ${mappedPeople} 人 / 档案 ${list.length} 人`;
       document.getElementById('timelineReadout').textContent=state.timeScope==='life'&&state.period!=='all'?(en?'Cohort: ':'人物时期：')+period.range:period.range;
       const links=routeLayer.childElementCount;
       const linkText=en?`${links} ${links===1?'link':'links'}${focus?' for this life':''}`:`${focus?'当前人物 ':''}${links} 段连线`;
@@ -872,15 +954,44 @@
         action.addEventListener('click',()=>openPlace(OFF_INDEX));
         (total?note:empty).appendChild(action);
       }
-      renderSelectionBar(selectedCount);renderPlaceDetails(dots,offIndex);
+      renderSelectionBar(selectedCount,entries.length,list);renderPlaceDetails(dots,offIndex);
     }
-    function renderSelectionBar(selectedCount) {
-      const bar=document.getElementById('selectionBar');if(!bar)return;
-      const person=selectedPerson(),en=state.lang==='en';
-      if(!person){bar.innerHTML=`<span>${en?'No matching people. Try clearing a filter.':'没有匹配人物，请清除部分筛选。'}</span>`;return;}
-      bar.innerHTML=`<div class="selection-summary"><span class="eyebrow">${en?'SELECTED LIFE':'当前人物'}</span><strong>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></strong><span>${en?`${selectedCount} shown · ${person.placeLeads.length} in full record`:`图中 ${selectedCount} 条 · 完整档案 ${person.placeLeads.length} 条`}</span></div><div class="selection-actions"><button type="button" id="choosePerson">${en?'Choose person':'更换人物'}</button><button type="button" id="openFullRecord">${en?'Open full record ↓':'查看完整档案 ↓'}</button></div>`;
+    function renderSelectionBar(selectedCount,plotted,list) {
+      const bar=document.getElementById('selectionBar'),person=selectedPerson(),en=state.lang==='en';
+      if(!person){bar.innerHTML=`<span>${en?'Choose a person to see a life.':'请选择人物。'}</span>`;return;}
+      const periodReason=periodNote(person);
+      const filteredAway=!list.includes(person);
+      let reason=periodReason;
+      if(!reason&&filteredAway)reason=en?'This person is outside the current results.':'这位人物不在当前筛选结果中。';
+      if(!reason&&!selectedCount)reason=person.placeLeads.some(matchesEventFilter)?
+        (en?'No point for this person in this view.':'这位人物在当前图幅中没有可显示的点位。'):
+        (en?'No records for this person match these filters.':'档案中暂无符合当前条件的记录。');
+      const context=reason&&plotted?(en?' The map shows other people.':'图中仅显示其他人物的地点。'):'';
+      const count=en?`${selectedCount} on map · ${person.placeLeads.length} in full record`:`图中 ${selectedCount} 条 · 完整档案 ${person.placeLeads.length} 条`;
+      const showGroup=periodReason&&state.search&&(!list.length||nameMatch()===person);
+      bar.innerHTML=`<div class="selection-summary">
+          <strong>${escapeHTML(displayName(person))}<small lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small></strong>
+          <span class="life-years">${escapeHTML(lifeDates(person))}</span>
+          ${reason?'':`<span class="life-total">${count}</span>`}
+        </div>
+        <div class="selection-actions">
+          <button type="button" id="choosePerson">${showGroup?(en?'Browse this period':'查看同期人物'):(en?'Change person':'更换人物')}</button>
+          <button type="button" id="openFullRecord">${en?'Full record':'完整档案'} <span aria-hidden="true">↓</span></button>
+        </div>
+        ${reason?`<div class="selection-reason"><span>${escapeHTML(reason)}${context}</span>
+          ${periodReason?`<button type="button" id="restorePeriods">${en?'All periods':'回到全时期'}</button>`:''}</div>`:''}`;
+      const status=document.getElementById('selectionStatus');
+      const message=displayName(person)+' · '+(reason?reason+context:count);
+      if(status.textContent!==message)status.textContent=message;
+      document.getElementById('restorePeriods')?.addEventListener('click',()=>selectPeriod('all',true));
       document.getElementById('openFullRecord').addEventListener('click',()=>window.atlasShowRecord());
-      document.getElementById('choosePerson').addEventListener('click',()=>{if(disclosure)disclosure.open=true;const offset=atlasTopOffset();window.scrollTo({top:window.scrollY+personSearch.getBoundingClientRect().top-offset,behavior:'instant'});personSearch.focus({preventScroll:true});});
+      document.getElementById('choosePerson').addEventListener('click',()=>{
+        if(showGroup){state.search='';personSearch.value='';state.placeKey=null;syncUI();}
+        if(disclosure)disclosure.open=true;
+        window.scrollTo({top:window.scrollY+personSearch.getBoundingClientRect().top-atlasTopOffset(),behavior:'instant'});
+        personSearch.focus({preventScroll:true});
+        personSearch.select();
+      });
     }
     function renderPlaceDetails(dots,offIndex) {
       const panel=document.getElementById('placeDetails');
@@ -922,7 +1033,7 @@
             </span><span class="place-event-action">${action} ↗</span>
           </button></li>`;
         }).join('');
-        const name=`${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small>`;
+        const name=`${escapeHTML(displayName(person))}<small lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small>`;
         const list=`<ul class="place-event-list">${records}</ul>`;
         if(!compact)return `<section class="place-person"><h5>${name}</h5>${list}</section>`;
         const id=escapeHTML(person.id);
@@ -958,11 +1069,11 @@
     function openingMap(events) {
       const map = document.getElementById('openingPlate').content.firstElementChild.cloneNode(true);
       const en=state.lang==='en', ns='http://www.w3.org/2000/svg';
-      const labels={honolulu:[-13,-4],tokyo:[14,0],nanjing:[-12,-9],guangzhou:[14,10]};
+      const labels={honolulu:[-15,-4],tokyo:[15,-16],nanjing:[-14,-20],guangzhou:[14,10]};
       const ocean=document.createElementNS(ns,'text');
       ocean.setAttribute('class','ocean-name');
-      ocean.setAttribute('x',358);
-      ocean.setAttribute('y',106);
+      ocean.setAttribute('x',502);
+      ocean.setAttribute('y',258);
       ocean.textContent=en?'Pacific Ocean':'太平洋';
       map.appendChild(ocean);
       for(const event of events){
@@ -973,15 +1084,21 @@
         label.setAttribute('x',x);label.setAttribute('y',y);
         label.setAttribute('text-anchor',x<0?'end':'start');
         label.textContent=mapPlaceLabel(event.place);
+        const year=document.createElementNS(ns,'tspan');
+        year.setAttribute('x',x);
+        year.setAttribute('dy','1.35em');
+        year.setAttribute('class','plate-year');
+        year.textContent=eventYear(event);
+        label.appendChild(year);
         const hit=document.createElementNS(ns,'circle');
         hit.setAttribute('r','21');hit.setAttribute('class','opening-hit');
-        group.append(label,hit);
+        group.append(hit,label);
       }
       return map;
     }
     function bindOpeningMap(container,events) {
       const map=openingMap(events);
-      container.querySelector('.hero-record-head').after(map);
+      container.querySelector('.opening-plate').appendChild(map);
       events.forEach(event=>{
         const button=container.querySelector(`[data-hero-event="${CSS.escape(event.id)}"]`);
         const point=map.querySelector(`[data-city="${CSS.escape(event.place)}"]`);
@@ -1006,21 +1123,23 @@
       if(!container || !person)return;
       const ids=['honolulu-school','tongmenghui','president','reorganization'].map(id=>`p_sun_yat_sen:full:${id}`);
       const events=ids.map(id=>person.placeLeads.find(event=>event.id===id)).filter(Boolean);
-      container.innerHTML=`<div class="hero-record-head">
-          <span class="eyebrow">${en?'Selected records':'履历选读'}</span>
-          <h2>${escapeHTML(displayName(person))}<small>${escapeHTML(secondaryName(person))}</small></h2>
-          <span class="hero-record-dates">${eventYear(events[0])}–${eventYear(events.at(-1))}</span>
-        </div><ol class="hero-record-timeline">${events.map(event=>{
-          const location=mapPlaceLabel(event.place);
-          const second=en?mapPlaceLabel(event.place,'zh'):(event.placeEn||mapPlaceLabel(event.place));
-          return `<li class="hero-record-step"><button type="button" data-hero-event="${escapeHTML(event.id)}" aria-describedby="heroRecordHint">
-            <time>${eventYear(event)}</time>
-            <strong>${escapeHTML(location)}<span lang="${en?'zh-CN':'en'}">${escapeHTML(second)}</span></strong>
-            <span class="step-description">${escapeHTML((en?event.titleEn:event.titleZh)||'')}</span>
-            <span aria-hidden="true" class="step-arrow">↗</span>
-          </button></li>`;
-        }).join('')}</ol>
-        <p class="hero-record-note" id="heroRecordHint">${en?'Select a city or year to inspect a record. Points mark cities, not exact addresses.':'点选城市或年份，查看事件与出处。点位只标示城市，不代表具体地址。'}</p>`;
+      container.innerHTML=`<div class="opening-plate"></div>
+        <div class="opening-archive">
+          <div class="opening-register">
+            <div class="hero-record-head">
+              <img width="636" height="873" src="assets/sun-yat-sen-1911.jpg" alt="${en?'Sun Yat-sen in 1911':'1911 年的孙中山'}">
+              <div><h2>${escapeHTML(displayName(person))}</h2>
+              <span lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</span>
+              <a href="https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg" target="_blank" rel="noopener noreferrer">${en?'Portrait, 1911':'肖像，1911 年'} <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <ol class="hero-record-timeline">${events.map(event=>`
+              <li class="hero-record-step"><button type="button" data-hero-event="${escapeHTML(event.id)}" aria-describedby="heroRecordHint">
+                <time>${eventYear(event)}</time><strong>${escapeHTML(mapPlaceLabel(event.place))}</strong>
+                <span class="step-description">${escapeHTML(en?event.titleEn:event.titleZh)}</span>
+              </button></li>`).join('')}</ol>
+          </div>
+          <p class="hero-record-note" id="heroRecordHint">${en?'Select a city or a year to read the sources. The four points mark cities, not exact addresses.':'点选城市或年份查看履历与出处。四个点位标示城市，不代表具体地址。'}</p>
+        </div>`;
       bindOpeningMap(container,events);
       container.querySelectorAll('[data-hero-event]').forEach(button=>button.addEventListener('click',()=>openAtlasRecord(person.id,[button.dataset.heroEvent],button)));
     }
@@ -1033,11 +1152,28 @@
       return (document.querySelector('.topbar')?.getBoundingClientRect().height||0)+24;
     }
     window.atlasRecordOffset=node=>node&&node!==dossier&&dossier.contains(node)?(document.getElementById('recordContext')?.getBoundingClientRect().height||0)+10:0;
+    // Web fonts can reflow a long record after the initial jump. Keep the
+    // actual target in view, unless the reader has scrolled or moved on.
+    let pendingJump=0;
+    function holdReadingPosition(node) {
+      const jump=++pendingJump;
+      if(!node||!document.fonts||document.fonts.status!=='loading')return;
+      const y=window.scrollY, url=location.href;
+      const offset=()=>node.getBoundingClientRect().top-atlasTopOffset()-window.atlasRecordOffset(node);
+      const initial=offset();
+      document.fonts.ready.then(()=>{
+        if(jump!==pendingJump||location.href!==url||Math.abs(window.scrollY-y)>2||
+            !node.isConnected||!node.getClientRects().length)return;
+        const drift=offset()-initial;
+        if(Math.abs(drift)>1)window.scrollBy({top:drift,behavior:'instant'});
+      });
+    }
     function scrollToElement(node,focus=true) {
       if(!node)return;
       const offset=atlasTopOffset()+window.atlasRecordOffset(node);
       const rect=node.getBoundingClientRect();
       window.scrollTo({top:window.scrollY+rect.top-offset,behavior:'instant'});
+      holdReadingPosition(node);
       if(!focus)return;
       const target=node.querySelector('.event-evidence>summary, .profile-map-return, #filterToggle, #choosePerson, .place-details-head h4')||node;
       if(!target.matches('button,input,select,textarea,a[href],summary,[tabindex]'))target.tabIndex=-1;
@@ -1070,10 +1206,17 @@
       const active=document.activeElement;
       const focusKey=active?.dataset?.focusKey,focusId=active?.id;
       const listScroll=miniList.scrollTop;
-      const visible=currentPeople();if(!visible.some(person=>person.id===state.selectedId))state.selectedId=visible[0]?.id||null;
+      const oldFirst=miniList.querySelector('[data-person]')?.dataset.person;
+      const previousSelection=miniList.querySelector('[aria-pressed="true"]')?.dataset.person;
       renderLanguage();renderPeriods();renderLayers();renderPeopleList();renderDossier();renderMap();renderActiveFilters();
       if(window.researchRefresh)window.researchRefresh();
-      miniList.scrollTop=listScroll;
+      const resultsChanged=oldFirst!==miniList.querySelector('[data-person]')?.dataset.person;
+      miniList.scrollTop=resultsChanged?0:listScroll;
+      const selected=miniList.querySelector('[aria-pressed="true"]');
+      if(selected&&(!state.search||nameMatch()===selectedPerson())&&(resultsChanged||previousSelection!==state.selectedId)){
+        const item=selected.getBoundingClientRect(),box=miniList.getBoundingClientRect();
+        if(item.top<box.top||item.bottom>box.bottom)miniList.scrollTop+=item.top-box.top;
+      }
       const target=focusKey?document.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`):focusId?document.getElementById(focusId):null;
       if(target&&target!==document.activeElement)target.focus({preventScroll:true});
       else if(!target&&focusKey?.startsWith('remove-')){const clear=document.getElementById('clearFilters');if(clear&&!clear.closest('[hidden]'))clear.focus({preventScroll:true});else focusFilterControl();}
@@ -1090,10 +1233,17 @@
     document.querySelectorAll('button[data-lang]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.lang!==state.lang){window.researchBeforeLanguageChange?.();state.lang=button.dataset.lang;syncUI();}}));
     document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{state.mode=button.dataset.mode;document.querySelectorAll('[data-mode]').forEach(item=>item.classList.toggle('active',item===button));syncUI();}));
     personSearch.addEventListener('input',event=>{state.search=event.target.value.trim();state.placeKey=null;syncUI();});
+    personSearch.addEventListener('keydown',event=>{
+      if(event.key!=='Enter'||event.isComposing||!state.search)return;
+      const matches=miniList.querySelectorAll('[data-person]');
+      const exact=nameMatch();
+      const target=exact?[...matches].find(m=>m.dataset.person===exact.id):(matches.length===1?matches[0]:null);
+      if(target){event.preventDefault();target.click();}
+    });
     coverageFilter.addEventListener('click',()=>{state.verifiedOnly=!state.verifiedOnly;state.placeKey=null;syncUI();});
     document.querySelectorAll('[data-map-frame]').forEach(b=>b.addEventListener('click',()=>updateFrame(b.dataset.mapFrame)));
     let resizeFrame;
-    window.addEventListener('resize',()=>{
+    function resizeMap(){
       cancelAnimationFrame(resizeFrame);
       resizeFrame=requestAnimationFrame(()=>{
         if(document.getElementById('atlas').hidden)return;
@@ -1105,7 +1255,11 @@
         else if(key)document.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
         else if(button)document.getElementById(button)?.focus({preventScroll:true});
       });
-    });
+    }
+    window.addEventListener('resize',resizeMap);
+    // SVG labels are allocated using the font's actual glyph widths.
+    document.fonts?.addEventListener('loadingdone',resizeMap);
+    disclosure?.addEventListener('toggle',()=>{if(!compactFilters.matches)resizeMap();});
     document.getElementById('enterAtlas').dataset.view='atlas';
 
     syncUI();
