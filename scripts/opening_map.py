@@ -2,7 +2,7 @@
 
 The site builds from the checked-in SVG and requires no geospatial dependencies.
 Regenerate only when changing this plate:
-  python3 scripts/opening_map.py ne_50m_land.zip ne_10m_populated_places_simple.zip
+  python3 scripts/opening_map.py ne_50m_land.zip
 See README.md for the public data versions and projection.
 """
 from math import cos, radians
@@ -16,7 +16,6 @@ WEST, EAST, NORTH, SOUTH = 64, 216, 80, -25
 SCALE = WIDTH / (EAST - WEST)
 LAT_SCALE = SCALE / cos(radians(30))
 HEIGHT = round((NORTH - SOUTH) * LAT_SCALE, 1)
-CITIES = ['Honolulu', 'Tokyo', 'Nanjing', 'Guangzhou']
 
 
 def project(lon, lat):
@@ -31,27 +30,6 @@ def records(z):
         offset += 8
         yield raw[offset:offset + size]
         offset += size
-
-
-def cities(z):
-    attrs = z.read(next(name for name in z.namelist() if name.endswith('.dbf')))
-    begin, size = unpack_from('<HH', attrs, 8)
-    pos = 1
-    for col in range(32, begin - 1, 32):
-        length = attrs[col + 16]
-        if attrs[col:col + 11].split(b'\0')[0] == b'name':
-            break
-        pos += length
-    result = {}
-    for i, row in enumerate(records(z)):
-        offset = begin + i * size + pos
-        name = attrs[offset:offset + length].decode().strip()
-        if name in CITIES:
-            kind, x, y = unpack_from('<idd', row)
-            assert kind == 1
-            result[name] = project(x % 360, y)
-    assert len(result) == len(CITIES)
-    return result
 
 
 def clip(points, axis, edge, inside):
@@ -104,27 +82,17 @@ def shoreline(z):
                     yield 'M'+' '.join(f'{x:.1f},{y:.1f}' for x,y in pts[:-1])+'Z'
 
 
-def build(land_path, cities_path):
-    with ZipFile(land_path) as land, ZipFile(cities_path) as places:
-        points = cities(places)
+def build(land_path):
+    with ZipFile(land_path) as land:
         outlines = ''.join(shoreline(land))
     grid = ' '.join(f'M{project(lon,0)[0]:.1f},0v{HEIGHT}' for lon in range(75,216,15))
     grid += ' '+' '.join(f'M0,{project(0,lat)[1]:.1f}h{WIDTH}' for lat in range(-20,80,10))
-    marks = []
-    for city in CITIES:
-        x, y = points[city]
-        marks.append(f'  <g data-city="{city.lower()}" transform="translate({x:.1f} {y:.1f})"><circle r="4.5"/></g>')
     return '\n'.join([
-        '<!-- Natural Earth land 1:50m v4.1 and populated places 1:10m v5.1.2. No routes. -->',
+        '<!-- Natural Earth land 1:50m v4.1.0. The HTML overlay uses the atlas place references. -->',
         f'<svg id="openingMap" aria-hidden="true" data-west="{WEST}" data-east="{EAST}" data-north="{NORTH}" data-parallel="30" viewBox="0 0 {WIDTH} {HEIGHT}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">',
-        '  <defs>',
-        '    <linearGradient id="coast-fade"><stop offset="0.12" stop-color="#f8f7f1"/><stop offset="0.39" stop-color="#f8f7f1" stop-opacity="0"/></linearGradient>',
-        '  </defs>',
         f'  <path class="coast" fill-rule="evenodd" d="{outlines}"/>',
         f'  <image href="assets/opening-relief.webp" width="{WIDTH}" height="{HEIGHT}" preserveAspectRatio="none"/>',
         f'  <path class="graticule" d="{grid}"/>',
-        f'  <rect class="plate-fade" width="{WIDTH}" height="{HEIGHT}" fill="url(#coast-fade)"/>',
-        *marks,
         '</svg>\n'
     ])
 

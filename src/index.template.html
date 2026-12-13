@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#122235" />
+  <meta name="theme-color" content="#f8f7f1" />
   <meta name="description" content="An English–Chinese digital humanities atlas of 72 political lives in modern China. Explore sourced biographies, reproducible findings and an explicit research method." />
   <title>Power in Motion — A Digital Atlas of Modern China</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23192d3d%22%2F%3E%3Cpath%20d%3D%22M6%2023Q8%209%2025%208%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2223%22%20r%3D%223.6%22%20fill%3D%22%23f2efe7%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%225.5%22%20fill%3D%22%23c8533e%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E" />
@@ -36,22 +36,22 @@
         </a>
       </div>
       <nav class="site-nav" aria-label="Main navigation"><a href="#atlas" data-view="atlas">Atlas</a><a href="#findings" data-view="findings">Findings</a><a href="#method" data-view="method">Method</a><button id="startTour" type="button">90-second tour</button></nav>
-      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span id="topStatus">Research edition · 05 Oct 2026</span><div class="language-switch" aria-label="Language"><button class="active" data-lang="en" lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button></div></div>
+      <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span id="topStatus">Research edition · 05 Oct 2026</span><div class="language-switch" role="group" aria-label="Language"><button class="active" data-lang="en" lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button></div></div>
     </header>
 
     <main>
       <section class="hero" tabindex="-1" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="atlas-imprint"><span id="heroEyebrow">An atlas of modern China</span><span>1840–2026</span></p>
-          <h1 id="hero-title"><span><em>Where</em> do</span> political lives begin?</h1>
+          <p class="atlas-imprint"><span id="heroEyebrow">A political atlas of modern China</span><span>1840–2026</span></p>
+          <h1 id="hero-title"><em>Beyond</em> birthplace</h1>
           <p class="hero-dek" id="heroDek"></p>
           <div class="hero-actions">
-            <button class="button-primary" id="enterAtlas">Explore the atlas <span aria-hidden="true">→</span></button>
-            <button class="button-quiet" id="guidedMode">Follow a path</button>
+            <button class="button-primary" id="enterAtlas">Explore the atlas</button>
+            <button class="button-quiet" id="guidedMode">90-second tour</button>
           </div>
           <div id="heroResearchLine" class="hero-research-line"></div>
         </div>
-        <div class="hero-visual" aria-label="A selection of source-backed life records"><template id="openingPlate">__OPENING_MAP__</template><div id="heroRecord"></div></div>
+        <div class="hero-visual" role="group" aria-label="A selection of source-backed life records"><template id="openingPlate">__OPENING_MAP__</template><div id="heroRecord"></div></div>
       </section>
 
       <section class="atlas-wrap" id="atlas" aria-labelledby="atlas-title">
@@ -117,13 +117,13 @@
               <span id="mapScale"></span><p id="mapEmpty" hidden></p>
               <div id="localInset" hidden></div>
               </div>
+              <div class="map-key" role="group" aria-label="Location legend"></div>
               <div class="map-header">
                 <span id="mapCount"></span>
                 <div class="map-status" id="mapStatus" role="status"></div>
               </div>
               <div id="otherPlaces" hidden></div>
               <div class="map-annotation"><strong id="annotationTitle">Five overlapping eras, one field of view.</strong><span id="mapCoverage"></span><span id="offIndexNote"></span><span id="annotationText">Switch periods to watch political entities and life paths enter the same map.</span></div>
-              <div class="map-key" aria-label="Location legend"><div class="key-row"><span class="key-mark birth"></span>Birthplace</div><div class="key-row"><span class="key-mark education"></span>Education</div><div class="key-row"><span class="key-mark activity"></span>Political activity</div><div class="key-row"><span class="key-mark appointment"></span>Public office</div></div>
             </div>
             <div class="timeline">
               <div class="timeline-head"><span>TIME BAND / 时间带</span><span id="timelineReadout">1840 — 2026</span></div>
@@ -134,22 +134,16 @@
           </section>
 
         </div>
-        <aside class="dossier" id="dossier" tabindex="-1" aria-labelledby="profileHeading"></aside>
+        <section class="dossier" id="dossier" tabindex="-1" aria-labelledby="profileHeading"></section>
 
-        <div class="discovery-strip" id="discovery">
+        <section class="discovery-strip" id="discovery" aria-labelledby="discoveryTitle">
           <div>
-            <p class="discovery-label">Discovery card · 示例发现</p>
-            <h3>The same political life can belong to more than one period.</h3>
-            <p>The war of 1937–1945 overlaps the Republican era. A person may be linked to several periods when their documented political activity spans those years. These categories organize the research; they are not research findings.</p>
+            <h3 id="discoveryTitle"></h3>
+            <p id="pathExplanation"></p>
+            <p id="collectionNote"></p>
           </div>
-          <div class="discovery-side"><strong>How can this be checked?</strong>Open a profile to inspect its source and data status. Detailed verification of individual events and locations is still in progress.</div>
-        </div>
-
-        <div class="method-strip">
-          <div class="method-item"><p class="eyebrow">02 / METHOD</p><h3>Follow lives across places.</h3><p>Profiles organize selected biographical locations into birth, education, political activity, and public office.</p></div>
-          <div class="method-item"><p class="eyebrow">03 / EVIDENCE</p><h3>Explore the evidence behind the map.</h3><p>Source links are provided for further reading. Each event carries its own evidence limits.</p></div>
-          <div class="method-item"><p class="eyebrow">04 / STATUS</p><h3>Research edition</h3><p>Read the findings alongside the sample definition, source coverage and unresolved questions.</p></div>
-        </div>
+          <div id="readingLinks"></div>
+        </section>
       </section>
       <section id="findings" class="research-view" hidden aria-label="Findings"></section>
       <section id="method" class="research-view" hidden aria-label="Method"></section>

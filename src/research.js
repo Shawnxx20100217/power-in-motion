@@ -34,19 +34,20 @@
   // different audits, so a person ID alone is insufficient to restore a visit.
   function indexReadingTargets(root) {
     root.querySelectorAll('details').forEach((el,i)=>el.dataset.detailKey=i);
-    root.querySelectorAll('.finding-card,.method-section,.research-synthesis,.aggregate-lens,.finding-record,.period-comparison-row,[data-evidence-person],summary,a[href^="#"]').forEach((el,i)=>el.dataset.readKey=i);
+    root.querySelectorAll('.finding-card,.method-section,.research-synthesis,.aggregate-lens,.finding-record,.period-comparison-row,#method-data,[data-evidence-person],summary,a[href^="#"]').forEach((el,i)=>el.dataset.readKey=i);
   }
   function readingMark(trigger=null) {
     if(activeView==='atlas'){
       const homeVisible=hero.getBoundingClientRect().bottom>headerHeight()+12;
       const kind=trigger?.dataset?.heroEvent||homeVisible?'home':(trigger?.dataset?.openEvent?'place':'map');
       return {kind,map:{...state}, filtersOpen:disclosure.open, listScroll:miniList.scrollTop,
+        linkId:trigger?.matches('#learningQuestion,#readingLinks a')?trigger.id:null,
         target:trigger?.dataset?.openEvent||trigger?.dataset?.heroEvent, scroll:window.scrollY};
     }
     const view=viewNodes[activeView];
     let anchor=trigger?.hasAttribute('data-read-key')?trigger:null;
     if(!anchor&&window.scrollY>12){
-      const selectors='.finding-card,.method-section,.research-synthesis,.finding-record,.period-comparison-row,.aggregate-lens,[data-chart-row],summary';
+      const selectors='.finding-card,.method-section,.research-synthesis,.finding-record,.period-comparison-row,.aggregate-lens,[data-chart-row],summary,#method-data';
       anchor=[...view.querySelectorAll(selectors)].filter(positioned)
         .sort((a,b)=>Math.abs(a.getBoundingClientRect().top-headerHeight())-Math.abs(b.getBoundingClientRect().top-headerHeight()))[0];
     }
@@ -81,13 +82,17 @@
     // A sticky language control can scroll the page slightly as it gains
     // focus. Keep the linked event when it is still visible in the viewport.
     const current=activeEvidence?.current&&document.getElementById('event-'+activeEvidence.current);
+    // Keep the chapter just opened in view, even when the first/last
+    // chronology item is also visible below or above it.
+    const chapter=[...dossier.querySelectorAll('#chronology,#profileSources > summary')].find(n=>
+      positioned(n)&&n.getBoundingClientRect().top-recordOffset(n)<90);
     const event=(current&&positioned(current)?current:null)||[...dossier.querySelectorAll('.path-item')].filter(positioned)
       .sort((a,b)=>Math.abs(a.getBoundingClientRect().top-recordOffset(a))-Math.abs(b.getBoundingClientRect().top-recordOffset(b)))[0];
-    const node=event||[document.getElementById('placeDetails'),dossier,document.querySelector('.workspace')].find(positioned);
+    const node=chapter||event||[document.getElementById('placeDetails'),dossier,document.querySelector('.workspace')].find(positioned);
     languageMark.top=headings.bottom>headerHeight()+15;
     languageMark.anchor=node?.id || (node?'workspace':'');
     languageMark.offset=node?node.getBoundingClientRect().top-recordOffset(node):0;
-    if(event&&event===current&&languageMark.offset>innerHeight*.36)languageMark.offset=24;
+    if(node&&node===current&&languageMark.offset>innerHeight*.36)languageMark.offset=24;
     languageMark.open=[...dossier.querySelectorAll('details')].flatMap((el,i)=>el.open?[i]:[]);
     languageMark.placeEvent=[...document.querySelectorAll('[data-open-event]')].find(positioned)?.dataset.openEvent;
   };
@@ -103,11 +108,14 @@
   function sourceLinks(event) {
     return uniqueEventSources(event).map((ref,i)=>{
       const loc=locatorFor(event,ref);
-      const title=originalTitle(ref);
       const href=loc?.primary?.href || ref.url;
-      const original=`<a href="${safe(href)}" target="_blank" rel="noopener noreferrer" title="${safe(title)}" aria-label="${safe(title)}">${tr('Source','来源')} ${i+1} ↗</a>`;
+      const original=`<a href="${safe(href)}" target="_blank" rel="noopener noreferrer">
+        <span class="source-index">${tr('Source','来源')} ${i+1}</span>
+        <span>${safe(originalTitle(ref))}&nbsp;<span aria-hidden="true">↗</span></span></a>`;
       if(!loc?.related)return original;
-      return original+`<a href="${safe(loc.related.href)}" target="_blank" rel="noopener noreferrer" title="${safe(loc.related.title)}">${tr('Further reading','补充阅读')} ↗</a>`;
+      return original+`<a href="${safe(loc.related.href)}" target="_blank" rel="noopener noreferrer">
+        <span class="source-index">${tr('Further reading','补充阅读')}</span>
+        <span>${safe(loc.related.title)}&nbsp;<span aria-hidden="true">↗</span></span></a>`;
     }).join('');
   }
   function evidenceAttrs(personId,eventIds,findingId) {
@@ -120,7 +128,7 @@
       return `<li><button type="button" ${evidenceAttrs(record.personId,ids,findingId)}>
         <span>${p.learningLatestYear} · ${safe(mapPlaceLabel(p.fromMapKey))}</span>
         <span>${tr('before','早于')}</span>
-        <span>${p.centerEarliestYear} · ${safe(mapPlaceLabel(p.toMapKey))} ↗</span>
+        <span>${p.centerEarliestYear} · ${safe(mapPlaceLabel(p.toMapKey))} →</span>
       </button></li>`;
     }).join('');
     return `<details class="pair-list"><summary>${tr('Compare dated pairs','查看先后关系')} · ${record.pairs.length}</summary>
@@ -135,12 +143,12 @@
     const list=events.map(e=>{
       const date=field(e,'dateText')||e.dateText||tr('Date not established','日期未定');
       return `<li><button type="button" class="event-entry" ${evidenceAttrs(person.id,[e.id],findingId)}>
-        <time>${safe(date)}</time> ${safe(field(e,'title'))} <span aria-hidden="true">↗</span></button>
+        <time>${safe(date)}</time> ${safe(field(e,'title'))}&nbsp;<span aria-hidden="true">→</span></button>
         <span class="entry-sources">${sourceLinks(e)}</span></li>`;
     }).join('');
     return `<div class="finding-record" data-record-person="${safe(person.id)}"><div>
-      <h4>${safe(name)}<small>${safe(secondaryName(person))}</small></h4>
-      <button type="button" class="evidence-button" ${evidenceAttrs(person.id,ids,findingId)} aria-label="${safe(name)} · ${tr('Open in atlas','在地图中查看')}">${tr('Open in atlas ↗','在地图中查看 ↗')}</button></div>
+      <h4>${safe(name)}<small lang="${tr('zh-CN','en')}">${safe(secondaryName(person))}</small></h4>
+      <button type="button" class="evidence-button" ${evidenceAttrs(person.id,ids,findingId)} aria-label="${safe(name)} · ${tr('Open in atlas','在地图中查看')}">${tr('Open in atlas','在地图中查看')}&nbsp;<span aria-hidden="true">→</span></button></div>
       <div>${pairList(record,findingId)}<ul class="record-events">${list}</ul></div></div>`;
   }
   function groupFor(f,params) {
@@ -173,7 +181,9 @@
       <a data-all-records="${safe(f.id)}" href="#findings/${safe(f.id)}?records=all&amp;lang=${state.lang}">${tr('All contributors to the finding','查看该发现的全部贡献人物')} · ${f.matches.length}</a></div></div>`:'';
     return `<details class="finding-audit" id="audit-${safe(f.id)}" ${selected?'open':''}>
       <summary>${safe(heading)} · ${rows.length} ${tr(rows.length===1?'person':'people','人')}</summary>
-      ${context}<div class="finding-records">${rows.map(p=>recordRow(p,f.id)).join('')}</div></details>`;
+      ${context}<div class="finding-records">${rows.map(p=>recordRow(p,f.id)).join('')}</div>
+      <a class="audit-return" href="${withLanguage('#findings/'+f.id)}">↑ ${tr('Back to finding','返回发现')} · ${safe(field(f,'title'))}</a>
+    </details>`;
   }
 
   function personIndex(records, findingId) {
@@ -195,7 +205,8 @@
   function renderSynthesis() {
     const synthesis=research.synthesis;
     const paragraphs=synthesis[state.lang==='en'?'paragraphsEn':'paragraphsZh'];
-    return `<section class="research-synthesis" id="finding-synthesis" aria-labelledby="synthesis-title"><div class="synthesis-text"><h2 id="synthesis-title">${safe(field(synthesis,'title'))}</h2>${paragraphs.map(parts=>`<p>${parts.map(part=>part.href?`<a href="${safe(withLanguage(part.href))}">${safe(part.text)}</a>`:safe(part.text)).join('')}</p>`).join('')}</div></section>`;
+    const title=safe(field(synthesis,'title')).replace(/^Research Synthesis: /,'<span>Research Synthesis:</span> ');
+    return `<section class="research-synthesis" id="finding-synthesis" aria-labelledby="synthesis-title"><div class="synthesis-text"><h2 id="synthesis-title">${title}</h2>${paragraphs.map(parts=>`<p>${parts.map(part=>part.href?`<a href="${safe(withLanguage(part.href))}">${safe(part.text)}</a>`:safe(part.text)).join('')}</p>`).join('')}</div></section>`;
   }
   function noteProse(value) {
     // Keep every original character; paragraph boundaries only change presentation.
@@ -217,10 +228,18 @@
     }).join('')}</div>`;
   }
   function renderFindings(params) {
-    viewNodes.findings.innerHTML=`<header class="research-header"><div><p class="eyebrow">02 / ${tr('FINDINGS','研究发现')}</p><h1 class="findings-title" tabindex="-1">${tr('Patterns, with their evidence.','<span class="finding-title-line">让每个发现，</span><span class="finding-title-line">都能回到证据。</span>')}</h1><p class="research-intro">${safe(field(research.findings,'intro'))}</p></div><aside class="research-aside"><strong>${research.findings.meta.peopleCount} ${tr('lives','位人物')}</strong>${tr('Three descriptive queries. Different questions use different denominators. These results describe the current records, not all political lives in modern China.','三个描述性查询，不同问题使用不同分母。结果描述当前资料，不能代表中国近现代全部政治人物。')}<br><span>${tr('Data reviewed','资料审查')} · ${safe(research.findings.meta.dataAsOf||'')}</span></aside></header><div class="findings-list">${findings.map((f,index)=>{
+    viewNodes.findings.innerHTML=`<header class="research-header"><div><p class="eyebrow">02 / ${tr('FINDINGS','研究发现')}</p><h1 class="findings-title" tabindex="-1">${tr('Patterns, with their evidence.','<span class="finding-title-line">让每个发现，</span><span class="finding-title-line">都能回到证据。</span>')}</h1><p class="research-intro">${safe(field(research.findings,'intro'))}</p></div><div class="research-aside"><strong>${research.findings.meta.peopleCount} ${tr('lives','位人物')}</strong>${tr('Three descriptive queries. Different questions use different denominators. These results describe the current records, not all political lives in modern China.','三个描述性查询，不同问题使用不同分母。结果描述当前资料，不能代表中国近现代全部政治人物。')}
+        <span class="review-date">${tr('Data reviewed','资料审查')} · ${safe(research.findings.meta.dataAsOf||'')}</span>
+        <div class="chapter-links">
+          <a href="${withLanguage('#findings/aggregate')}">${tr('Compare places & periods','地点与时期比较')}&nbsp;↓</a>
+          <a href="${withLanguage('#findings/synthesis')}">${tr('Research synthesis','研究总结')}&nbsp;↓</a>
+        </div>
+      </div>
+    </header>
+    <div class="findings-list">${findings.map((f,index)=>{
       const exceptions=f.institutionOnlyEvidence || [];
-      return `<article class="finding-card" id="finding-${safe(f.id)}"><div class="finding-main"><div class="finding-metric"><span class="finding-number">${String(index+1).padStart(2,'0')} / ${tr('OBSERVATION','观察')}</span><div class="finding-ratio">${f.numerator}<small> / ${f.denominator}</small></div><div class="finding-metric-label">${safe(field(f,'denominatorLabel'))}</div></div><div><h2>${safe(field(f,'title'))}</h2><p class="finding-claim">${safe(field(f,'claim'))}</p><button type="button" class="finding-evidence-link" data-open-finding-audit="${safe(f.id)}" aria-controls="audit-${safe(f.id)}">${tr('View contributing records','查看贡献记录')} · ${f.matches.length} ${tr('people','人')} <span aria-hidden="true">↓</span></button><div class="finding-notes"><div><h3>${tr('How this was counted','如何统计')}</h3>${noteProse(field(f,'method'))}</div><div><h3>${tr('What this cannot establish','这不能证明什么')}</h3>${noteProse(field(f,'limitations'))}</div></div>${contributorAudit(f,params)}${denominatorAudit(f)}${exceptions.length?`<details class="finding-audit"><summary>${tr('Institution-only qualifications excluded from the count','仅有授予学位的机构记录，未计入')} · ${exceptions.length}</summary><div class="finding-records">${exceptions.map(p=>recordRow(p,f.id)).join('')}</div></details>`:''}${periodComparison(f)}</div></div></article>`;
-    }).join('')}</div>${renderAggregateSnapshot()}${renderSynthesis()}<div class="research-download"><a href="data/findings.json" download>${tr('Download the findings & event references','下载发现与事件依据')} ↓</a><a href="${withLanguage('#method')}" data-view="method">${tr('Read the full method','阅读完整方法')} ↗</a></div>`;
+      return `<article class="finding-card" id="finding-${safe(f.id)}"><div class="finding-main"><div class="finding-metric"><span class="finding-number">${String(index+1).padStart(2,'0')} / ${tr('Observation','观察')}</span><div class="finding-ratio">${f.numerator}<small> / ${f.denominator}</small></div><div class="finding-metric-label">${safe(field(f,'denominatorLabel'))}</div></div><div><h2>${safe(field(f,'title'))}</h2><p class="finding-claim">${safe(field(f,'claim'))}</p><button type="button" class="finding-evidence-link" data-open-finding-audit="${safe(f.id)}" aria-controls="audit-${safe(f.id)}">${tr('View contributing records','查看贡献记录')} · ${f.matches.length} ${tr('people','人')} <span aria-hidden="true">↓</span></button><div class="finding-notes"><div><h3>${tr('How this was counted','如何统计')}</h3>${noteProse(field(f,'method'))}</div><div><h3>${tr('What this cannot establish','这不能证明什么')}</h3>${noteProse(field(f,'limitations'))}</div></div>${contributorAudit(f,params)}${denominatorAudit(f)}${exceptions.length?`<details class="finding-audit"><summary>${tr('Institution-only qualifications excluded from the count','仅有授予学位的机构记录，未计入')} · ${exceptions.length}</summary><div class="finding-records">${exceptions.map(p=>recordRow(p,f.id)).join('')}</div></details>`:''}${periodComparison(f)}</div></div></article>`;
+    }).join('')}</div>${renderAggregateSnapshot()}${renderSynthesis()}<div class="research-download"><a href="data/findings.json" download>${tr('Download the findings & event references','下载发现与事件依据')} ↓</a><a href="${withLanguage('#method')}" data-view="method">${tr('Read the full method','阅读完整方法')} →</a></div>`;
   }
   function coverageMatrix() {
     const rows=research.findings.coverage.periodTierRows;
@@ -260,22 +279,28 @@
       <p>${tr(
         `The World view locates ${cityEvents} records using ${count} modern locality references. The East Asia view shows the subset in its frame. A university can be represented by its city, a village by its county. For instance, the marker for Liangjiahe uses Yanchuan County. Open a place to see its reference and all associated records.`,
         `世界图用 ${count} 个现代地名参考点标示 ${cityEvents} 条记录。东亚图只呈现图幅内的部分。学校可用所在城市、村庄可用所在县区作方位参照，例如梁家河使用延川县的参考点。点开地点可查阅地名依据和所有关联记录。`)}</p>
-      <p>${tr('The atlas uses selected coordinates from','交互图的地名参考点取自')}
+      <p>${tr('The opening map and the atlas use selected coordinates from','首页和交互地图的地点参考坐标取自')}
         <a href="https://www.geonames.org/export/" target="_blank" rel="noopener noreferrer">GeoNames</a>
         (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)${tr(',', '，')}
         ${tr('rounded to 0.01° for display. The date refers to the gazetteer extract.','经纬度四舍五入到 0.01°。下列日期为地名表提取日期。')}
         <a href="data/place-references.json" download>${tr('Download place references','下载地点参考表')} · ${safe(placeReferences.retrieved)} ↓</a></p>
-      <p>${tr('The opening map uses four city points. All geographic maps use modern physical features with no political boundaries. The Pearl River Delta inset enlarges closely spaced places. Map layers from','首页地图使用四个城市参考点。各地理图只显示现代自然地理背景，不绘政治边界。珠三角局部图用于分辨相近地点。底图与首页城市点来自')}
+      <p>${tr('The opening map shows four events at three locations. The two Honolulu events share a marker. The location for historical Xiangshan uses the reference for present-day Zhongshan. All geographic maps use modern physical features with no political boundaries. The Pearl River Delta inset enlarges closely spaced places. Map layers from','首页用三个地点标示四条记录。两次檀香山经历共用一个点，历史地名香山采用今中山的参考坐标。各地理图只显示现代自然地理背景，不绘政治边界。珠三角局部图用于分辨相近地点。底图来自')}
         <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/" target="_blank" rel="noopener noreferrer">Natural Earth · ${tr('land and water','陆地与水系')} 1:50m</a> ·
         <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/" target="_blank" rel="noopener noreferrer">${tr('land','陆地')} 1:10m</a> ·
-        <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/" target="_blank" rel="noopener noreferrer">${tr('populated places','聚落')} 1:10m</a> ·
         <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/" target="_blank" rel="noopener noreferrer">${tr('shaded relief','地形晕渲')}</a> ·
         <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-ocean-bottom/" target="_blank" rel="noopener noreferrer">${tr('ocean bottom','海底地形')}</a></p>
       <p>${tr('Cover portrait','首页肖像')} · <a href="https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg" target="_blank" rel="noopener noreferrer">${tr('Sun Yat-sen, 1911','孙中山，1911 年')}</a> · ${tr('K. T. Thompson, Shanghai, via Wikimedia Commons. The portrait illustrates the profile and does not enter the event evidence.','上海同生照相馆，取自维基共享资源。肖像供辨识人物，不计入事件证据。')}</p></div>`;
   }
   function renderMethod() {
     const contentsOpen=viewNodes.method.querySelector('#methodContents')?.open ?? (window.innerWidth>850);
-    viewNodes.method.innerHTML=`<header class="research-header"><div><p class="eyebrow">03 / ${tr('METHOD','研究方法')}</p><h1 tabindex="-1">${safe(field(method,'title'))}</h1><p class="research-intro">${safe(field(method,'intro'))}</p></div><aside class="research-aside"><strong>${tr('Make the method visible.','方法，也应当可见。')}</strong>${tr('An exploratory digital humanities project. Source notes, uncertainty and reproducible counts are part of the argument.','一项探索性的数字人文项目。来源说明、不确定性与可复算的统计，都是研究本身的一部分。')}</aside></header><div class="method-layout"><details id="methodContents" class="method-contents" ${contentsOpen?'open':''}><summary>${tr('Contents','目录')}</summary><nav class="method-index" aria-label="${tr('Method sections','方法章节')}"><p class="method-position" aria-live="off"></p>${method.sections.map((s,i)=>`<a href="${withLanguage('#method/'+s.id)}" data-method-section="${s.id}">${String(i+1).padStart(2,'0')} · ${safe(field(s,'title'))}</a>`).join('')}</nav></details><div>${method.sections.map(s=>`<section class="method-section" id="method-${s.id}" tabindex="-1"><h2>${safe(field(s,'title'))}</h2>${(s['paragraphs'+(state.lang==='en'?'En':'Zh')]||[]).map(p=>`<p>${methodText(p)}</p>`).join('')}${s.bulletsEn?.length?`<ul>${(s.id==='periods'?atlasData.periods.map(p=>field(p,'label')+': '+p.startYear+'–'+p.endYear):s['bullets'+(state.lang==='en'?'En':'Zh')]||[]).map(p=>`<li>${methodText(p)}</li>`).join('')}</ul>`:''}${s.id==='places'?mapCredits():''}${s.id==='tiers'?coverageMatrix():''}${s.id==='sources'?sourceCoverage()+passageCoverage():''}</section>`).join('')}<div class="research-download"><a href="data/atlas-data.json" download>${tr('Download the research dataset','下载研究数据')} ↓</a><a href="data/review-coverage.json" download>${tr('View the coverage audit','查看资料覆盖审查')} ↓</a><a href="data/evidence-review.json" download>${tr('Read the evidence correction log','查看证据更正记录')} ↓</a><a href="https://github.com/Shawnxx20100217/power-in-motion" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></div>`;
+    viewNodes.method.innerHTML=`<header class="research-header"><div><p class="eyebrow">03 / ${tr('METHOD','研究方法')}</p><h1 tabindex="-1">${safe(field(method,'title'))}</h1><p class="research-intro">${safe(field(method,'intro'))}</p></div><div class="research-aside"><strong>${tr('Sources & data','来源与数据')}</strong>${tr('An exploratory digital humanities project. Source notes, uncertainty and reproducible counts are part of the argument.','一项探索性的数字人文项目。来源说明、不确定性与可复算的统计，都是研究本身的一部分。')}
+        <div class="chapter-links">
+          <a href="${withLanguage('#method/sources')}">${tr('Reading a source','来源说明')}&nbsp;↓</a>
+          <a href="${withLanguage('#method/data')}">${tr('Data downloads','下载研究数据')}&nbsp;↓</a>
+        </div>
+      </div>
+    </header>
+    <div class="method-layout"><details id="methodContents" class="method-contents" ${contentsOpen?'open':''}><summary>${tr('Contents','目录')}</summary><nav class="method-index" aria-label="${tr('Method sections','方法章节')}"><p class="method-position" aria-live="off"></p>${method.sections.map((s,i)=>`<a href="${withLanguage('#method/'+s.id)}" data-method-section="${s.id}">${String(i+1).padStart(2,'0')} · ${safe(field(s,'title'))}</a>`).join('')}</nav></details><div>${method.sections.map(s=>`<section class="method-section" id="method-${s.id}" tabindex="-1"><h2>${safe(field(s,'title'))}</h2>${(s['paragraphs'+(state.lang==='en'?'En':'Zh')]||[]).map(p=>`<p>${methodText(p)}</p>`).join('')}${s.bulletsEn?.length?`<ul>${(s.id==='periods'?atlasData.periods.map(p=>field(p,'label')+': '+p.startYear+'–'+p.endYear):s['bullets'+(state.lang==='en'?'En':'Zh')]||[]).map(p=>`<li>${methodText(p)}</li>`).join('')}</ul>`:''}${s.id==='places'?mapCredits():''}${s.id==='tiers'?coverageMatrix():''}${s.id==='sources'?sourceCoverage()+passageCoverage():''}</section>`).join('')}<div class="research-download" id="method-data" tabindex="-1"><a href="data/atlas-data.json" download>${tr('Download the research dataset','下载研究数据')} ↓</a><a href="data/review-coverage.json" download>${tr('View the coverage audit','查看资料覆盖审查')} ↓</a><a href="data/evidence-review.json" download>${tr('Read the evidence correction log','查看证据更正记录')} ↓</a><a href="https://github.com/Shawnxx20100217/power-in-motion" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></div>`;
     requestAnimationFrame(updateMethodPosition);
   }
   function comparisonHref(findingId,kind,id) {
@@ -290,7 +315,7 @@
         aria-label="${safe(label)} · ${count} ${tr(count===1?'person':'people','人')} · ${tr('show records','查看记录')}">
         <span class="aggregate-row-label">${safe(label)}</span>
         <span class="aggregate-bar" aria-hidden="true"><span style="width:${100*count/scale}%"></span></span>
-        <strong>${count}</strong><span class="chart-arrow" aria-hidden="true">↗</span></a></li>`;
+        <strong>${count}</strong><span class="chart-arrow" aria-hidden="true">→</span></a></li>`;
     }).join('')}</ol>`;
   }
   function periodAggregateRows(f) {
@@ -306,14 +331,14 @@
         <span class="period-people" aria-hidden="true">${dots}</span>
         <strong>${numerator}<small> / ${denominator}</small></strong>
         <span class="aggregate-period-coverage">${coverage} ${tr('profiles with any dated record','人有可定年记录')}</span>
-        <span class="chart-arrow" aria-hidden="true">↗</span></a></li>`;
+        <span class="chart-arrow" aria-hidden="true">→</span></a></li>`;
     }).join('')}</ol>`;
   }
   function renderAggregateSnapshot() {
     const learning=findings.find(f=>f.id==='learning-destinations');
     const centers=findings.find(f=>f.id==='multiple-centers');
     const scale=Math.max(1,...[...learning.destinationGroups,...centers.centerCounts].map(r=>r.peopleCount));
-    const more=f=>`<a href="#findings/${safe(f.id)}?lang=${state.lang}">${tr('Full finding','完整发现')} ↗</a>`;
+    const more=f=>`<a href="#findings/${safe(f.id)}?lang=${state.lang}">${tr('Full finding','完整发现')} →</a>`;
     return `<section class="aggregate-lens" id="finding-aggregate" aria-labelledby="aggregate-title">
       <header class="aggregate-lens-header">
         <div><p class="eyebrow">${tr('Across the sample','跨人物观察')}</p>
@@ -348,13 +373,23 @@
     if(activeView!=='method')return;
     const offset=document.querySelector('.topbar').getBoundingClientRect().height+48;
     const sections=[...viewNodes.method.querySelectorAll('.method-section')];
-    const current=sections.filter(s=>s.getBoundingClientRect().top<=offset).at(-1)||sections[0];
+    const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+    const current=atEnd?sections.at(-1):sections.filter(s=>s.getBoundingClientRect().top<=offset).at(-1)||sections[0];
     if(!current)return;
     const sectionId=current.id.replace('method-','');
     viewNodes.method.querySelectorAll('[data-method-section]').forEach(a=>{
       const active=a.dataset.methodSection===sectionId;a.classList.toggle('active',active);
       if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
     });
+    // Scrolling the article should never hide the active section in a
+    // short laptop window or move keyboard focus inside the contents.
+    const index=viewNodes.method.querySelector('.method-index');
+    const link=index.querySelector('[aria-current="location"]');
+    if(link&&index.clientHeight&&index.scrollHeight>index.clientHeight&&!index.contains(document.activeElement)){
+      const row=link.getBoundingClientRect(),box=index.getBoundingClientRect();
+      if(row.top<box.top)index.scrollTop+=row.top-box.top;
+      if(row.bottom>box.bottom)index.scrollTop+=row.bottom-box.bottom;
+    }
     const position=viewNodes.method.querySelector('.method-position');
     position.textContent=tr('Reading','正在阅读')+' '+String(sections.indexOf(current)+1).padStart(2,'0')+' / '+sections.length;
   }
@@ -370,10 +405,11 @@
     });
     document.querySelector('[data-home]').setAttribute('aria-current',atHome?'page':'false');
     document.getElementById('startTour').textContent=tr('90-second tour','90 秒导览');
-    document.getElementById('guidedMode').textContent=tr('Take the 90-second tour','开始 90 秒导览');
+    document.getElementById('guidedMode').textContent=tr('90-second tour','90 秒导览');
     document.getElementById('heroResearchLine').innerHTML=`<span>${quality.people} ${tr('people','位人物')}<i aria-hidden="true"></i>${research.findings.meta.eventCount.toLocaleString('en')} ${tr('sourced events','条有来源事件')}</span><a href="${withLanguage('#findings')}" data-view="findings">${tr('Findings','研究发现')}</a>`;
     const origin=history.state?.origin;
     const fromMethod=origin?.mark.kind==='method';
+    const fromOpening=origin?.mark.kind==='home'&&!!origin.mark.target&&!!activeEvidence;
     const showReturn=!!returnFinding||fromMethod;
     const back=fromMethod?tr('Back to method','返回方法'):tr('Back to finding','返回发现');
     const evidenceReturn=document.getElementById('evidenceReturn');
@@ -381,11 +417,12 @@
     evidenceReturn.hidden=!showReturn;
     const button=document.querySelector('#recordContext .profile-map-return');
     if(button){
-      button.toggleAttribute('data-back-map',!showReturn);
+      button.toggleAttribute('data-back-map',!showReturn&&!fromOpening);
+      button.toggleAttribute('data-back-opening',fromOpening);
       if(showReturn)button.dataset.backFinding=returnFinding||'';
       else button.removeAttribute('data-back-finding');
       const fromList=origin?.mark?.map?.placeKey===OFF_INDEX;
-      button.textContent=showReturn?'← '+back:fromList?tr('← Back to records','← 返回记录'):tr('↑ Back to map','↑ 返回地图');
+      button.textContent=fromOpening?tr('← Back to opening','← 返回开篇'):showReturn?'← '+back:fromList?tr('← Back to records','← 返回记录'):tr('↑ Back to map','↑ 返回地图');
     }
     document.title=activeView==='atlas'?tr('Power in Motion — A Digital Atlas of Modern China','权力迁徙图 · 中国近现代政治人物地图'):names[activeView]+' · '+tr('Power in Motion','权力迁徙图');
   }
@@ -419,7 +456,7 @@
     const node=entry||(mark.anchor==='workspace'?document.querySelector('.workspace'):document.getElementById(mark.anchor));
     if(entry){openAncestors(entry);scrollToNode(entry);return;}
     if(!node||!node.getBoundingClientRect().height)return;
-    const offset=node.classList.contains('path-item')?Math.min(innerHeight*.35,Math.max(12,mark.offset)):mark.offset;
+    const offset=node.matches('.path-item,#chronology,#sourceSummary')?Math.min(innerHeight*.35,Math.max(12,mark.offset)):mark.offset;
     window.scrollTo({top:window.scrollY+node.getBoundingClientRect().top-recordOffset(node)-offset,behavior:'instant'});
     holdReadingPosition(node);
   }
@@ -490,7 +527,11 @@
     }
     if(target){
       scrollToNode(target);
-      if(focus)focusAt(target.matches('summary,[data-chart-row]')?target:target.querySelector('h2,h3')||target);
+      if(focus){
+        const focusTarget=target.id==='method-data'?target.querySelector('a'):
+          target.matches('summary,[data-chart-row]')?target:target.querySelector('h2,h3');
+        focusAt(focusTarget||target);
+      }
     }else{
       window.scrollTo({top:0,behavior:'instant'});
       if(focus)focusAt(viewNodes[activeView].querySelector('h1'));
@@ -540,7 +581,7 @@
   window.atlasOpenRecord=openEvidence;
   function returnToOrigin(map=false){
     const origin=history.state?.origin;
-    if(origin&&['findings','method'].includes(origin.mark.kind)&&!map){
+    if(origin&&['findings','method','home'].includes(origin.mark.kind)&&!map){
       // A real back traversal also leaves the event available with Forward.
       returnLanguage=state.lang;
       history.back();
@@ -597,16 +638,21 @@
     renderingRoute=true;
     try{syncUI();}finally{renderingRoute=false;}
     if(mark?.map)miniList.scrollTop=mark.listScroll;
+    const readingLink=mark?.linkId&&document.getElementById(mark.linkId);
     updateViews();
     if(activeView!=='atlas'){
       if(!restoreReading(mark))scrollResearch(section,params,!initial);
+    }else if(readingLink){
+      window.scrollTo({top:mark.scroll,behavior:'instant'});
+      if(!positioned(readingLink))scrollToNode(readingLink);
+      focusAt(readingLink);
     }else if(person){
       window.atlasShowRecord([activeEvidence.current],!initial);
       if(tour.active){dockTour();scrollToNode(panel);}
     }else if(mark?.kind==='place'){
       const button=document.querySelector(`[data-open-event="${CSS.escape(mark.target)}"]`);
       if(button){openAncestors(button);scrollToNode(button);focusAt(button);}else window.atlasScrollMap();
-    }else if(isHome&&mark?.kind!=='map'){
+    }else if((isHome&&mark?.kind!=='map')||(mark?.kind==='home'&&mark.target)){
       window.scrollTo({top:0,behavior:'instant'});
       const trigger=mark?.target&&document.querySelector(`[data-hero-event="${CSS.escape(mark.target)}"]`);
       if(trigger&&!positioned(trigger))scrollToNode(trigger);
@@ -619,7 +665,7 @@
     requestAnimationFrame(()=>{
       if(version!==routeVersion)return;
       if(activeView==='method')updateMethodPosition();
-      if(person&&!tour.active){
+      if(person&&!tour.active&&!readingLink){
         const node=activeEvidence&&document.getElementById('event-'+activeEvidence.current);
         if(node && Math.abs(node.getBoundingClientRect().top-recordOffset(node)-24)>3)scrollToNode(node);
       }
@@ -652,7 +698,7 @@
     if(!tour.active)return;const step=tourSpec.steps[tour.index];
     const focusAction=panel.contains(document.activeElement)?document.activeElement.dataset.tour:(document.activeElement===document.body?tour.lastFocusAction:null);
     panel.hidden=false;
-    panel.innerHTML=`<div class="tour-top"><span>${tr('GUIDED TOUR','研究导览')} · ${tour.index+1} / ${tourSpec.steps.length} · <span class="tour-clock">${tour.remaining}s</span></span><button class="tour-close" data-tour="close">${tr('Close','关闭')} ×</button></div><h2 id="tourTitle">${safe(field(step,'title'))}</h2><p>${safe(field(step,'body'))}</p><div class="tour-progress" aria-hidden="true"><span style="width:${(tour.index+1)/tourSpec.steps.length*100}%"></span></div><div class="tour-controls"><button data-tour="previous" ${tour.index===0?'disabled':''}>← ${tr('Back','上一步')}</button><button data-tour="auto" aria-pressed="${tour.auto}">${tour.auto?tr('Pause','暂停'):tr('Auto-play','自动播放')}</button><button data-tour="next">${tour.index===tourSpec.steps.length-1?tr('Finish','完成'):tr('Next','下一步')} →</button></div><p class="tour-hint">${tr('Approx. 90 seconds. Manual by default; follow the evidence at your own pace.','约90秒。默认手动前进，可以停下来逐项核对来源。')}</p>`;
+    panel.innerHTML=`<div class="tour-top"><span>${tr('Guided tour','研究导览')} · ${tour.index+1} / ${tourSpec.steps.length} · <span class="tour-clock">${tour.remaining}s</span></span><button class="tour-close" data-tour="close">${tr('Close','关闭')} ×</button></div><h2 id="tourTitle">${safe(field(step,'title'))}</h2><p>${safe(field(step,'body'))}</p><div class="tour-progress" aria-hidden="true"><span style="width:${(tour.index+1)/tourSpec.steps.length*100}%"></span></div><div class="tour-controls"><button data-tour="previous" ${tour.index===0?'disabled':''}>← ${tr('Back','上一步')}</button><button data-tour="auto" aria-pressed="${tour.auto}">${tour.auto?tr('Pause','暂停'):tr('Auto-play','自动播放')}</button><button data-tour="next">${tour.index===tourSpec.steps.length-1?tr('Finish','完成'):tr('Next','下一步')} →</button></div><p class="tour-hint">${tr('About 90 seconds on auto-play. Use Back and Next to set your own pace.','自动播放约 90 秒。也可以用上一步、下一步逐项核对。')}</p>`;
     dockTour();
     if(focusAction){const button=panel.querySelector('[data-tour="'+focusAction+'"]');if(button&&!button.disabled)button.focus({preventScroll:true});}
   }
@@ -700,7 +746,7 @@
       if(tour.active)setAutoplay(false);
       openEvidence(target.dataset.evidencePerson,(target.dataset.evidenceEvents||'').split('|').filter(Boolean),target.dataset.returnFinding,{trigger:target});return;
     }
-    if(target.hasAttribute('data-back-finding'))returnToOrigin();
+    if(target.hasAttribute('data-back-finding')||target.hasAttribute('data-back-opening'))returnToOrigin();
     if(target.hasAttribute('data-back-map'))returnToOrigin(true);
     if(target.dataset.relatedEvent&&activeEvidence?.eventIds.includes(target.dataset.relatedEvent)){
       const id=target.dataset.relatedEvent;

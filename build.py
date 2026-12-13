@@ -87,18 +87,21 @@ def load_locators():
     return locators
 
 
+def mappable_presence(event):
+    """Match the atlas criteria for a sourced, city-level personal presence."""
+    return (event.get('mapKey') and event.get('coordinateStatus') == 'schematic_city'
+            and event.get('coordinatePrecision') == 'city' and compute.presence(event)
+            and any(r.get('relationship') == 'event_evidence'
+                    and r.get('evidenceStatus') == 'event_supported'
+                    for r in event.get('sourceRefs', [])))
+
+
 def load_place_references():
     """Modern display points are independent of event evidence and queries."""
     refs = read_index('place-references.json')
     date.fromisoformat(refs['retrieved'])
     keys = {e['mapKey'] for p in data['people'] for e in p['placeLeads']
-            if e.get('mapKey') and e.get('coordinateStatus') == 'schematic_city'
-            and e.get('coordinatePrecision') == 'city'
-            and e.get('spatialRelation') == 'documented_presence'
-            and compute.presence(e)
-            and any(r.get('relationship') == 'event_evidence'
-                    and r.get('evidenceStatus') == 'event_supported'
-                    for r in e.get('sourceRefs', []))}
+            if mappable_presence(e)}
     if keys != set(refs['places']):
         raise ValueError('Review geographic references for: ' + str(keys ^ set(refs['places'])))
     for key, entry in refs['places'].items():
@@ -109,8 +112,30 @@ def load_place_references():
     return refs
 
 
+def check_opening_records():
+    # Headline dates, the paired Honolulu marker and the two follow-up links
+    # depend on this small selection. Never silently show a stale caption.
+    expected = {
+        'birth': (1866, 'xiangshan'), 'honolulu-school': (1879, 'honolulu'),
+        'xingzhonghui': (1894, 'honolulu'), 'tongmenghui': (1905, 'tokyo'),
+        'president': (1912, 'nanjing'), 'reorganization': (1924, 'guangzhou'),
+    }
+    events = {e['id']: e for p in data['people'] if p['id'] == 'p_sun_yat_sen'
+              for e in p['placeLeads']}
+    for suffix, (year, key) in expected.items():
+        eid = 'p_sun_yat_sen:full:' + suffix
+        e = events.get(eid, {})
+        if (e.get('yearStart') != year or e.get('mapKey') != key
+                or key not in place_references['places'] or not mappable_presence(e)
+                or not any(r.get('relationship') == 'event_evidence'
+                           and r.get('evidenceStatus') == 'event_supported' and r.get('url')
+                           for r in e.get('sourceRefs', []))):
+            raise ValueError(f'Review the opening map and its citations for {eid}')
+
+
 locators = load_locators()
 place_references = load_place_references()
+check_opening_records()
 
 editorial = json.loads((root / 'data/editorial-en.json').read_text())
 for person in data['people']:
