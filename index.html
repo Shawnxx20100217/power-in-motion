@@ -796,6 +796,15 @@ html[data-lang="zh"] .research-synthesis p{line-height:1.95}
 .aggregate-lens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 4vw}
 .aggregate-lens-card{border-top:1px solid var(--ink);padding-top:18px}
 .aggregate-lens-card-head{margin-bottom:18px}
+/* Align the first bars even when their two captions wrap differently. */
+@media(min-width:851px){
+  @supports (grid-template-rows:subgrid){
+    .aggregate-lens-card:not(.aggregate-period-card){
+      display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-items:start
+    }
+  }
+}
+.aggregate-period-coverage span{display:inline-block}
 .aggregate-lens-card-head h3{font:485 26px/1.35 var(--serif);margin:0 0 7px}
 .aggregate-lens-card-head p{font:15px/1.65 var(--sans);color:var(--ink-soft);margin:0}
 .aggregate-bars,.aggregate-periods{list-style:none;padding:0;margin:0}
@@ -2831,7 +2840,7 @@ td{color:var(--ink-soft)}
         <span class="aggregate-period-label">${safe(label)}<small>${row.startYear}–${row.endYear}</small></span>
         <span class="period-people" aria-hidden="true">${dots}</span>
         <strong>${numerator}<small> / ${denominator}</small></strong>
-        <span class="aggregate-period-coverage">${coverage} ${tr('profiles with any dated record','人有可定年记录')}</span>
+        <span class="aggregate-period-coverage">${tr(`Of ${coverage} people with dated records, `,`${coverage} 人有可定年记录，`)}<span>${tr(`${denominator} qualify`,`其中 ${denominator} 人符合条件`)}</span></span>
         <span class="chart-arrow" aria-hidden="true">→</span></a></li>`;
     }).join('')}</ol>`;
   }
@@ -2850,18 +2859,22 @@ td{color:var(--ink-soft)}
         <section class="aggregate-lens-card">
           <div class="aggregate-lens-card-head"><h3>${tr('Learning destinations','学习地点组')}</h3>
           <p>${tr(`${learning.numerator} of ${learning.denominator} people studied or trained in at least one group.`,`${learning.denominator} 人中有 ${learning.numerator} 人在至少一个地点组有求学或受训记录。`)}</p></div>
-          ${aggregateRows(learning.destinationGroups,learning.id,'destination',scale)}
-          <p class="aggregate-lens-note">${tr('Counted once per person in each of five predefined groups. Do not add rows.','按五个预设地点组分别去重，人数不可相加。')} ${more(learning)}</p>
+          <div>
+            ${aggregateRows(learning.destinationGroups,learning.id,'destination',scale)}
+            <p class="aggregate-lens-note">${tr('Counted once per person in each of five predefined groups. Do not add rows.','按五个预设地点组分别去重，人数不可相加。')} ${more(learning)}</p>
+          </div>
         </section>
         <section class="aggregate-lens-card">
           <div class="aggregate-lens-card-head"><h3>${tr('Selected political centers','所选政治中心')}</h3>
-          <p>${tr(`${centers.denominator} people have records in at least one city, ${centers.numerator} in two or more.`,`${centers.denominator} 人在至少一座所选城市有到场记录，其中 ${centers.numerator} 人涉及两座或以上。`)}</p></div>
-          ${aggregateRows(centers.centerCounts,centers.id,'center',scale)}
-          <p class="aggregate-lens-note">${tr('Counted once per person per city. The counts do not rank historical importance.','每人在每座城市只计一次，人数不表示城市的历史重要性。')} ${more(centers)}</p>
+          <p>${safe(field(centers,'claim'))}</p></div>
+          <div>
+            ${aggregateRows(centers.centerCounts,centers.id,'center',scale)}
+            <p class="aggregate-lens-note">${tr('Counted once per person per city. The counts do not rank historical importance.','每人在每座城市只计一次，人数不表示城市的历史重要性。')} ${more(centers)}</p>
+          </div>
         </section>
         <section class="aggregate-lens-card aggregate-period-card">
           <div class="aggregate-lens-card-head"><h3>${tr('Multi-center records by period','按时期比较多中心记录')}</h3>
-            <p>${tr('Each symbol represents one person with a dated record in a selected city. The ratio shows how many appear in at least two of those cities.','每个符号代表一位在所选中心有可定年记录的人物。分母是该时期这组人的总数，分子是其中涉及至少两座中心的人数。')}</p>
+            <p>${tr('Each symbol represents one person with a dated record of political, military or career activity in Beijing, Nanjing or Guangzhou. The fraction shows how many appear in at least two cities.','每个符号代表一人。只计本期在北京、南京或广州有政治、军政或职业活动记录且时间可考的人。分母是这组人数，分子是其中涉及至少两座城市的人数。')}</p>
             <div class="period-symbols"><span><i class="multi"></i>${tr('Two or more centers','至少两座中心')}</span><span><i></i>${tr('One center','一座中心')}</span></div>
           </div>
           ${periodAggregateRows(centers)}

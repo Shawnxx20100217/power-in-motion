@@ -785,6 +785,15 @@ html[data-lang="zh"] .research-synthesis p{line-height:1.95}
 .aggregate-lens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 4vw}
 .aggregate-lens-card{border-top:1px solid var(--ink);padding-top:18px}
 .aggregate-lens-card-head{margin-bottom:18px}
+/* Align the first bars even when their two captions wrap differently. */
+@media(min-width:851px){
+  @supports (grid-template-rows:subgrid){
+    .aggregate-lens-card:not(.aggregate-period-card){
+      display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-items:start
+    }
+  }
+}
+.aggregate-period-coverage span{display:inline-block}
 .aggregate-lens-card-head h3{font:485 26px/1.35 var(--serif);margin:0 0 7px}
 .aggregate-lens-card-head p{font:15px/1.65 var(--sans);color:var(--ink-soft);margin:0}
 .aggregate-bars,.aggregate-periods{list-style:none;padding:0;margin:0}
