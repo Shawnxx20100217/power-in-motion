@@ -10,13 +10,13 @@ Where did these political lives unfold after birth? The atlas connects 72 profil
 
 ## Exploring the atlas
 
-- The opening map, *Beyond birthplace*, links four events at three locations to their citations. Select **Honolulu** for [both the 1879 and 1894 records](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Ahonolulu-school%7Cp_sun_yat_sen%3Afull%3Axingzhonghui), or a year for an individual event. Try the [1912 inauguration in Nanjing](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Apresident). Search the atlas in either language by name, role or political entity. A full name appears before mentions in other biographies. Press Enter to confirm an exact name or a single matching result.
+- The illustrated cover, *Beyond birthplace*, leads to a Pacific map linking four events at three locations to their citations. Select **Explore the atlas** to go straight to the workspace. Select **Honolulu** for [both the 1879 and 1894 records](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Ahonolulu-school%7Cp_sun_yat_sen%3Afull%3Axingzhonghui), or a year for an individual event. Try the [1912 inauguration in Nanjing](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_sun_yat_sen&lang=en&events=p_sun_yat_sen%3Afull%3Apresident). Search the atlas in either language by name, role or political entity. A full name appears before mentions in other biographies. Press Enter to confirm an exact name or a single matching result.
 - Choose [East Asia](https://shawnxx20100217.github.io/power-in-motion/#atlas?lang=en), [World](https://shawnxx20100217.github.io/power-in-motion/#atlas?frame=world&lang=en) or the [schematic view](https://shawnxx20100217.github.io/power-in-motion/#atlas?frame=schematic&lang=en). The place index includes locations outside the current map. Select a place for all its matching records. When several records share a marker, its color represents one category, with priority given to the selected person.
 - A period selection shows only dated events whose intervals intersect that period. **Full lives** shows the entire biographies of the associated people. The complete biographical record below the map always retains all recorded years. A filter never substitutes a different person. For instance, Sun Yat-sen died in 1925. Selecting 1937–1945 keeps his record available and shows other people’s locations without drawing a route for him. **All periods** restores his timeline. A missing date or a profile outside the designated group is described separately.
 - Filter birthplaces, ancestral origins and upbringing separately. The link below the map opens sourced records outside the place index. When no indexed place matches, the same link appears on the map. For example, all 23 ancestral records can be read without assigning a personal visit.
 - Select a destination group, center or period to inspect the exact records contributing to its count. The five periods overlap. Their denominators differ. A separate period-by-tier matrix in Method gives profile coverage.
 - Open the [dated comparisons](https://shawnxx20100217.github.io/power-in-motion/#findings/learning-before-center?records=all&lang=en) to inspect a learning record and a later center record together. The 51 pairs belong to 18 people. Each person counts once in this result. The sequence alone cannot establish a causal effect.
-- Open a full record, inspect source support, and return to the map or finding. Narrow screens use collapsible controls and a full-width record. The optional tour appears alongside the content being discussed.
+- Select the image beside a person’s name or choose **Full record** for the biography and its image credit. Inspect source support, then return to the map or finding. Narrow screens use collapsible controls and a full-width record. The optional tour appears alongside the content being discussed.
 
 ## Evidence and scope
 
@@ -43,11 +43,12 @@ The project used AI-assisted research compilation, translation, programming and 
 ## Structure
 
 - `index.html`: generated GitHub Pages entry point. Edit the source files below, then rebuild.
-- `assets/`: local relief images, a portrait and [OFL fonts](assets/fonts/README.md).
+- `assets/`: local relief images, cover and chapter illustrations, [profile images and their credits](assets/portraits/README.md) and [OFL fonts](assets/fonts/README.md).
 - `src/index.template.html`: page structure and build placeholders.
 - `src/styles.css`: responsive layout, bilingual typography and visual styling.
 - `src/atlas.js`: filters, geographic and schematic views, place records and biographies.
 - `src/opening-map.svg` and `src/reference-maps.svg`: locally bundled physical map backgrounds.
+- `src/portraits.json` lists local images, source revisions, credits, rights and checksums by person ID. The build checks each name, file and caption separately from the research data.
 - `src/place-display.json`: short map labels, bilingual names and historical notes.
 - `src/inclusion-zh.json` holds Chinese translations of the existing selection rationales in `data/editorial-en.json`, keyed by person ID. The build checks both languages separately from review notes.
 - `src/research.js`: Findings, Method, evidence links and guided tour.
@@ -73,6 +74,12 @@ python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000`. No package install, account or API key is required. For offline reading, keep `index.html` alongside the `assets` directory and the `data` directory used by download links. External references still need a connection. To regenerate only the findings, run `python3 scripts/compute_findings.py`.
+
+### Illustrations and profile images
+
+The red paper boat is a visual interpretation of the question of movement. The two cover compositions and the three chapter illustrations were generated with OpenAI’s image model. The illustrated sea, paper chart and objects are fictional. Geography begins with the relief map that follows the cover.
+
+All 72 profiles have a [credited image](assets/portraits/README.md). The atlas distinguishes photographs, painted likenesses, printed reproductions, stills and a memorial bust. For instance, [Lin Zexu](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_lin_zexu&lang=en) is represented by a painting, while [Zhao Shangzhi](https://shawnxx20100217.github.io/power-in-motion/#atlas?person=p_zhao_shangzhi&lang=en) has a photograph of a memorial and a separate link to research on a wartime photograph. No historic face was generated for this edition. Images and their credits play no part in computing the findings.
 
 ### Optional map regeneration
 

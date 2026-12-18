@@ -19,7 +19,7 @@ if findings['meta']['inputSha256'] != expected_hash:
 if (root / 'data/atlas-data.json').read_bytes() != raw:
     raise ValueError('Source data changed during the build; rerun after the edit finishes.')
 
-def read_index(name):
+def read_index(name, directory='data'):
     """Reject duplicate IDs instead of silently taking the last value."""
     def unique_pairs(items):
         result = {}
@@ -29,8 +29,49 @@ def read_index(name):
             result[key] = value
         return result
 
-    return json.loads((root / 'data' / name).read_text(encoding='utf-8'),
+    return json.loads((root / directory / name).read_text(encoding='utf-8'),
                       object_pairs_hook=unique_pairs)
+
+
+def load_portraits():
+    """The image catalogue belongs to the edition, outside the event evidence."""
+    portraits = read_index('portraits.json', directory='src')
+    names = {p['id']: p['nameZh'] for p in data['people']}
+    if portraits.keys() != names.keys():
+        raise ValueError(f'Check portrait IDs: {portraits.keys() ^ names.keys()}')
+
+    def check_link(url):
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or not parsed.hostname:
+            raise ValueError(f'Invalid portrait link: {url}')
+
+    seen = set()
+    for key, entry in portraits.items():
+        if entry['nameZh'] != names[key]:
+            raise ValueError(f'Portrait/name mismatch: {key}')
+        path = root / entry['file']
+        if ((root / 'assets').resolve() not in path.resolve().parents
+                or path.suffix not in ('.jpg', '.png') or not path.is_file()
+                or min(entry['width'], entry['height']) < 1):
+            raise ValueError(f'Check portrait file: {key}')
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != entry['sha256'] or digest in seen:
+            raise ValueError(f'Changed or repeated portrait: {key}')
+        seen.add(digest)
+        if (not entry['license'].strip() or not entry['title'].strip()
+                or not all(entry[field][lang].strip() for field in ('credit', 'caption')
+                           for lang in ('en', 'zh'))):
+            raise ValueError(f'Incomplete portrait credit: {key}')
+        check_link(entry['source'])
+        if entry['license'] != 'Public domain':
+            check_link(entry['licenseUrl'])
+        if 'licenseUrlZh' in entry:
+            check_link(entry['licenseUrlZh'])
+        if 'furtherReading' in entry:
+            check_link(entry['furtherReading']['url'])
+            if not all(entry['furtherReading']['label'][lang].strip() for lang in ('en', 'zh')):
+                raise ValueError(f'Missing portrait reading label: {key}')
+    return portraits
 
 
 def check_passage(entry, eid, sid):
@@ -133,6 +174,7 @@ def check_opening_records():
             raise ValueError(f'Review the opening map and its citations for {eid}')
 
 
+portraits = load_portraits()
 locators = load_locators()
 place_references = load_place_references()
 check_opening_records()
@@ -162,9 +204,9 @@ place_display = json.loads((root / 'src/place-display.json').read_text())
 for key in place_references['places']:
     if not place_display.get(key, {}).get('labelEn', '').strip():
         raise ValueError(f'Missing English map label: {key}')
-for token, value in [('__PLACE_REFERENCES__', place_references), ('__ATLAS_DATA__', data), ('__RESEARCH_DATA__', research), ('__PLACE_DISPLAY__', place_display)]:
+for token, value in [('__PORTRAITS__', portraits), ('__PLACE_REFERENCES__', place_references), ('__ATLAS_DATA__', data), ('__RESEARCH_DATA__', research), ('__PLACE_DISPLAY__', place_display)]:
     html = html.replace(token, json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
-for token in ('__REFERENCE_MAPS__', '__PLACE_REFERENCES__', '__OPENING_MAP__', '__SITE_CSS__', '__ATLAS_JS__', '__RESEARCH_JS__', '__ATLAS_DATA__', '__RESEARCH_DATA__', '__PLACE_DISPLAY__'):
+for token in ('__PORTRAITS__', '__REFERENCE_MAPS__', '__PLACE_REFERENCES__', '__OPENING_MAP__', '__SITE_CSS__', '__ATLAS_JS__', '__RESEARCH_JS__', '__ATLAS_DATA__', '__RESEARCH_DATA__', '__PLACE_DISPLAY__'):
     if token in html:
         raise ValueError(f'Unresolved build token: {token}')
 (root / 'data/findings.json').write_text(json.dumps(findings, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

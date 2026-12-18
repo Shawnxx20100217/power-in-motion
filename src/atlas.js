@@ -1,5 +1,6 @@
 
     const atlasData = __ATLAS_DATA__;
+    const portraitIndex = __PORTRAITS__;
     const researchData = __RESEARCH_DATA__;
     const normalizedPeriods = (atlasData.periods || []).map(period => ({ ...period, label: period.labelZh || period.label || '', labelEn: period.labelEn || period.label_en || '', range: period.range || `${period.startYear || period.start_year}—${period.endYear || period.end_year}`, start: period.start || period.startYear || period.start_year, end: period.end || period.endYear || period.end_year }));
     const periods = [{ id: 'all', label: '全时期', labelEn: 'All periods', range: '1840—2026', start: 1840, end: 2026 }, ...normalizedPeriods];
@@ -395,6 +396,9 @@
       document.querySelector('.brand-wordmark').innerHTML=en?'Power in Motion <span class="cn-note" lang="zh-CN">权力迁徙图</span>':'权力迁徙图 <span class="cn-note" lang="en">Power in Motion</span>';
       document.querySelector('.brand-name').href=`#?lang=${state.lang}`;
       document.querySelector('.brand-name').setAttribute('aria-label',en?'Power in Motion — Home':'权力迁徙图 — 返回首页');
+      document.querySelector('.cover-art img').alt=en?
+        'Cover illustration of a red paper boat folded from a map on a moonlit sea.':
+        '封面插画，一张地图折成的红色纸船漂在月光下的海面。';
       labelText('heroEyebrow',en?'A political atlas of modern China':'中国近现代政治人物图谱');
       document.getElementById('hero-title').innerHTML=en?'<em>Beyond</em> birthplace':'不止于出生地';
       document.getElementById('heroDek').innerHTML=en?
@@ -498,6 +502,31 @@
         <strong>${escapeHTML(title)}</strong><span>${escapeHTML(description)} ${escapeHTML(unavailable)}</span>${evidence}</div>`;
     }
 
+    // Keep the portrait outside source counts and the event list. The map
+    // thumbnail and the selected profile share one file and reserve their space.
+    function portraitFigure(person, en) {
+      const entry=portraitIndex[person.id];
+      const lang=en?'en':'zh';
+      const label=entry.caption[lang];
+      const license=entry.license==='Public domain'&&!en?'公有领域':entry.license;
+      const terms=(!en&&entry.licenseUrlZh)||entry.licenseUrl;
+      const extra=entry.furtherReading;
+      const link=(href,text,kind,external=false)=>`<a class="${kind}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text)}${external?' <span aria-hidden="true">↗</span>':''}</a>`;
+      return `<figure class="profile-portrait">
+        <img loading="lazy" decoding="async" src="${escapeHTML(entry.file)}" width="${entry.width}" height="${entry.height}" alt="${escapeHTML(displayName(person)+' · '+label)}">
+        <figcaption>
+          <span class="portrait-kind">${escapeHTML(label)}</span>
+          <span class="portrait-credit">${escapeHTML(entry.credit[lang])}</span>
+          <span class="portrait-links">
+            <a class="portrait-source" href="${escapeHTML(entry.source)}" title="${escapeHTML(entry.title)}" target="_blank" rel="noopener noreferrer">${en?'Image source':'图像出处'} <span aria-hidden="true">↗</span></a>
+            <span>${terms?link(terms,license,'portrait-license'):escapeHTML(license)}</span>
+          </span>
+          ${extra?link(extra.url,extra.label[lang],'portrait-reading',true):''}
+        </figcaption>
+      </figure>`;
+    }
+
+
     function renderDossier() {
       const person=selectedPerson(); const en=state.lang==='en';
       if(!person){dossier.innerHTML=en?'<div class="empty-dossier"><strong>Select a person</strong><span>Open a profile from the map or the people list.</span></div>':'<div class="empty-dossier"><strong>选择一位人物</strong><span>从地图或左侧人物列表进入档案。</span></div>';return;}
@@ -527,6 +556,7 @@
         <button class="profile-map-return" data-back-map type="button">${en?'↑ Back to map':'↑ 返回地图'}</button></div>
         ${scope?`<p class="profile-scope">${escapeHTML(scope)}${en?' The full biography follows.':'下方为完整生平。'}</p>`:''}
         <div class="profile-spread">
+          ${portraitFigure(person,en)}
           <div class="profile-intro">
             <div class="dossier-kicker"><span>${en?'Biographical record':'人物档案'}</span><span class="dossier-badge">${escapeHTML(status)}</span></div>
             <div class="record-summary">${claimHtml}</div>
@@ -1017,10 +1047,18 @@
       const context=reason&&plotted?(en?' The map shows other people.':'图中仅显示其他人物的地点。'):'';
       const count=en?`${selectedCount} on map · ${person.placeLeads.length} in full record`:`图中 ${selectedCount} 条 · 完整档案 ${person.placeLeads.length} 条`;
       const showGroup=periodReason&&state.search&&(!list.length||nameMatch()===person);
-      bar.innerHTML=`<div class="selection-summary">
-          <strong>${escapeHTML(displayName(person))}<small lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small></strong>
-          <span class="life-years">${escapeHTML(lifeDates(person))}</span>
-          ${reason?'':`<span class="life-total">${count}</span>`}
+      const portrait=portraitIndex[person.id];
+      const portraitLabel=escapeHTML([displayName(person), portrait.caption[state.lang],
+        en?'View full record and image credit':'查看完整档案和图像出处'].join(' · '));
+      bar.innerHTML=`<div class="selected-person">
+          <button type="button" id="openPortrait" aria-controls="dossier" title="${portraitLabel}" aria-label="${portraitLabel}">
+            <img loading="lazy" decoding="async" class="selected-portrait" src="${escapeHTML(portrait.file)}" width="${portrait.width}" height="${portrait.height}" alt="">
+          </button>
+          <div class="selection-summary">
+            <strong>${escapeHTML(displayName(person))}<small lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small></strong>
+            <span class="life-years">${escapeHTML(lifeDates(person))}</span>
+            ${reason?'':`<span class="life-total">${count}</span>`}
+          </div>
         </div>
         <div class="selection-actions">
           <button type="button" id="choosePerson">${showGroup?(en?'Browse this period':'查看同期人物'):(en?'Change person':'更换人物')}</button>
@@ -1032,7 +1070,9 @@
       const message=displayName(person)+' · '+(reason?reason+context:count);
       if(status.textContent!==message)status.textContent=message;
       document.getElementById('restorePeriods')?.addEventListener('click',()=>selectPeriod('all',true));
-      document.getElementById('openFullRecord').addEventListener('click',()=>window.atlasShowRecord());
+      for(const id of ['openFullRecord','openPortrait']){
+        document.getElementById(id).addEventListener('click',()=>window.atlasShowRecord());
+      }
       document.getElementById('choosePerson').addEventListener('click',()=>{
         if(showGroup){state.search='';personSearch.value='';state.placeKey=null;syncUI();}
         if(disclosure)disclosure.open=true;
@@ -1139,7 +1179,7 @@
       const more=id=>eventButton(id,`<time>${year(id)}</time><span>${name(id)}</span>`,'more-row');
       const first='honolulu-school', second='xingzhonghui';
       const both=[entry(first).id,entry(second).id].join('|');
-      container.innerHTML=`<div class="opening-plate">
+      const plate=`<div class="opening-plate">
         <div class="pacific-sheet">
           <div class="sea-title" aria-hidden="true">${local('Pacific Ocean','太平洋')}</div>
           ${stop('birth',local(name('birth'),'香山'),local('Birthplace','出生地'))}
@@ -1153,23 +1193,24 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="opening-archive">
+      </div>`;
+      container.innerHTML=`<div class="opening-archive">
         <div class="opening-register">
           <div class="hero-record-head">
-            <img width="636" height="873" src="assets/sun-yat-sen-1911.jpg" alt="${local('Sun Yat-sen in 1911','1911 年的孙中山')}">
+            <img width="${portraitIndex[person.id].width}" height="${portraitIndex[person.id].height}" src="${escapeHTML(portraitIndex[person.id].file)}" alt="${local('Sun Yat-sen in 1911','1911 年的孙中山')}">
             <div><h2>${escapeHTML(displayName(person))}</h2><span lang="${local('zh-CN','en')}">${escapeHTML(secondaryName(person))}</span>
-            <a href="https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg" target="_blank" rel="noopener noreferrer">${local('Portrait, 1911','肖像，1911 年')} <span aria-hidden="true">↗</span></a></div>
+            <a href="${escapeHTML(portraitIndex[person.id].source)}" target="_blank" rel="noopener noreferrer">${local('Portrait, 1911','肖像，1911 年')} <span aria-hidden="true">↗</span></a></div>
           </div>
           <div class="paired-bio">
             <p><a id="learningQuestion" href="#findings/learning-destinations?lang=${state.lang}">${local('Where did others in the atlas study?','图谱中的其他人曾在哪里求学？')}<span aria-hidden="true">&nbsp;→</span></a></p>
             <p class="hero-record-note" id="heroRecordHint">${local('Select Honolulu for both records or a year for sources.','点选檀香山可对读两条记录，点选年份可查看出处。')} <span>${local('Dots show approximate locations.','圆点标示大致位置。')}</span></p>
           </div>
-          <div class="pair-next">
-            <div class="pair-next-label">${local('More from Sun’s life','孙中山的其他经历')}</div>
-            ${more('tongmenghui')}${more('reorganization')}
-          </div>
         </div>
+      </div>
+      ${plate}
+      <div class="pair-next">
+        <div class="pair-next-label">${local('More from Sun’s life','孙中山的其他经历')}</div>
+        ${more('tongmenghui')}${more('reorganization')}
       </div>`;
       const map=document.getElementById('openingPlate').content.firstElementChild.cloneNode(true);
       const sheet=container.querySelector('.pacific-sheet');

@@ -1,0 +1,1406 @@
+{
+  "p_zeng_guofan": {
+    "nameZh": "曾国藩",
+    "file": "assets/portraits/zeng-guofan.jpg",
+    "width": 500,
+    "height": 708,
+    "caption": {
+      "en": "Book plate, 1918 edition",
+      "zh": "书中插图，1918 年版"
+    },
+    "credit": {
+      "en": "H. B. Morse, The International Relations of the Chinese Empire",
+      "zh": "据马士著作插图"
+    },
+    "title": "Tseng Kwo-Fan.tif",
+    "source": "https://commons.wikimedia.org/wiki/File:Tseng_Kwo-Fan.tif",
+    "revision": 1269749408,
+    "license": "Public domain",
+    "sha256": "976b0fadec4894664a1c1d9b95d67c2d32e821c2e9562a73cc929be32ebb6fe9"
+  },
+  "p_zuo_zongtang": {
+    "nameZh": "左宗棠",
+    "file": "assets/portraits/zuo-zongtang.jpg",
+    "width": 500,
+    "height": 731,
+    "caption": {
+      "en": "Photograph, 1875",
+      "zh": "照片，1875 年"
+    },
+    "credit": {
+      "en": "A. N. Boiarskii",
+      "zh": "A. N. Boiarskii"
+    },
+    "title": "Zuo Zongtang 1875.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zuo_Zongtang_1875.jpg",
+    "revision": 1199079036,
+    "license": "Public domain",
+    "sha256": "f4d5e1413ca22d25c078e11eaa0ed161a8c420bcbebfe6f13899e4754134d377"
+  },
+  "p_li_hongzhang": {
+    "nameZh": "李鸿章",
+    "file": "assets/portraits/li-hongzhang.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 1896",
+      "zh": "照片，1896 年"
+    },
+    "credit": {
+      "en": "Russell & Sons",
+      "zh": "Russell & Sons"
+    },
+    "title": "Li Hung Chang in 1896(cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Li_Hung_Chang_in_1896(cropped).jpg",
+    "revision": 1267405355,
+    "license": "Public domain",
+    "sha256": "bc805c747ad7112bfbcae955242f2922357e12a177ae1322f8b06c90e078a25c"
+  },
+  "p_zhang_zhidong": {
+    "nameZh": "张之洞",
+    "file": "assets/portraits/zhang-zhidong.jpg",
+    "width": 500,
+    "height": 714,
+    "caption": {
+      "en": "In court dress",
+      "zh": "朝服照"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "張之洞朝服照.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E4%B9%8B%E6%B4%9E%E6%9C%9D%E6%9C%8D%E7%85%A7.jpg",
+    "revision": 1184463667,
+    "license": "Public domain",
+    "sha256": "15ba9b2411e1ea0663ef8e797c6490be73571e9ce1047f50e6aa0f30accfbedd"
+  },
+  "p_cixi": {
+    "nameZh": "慈禧太后",
+    "file": "assets/portraits/cixi.png",
+    "width": 500,
+    "height": 800,
+    "caption": {
+      "en": "Photograph",
+      "zh": "照片"
+    },
+    "credit": {
+      "en": "John Yu Shuinling",
+      "zh": "勋龄"
+    },
+    "title": "The Ci-Xi Imperial Dowager Empress (9.2).PNG",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Ci-Xi_Imperial_Dowager_Empress_(9.2).PNG",
+    "revision": 1290631289,
+    "license": "Public domain",
+    "sha256": "38489fb66c6a4070648c979610b229dde22d360d380c2f4bfdd9db3649bf67eb"
+  },
+  "p_guangxu": {
+    "nameZh": "光绪帝",
+    "file": "assets/portraits/guangxu.jpg",
+    "width": 500,
+    "height": 698,
+    "caption": {
+      "en": "Painted portrait",
+      "zh": "绘像"
+    },
+    "credit": {
+      "en": "Palace Museum",
+      "zh": "故宫博物院"
+    },
+    "title": "光绪帝.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%85%89%E7%BB%AA%E5%B8%9D.jpg",
+    "revision": 1180368917,
+    "license": "Public domain",
+    "sha256": "a45a36e840ddcdaeb635ef45453b596834ccb9e4eae0359c5417f623df1d5e76"
+  },
+  "p_kang_youwei": {
+    "nameZh": "康有为",
+    "file": "assets/portraits/kang-youwei.jpg",
+    "width": 500,
+    "height": 647,
+    "caption": {
+      "en": "Photograph, 1905",
+      "zh": "照片，1905 年"
+    },
+    "credit": {
+      "en": "Elmer Chickering",
+      "zh": "Elmer Chickering"
+    },
+    "title": "Kang Yu-wei cph.3a45114.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kang_Yu-wei_cph.3a45114.jpg",
+    "revision": 1301597105,
+    "license": "Public domain",
+    "sha256": "4a45d2e5d651a72ff9117cb1985408b13d87b6cbf78eed632aed940679703bae"
+  },
+  "p_liang_qichao": {
+    "nameZh": "梁启超",
+    "file": "assets/portraits/liang-qichao.jpg",
+    "width": 500,
+    "height": 587,
+    "caption": {
+      "en": "Photograph, 1910",
+      "zh": "照片，1910 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Liang Qichao portrait.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Liang_Qichao_portrait.jpg",
+    "revision": 1126531540,
+    "license": "Public domain",
+    "sha256": "4f2cead23f6ef90d7a5eeef18fc3d208a68a81113ca4744ae420714b34ea4df9"
+  },
+  "p_yuan_shikai": {
+    "nameZh": "袁世凯",
+    "file": "assets/portraits/yuan-shikai.jpg",
+    "width": 500,
+    "height": 665,
+    "caption": {
+      "en": "Published in 1915",
+      "zh": "刊于 1915 年"
+    },
+    "credit": {
+      "en": "Rio V. De Sieux",
+      "zh": "Rio V. De Sieux"
+    },
+    "title": "YuanShikaiPresidente1915.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:YuanShikaiPresidente1915.jpg",
+    "revision": 1295598089,
+    "license": "Public domain",
+    "sha256": "96f277869f4f11a908fac593fd5e88971d14cd2f9d760abf992b0386cf59c447"
+  },
+  "p_sun_yat_sen": {
+    "nameZh": "孙中山",
+    "file": "assets/sun-yat-sen-1911.jpg",
+    "width": 636,
+    "height": 873,
+    "caption": {
+      "en": "Photograph, 1911",
+      "zh": "照片，1911 年"
+    },
+    "credit": {
+      "en": "K. T. Thompson, Shanghai · colors adjusted by Connormah",
+      "zh": "上海同生照相馆 · Connormah 调色"
+    },
+    "title": "Sun Yat Sen portrait.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg",
+    "revision": 1305191356,
+    "license": "Public domain",
+    "sha256": "ddaa88512866b1f3bafeedc1efc1d29b6ce76a59bc1b21929355f8eadf6b1ac6"
+  },
+  "p_tan_sitong": {
+    "nameZh": "谭嗣同",
+    "file": "assets/portraits/tan-sitong.jpg",
+    "width": 369,
+    "height": 770,
+    "caption": {
+      "en": "Photograph, 1896",
+      "zh": "照片，1896 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Tansitong.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tansitong.jpg",
+    "revision": 1222562414,
+    "license": "Public domain",
+    "sha256": "7d961a2b30313bb06dc72a2ba3d91dd9028d94619a6c846bba5c80a733a5c3a0"
+  },
+  "p_zhang_jian": {
+    "nameZh": "张謇",
+    "file": "assets/portraits/zhang-jian.jpg",
+    "width": 500,
+    "height": 631,
+    "caption": {
+      "en": "Photograph, before 1926",
+      "zh": "照片，1926 年前"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Zhang Jian.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhang_Jian.jpg",
+    "revision": 903800266,
+    "license": "Public domain",
+    "sha256": "05864e77e6588bfef0781656dd4121fec76f971cb5e94d8ed24be55d5d14c491"
+  },
+  "p_li_yuanhong": {
+    "nameZh": "黎元洪",
+    "file": "assets/portraits/li-yuanhong.jpg",
+    "width": 500,
+    "height": 712,
+    "caption": {
+      "en": "Photograph, 1922",
+      "zh": "照片，1922 年"
+    },
+    "credit": {
+      "en": "George Bronson Rea",
+      "zh": "George Bronson Rea"
+    },
+    "title": "Li-Yuan-Hung---Li-Yuanhong-FER-Mar-1925.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Li-Yuan-Hung---Li-Yuanhong-FER-Mar-1925.jpg",
+    "revision": 1267403752,
+    "license": "Public domain",
+    "sha256": "cd41cc6aa3644db6d0cbbf53e0934bf2b0e68b2cc8ed01dca08bee8790ede5da"
+  },
+  "p_duan_qirui": {
+    "nameZh": "段祺瑞",
+    "file": "assets/portraits/duan-qirui.jpg",
+    "width": 500,
+    "height": 665,
+    "caption": {
+      "en": "Photograph, 1913",
+      "zh": "照片，1913 年"
+    },
+    "credit": {
+      "en": "Bain Collection, Library of Congress",
+      "zh": "美国国会图书馆贝恩藏品"
+    },
+    "title": "DuanQirui.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:DuanQirui.jpg",
+    "revision": 1213873131,
+    "license": "Public domain",
+    "sha256": "721a3b5f8cdfbb8eba41de9796d833521311ea651c8d1f5d6ee2475602ebf642"
+  },
+  "p_feng_guozhang": {
+    "nameZh": "冯国璋",
+    "file": "assets/portraits/feng-guozhang.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Published in 1919",
+      "zh": "刊于 1919 年"
+    },
+    "credit": {
+      "en": "Collier’s New Photographic History of the World’s War, p. 9",
+      "zh": "Collier’s，1919 年，第 9 页"
+    },
+    "title": "Feng-Kwo-Chang, President of China (9to12).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Feng-Kwo-Chang,_President_of_China_(9to12).jpg",
+    "revision": 1110721278,
+    "license": "Public domain",
+    "sha256": "176abfb4713b38226aa94571f328ded9bac54dbca122468c41dda694ad5e894f"
+  },
+  "p_zhang_zuolin": {
+    "nameZh": "张作霖",
+    "file": "assets/portraits/zhang-zuolin.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 1924",
+      "zh": "照片，1924 年"
+    },
+    "credit": {
+      "en": "B. Nagakiya",
+      "zh": "B. Nagakiya"
+    },
+    "title": "Zhangzuolin.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhangzuolin.jpg",
+    "revision": 955761282,
+    "license": "Public domain",
+    "sha256": "168dc491113b5c6b5c342c38a943511e668337a232236a70cd15012f4df88870"
+  },
+  "p_wu_peifu": {
+    "nameZh": "吴佩孚",
+    "file": "assets/portraits/wu-peifu.jpg",
+    "width": 500,
+    "height": 686,
+    "caption": {
+      "en": "Photograph, c. 1915",
+      "zh": "照片，约 1915 年"
+    },
+    "credit": {
+      "en": "Bain, Library of Congress",
+      "zh": "贝恩，美国国会图书馆藏"
+    },
+    "title": "Wu Peifu circa 1915.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wu_Peifu_circa_1915.jpg",
+    "revision": 1220331552,
+    "license": "Public domain",
+    "sha256": "7aac577355eced09a36b13a3b0f9937802f15e251f1a2f4a418d561e913526b6"
+  },
+  "p_chiang_kaishek": {
+    "nameZh": "蒋介石",
+    "file": "assets/portraits/chiang-kaishek.png",
+    "width": 500,
+    "height": 676,
+    "caption": {
+      "en": "Official portrait, 1955",
+      "zh": "官方肖像，1955 年"
+    },
+    "credit": {
+      "en": "Office of the President of the Republic of China",
+      "zh": "中華民國總統府"
+    },
+    "title": "蔣中正總統玉照.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png",
+    "revision": 1302354071,
+    "license": "GWOIA",
+    "sha256": "dd9f63f5be81b63dd877f26fdaa0c182b3028ddbff265250307e97c55ab6d39b",
+    "licenseUrl": "https://english.president.gov.tw/Page/18",
+    "licenseUrlZh": "https://www.president.gov.tw/Page/18"
+  },
+  "p_wang_jingwei": {
+    "nameZh": "汪精卫",
+    "file": "assets/portraits/wang-jingwei.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph",
+      "zh": "照片"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "汪精衛照片.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%B1%AA%E7%B2%BE%E8%A1%9B%E7%85%A7%E7%89%87.jpg",
+    "revision": 1313828218,
+    "license": "Public domain",
+    "sha256": "3e0106760b6ca99df8753bc5cd5b054fe9fc27fde49b56ec15a5c9d8dd0baf5d"
+  },
+  "p_hu_hanmin": {
+    "nameZh": "胡汉民",
+    "file": "assets/portraits/hu-hanmin.jpg",
+    "width": 400,
+    "height": 607,
+    "caption": {
+      "en": "Portrait, 1911–1936",
+      "zh": "肖像，1911 至 1936 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "胡展堂.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%83%A1%E5%B1%95%E5%A0%82.jpg",
+    "revision": 1306575776,
+    "license": "Public domain",
+    "sha256": "e63a65cde2ac2309f63824c5fd235f1b390a4b23e2e9b02d6fec87462b8ec53e"
+  },
+  "p_song_jiaoren": {
+    "nameZh": "宋教仁",
+    "file": "assets/portraits/song-jiaoren.jpg",
+    "width": 500,
+    "height": 707,
+    "caption": {
+      "en": "Album plate, 1932 edition",
+      "zh": "纪念册插图，1932 年版"
+    },
+    "credit": {
+      "en": "China University, Beijing, tenth anniversary album",
+      "zh": "《北京中國大學十週年紀念冊》"
+    },
+    "title": "宋教仁.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E6%95%99%E4%BB%81.jpg",
+    "revision": 1225096195,
+    "license": "Public domain",
+    "sha256": "e963b37972044c2a35464e080bb61e1d45fdc3323bfebbac9a470e25745385a1"
+  },
+  "p_song_qingling": {
+    "nameZh": "宋庆龄",
+    "file": "assets/portraits/song-qingling.jpg",
+    "width": 500,
+    "height": 763,
+    "caption": {
+      "en": "Published in 1941",
+      "zh": "刊于 1941 年"
+    },
+    "credit": {
+      "en": "Asahi Shimbun",
+      "zh": "朝日新闻社"
+    },
+    "title": "Soong Ching-ling.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Soong_Ching-ling.jpg",
+    "revision": 1025983665,
+    "license": "Public domain",
+    "sha256": "6e524393dcf64d859d2d4a7d586e3774713b254f8ff0c4a8bdcb917c9c6a6c49"
+  },
+  "p_li_zongren": {
+    "nameZh": "李宗仁",
+    "file": "assets/portraits/li-zongren.jpg",
+    "width": 500,
+    "height": 745,
+    "caption": {
+      "en": "Photograph, 1943",
+      "zh": "照片，1943 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "李宗仁戎裝照.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AE%97%E4%BB%81%E6%88%8E%E8%A3%9D%E7%85%A7.jpg",
+    "revision": 1131309670,
+    "license": "Public domain",
+    "sha256": "49f1ced6a847a6fff88bc8e6ced3d0e9959e1ccded7899e21071fc768820f886"
+  },
+  "p_zhang_xueliang": {
+    "nameZh": "张学良",
+    "file": "assets/portraits/zhang-xueliang.jpg",
+    "width": 355,
+    "height": 457,
+    "caption": {
+      "en": "Photograph, 1928",
+      "zh": "照片，1928 年"
+    },
+    "credit": {
+      "en": "Central Archive Press",
+      "zh": "Central Archive Press"
+    },
+    "title": "Chang Shueliang.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chang_Shueliang.jpg",
+    "revision": 854098619,
+    "license": "Public domain",
+    "sha256": "32ae92cf079ba6d1c656ea2986badb74995b853940254d6dd7951764154af907"
+  },
+  "p_chen_duxiu": {
+    "nameZh": "陈独秀",
+    "file": "assets/portraits/chen-duxiu.jpg",
+    "width": 485,
+    "height": 678,
+    "caption": {
+      "en": "Photograph, 1927",
+      "zh": "照片，1927 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Chen Duxiu4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chen_Duxiu4.jpg",
+    "revision": 908239633,
+    "license": "Public domain",
+    "sha256": "0ec82693bc4a174312a68233910daf422d4f529356dd87bdae3542622358edc8"
+  },
+  "p_li_dazhao": {
+    "nameZh": "李大钊",
+    "file": "assets/portraits/li-dazhao.jpg",
+    "width": 500,
+    "height": 760,
+    "caption": {
+      "en": "Album plate, 1917 edition",
+      "zh": "纪念册插图，1917 年版"
+    },
+    "credit": {
+      "en": "Peking University, twentieth anniversary album",
+      "zh": "《國立北京大學廿周年紀念冊》"
+    },
+    "title": "李大釗.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%A4%A7%E9%87%97.jpg",
+    "revision": 967923640,
+    "license": "Public domain",
+    "sha256": "c7d52dd683809815242130581020f5bdb9b50663ba4b69a050b588a16dc43beb"
+  },
+  "p_mao_zedong": {
+    "nameZh": "毛泽东",
+    "file": "assets/portraits/mao-zedong.jpg",
+    "width": 500,
+    "height": 488,
+    "caption": {
+      "en": "Photograph, 1963",
+      "zh": "照片，1963 年"
+    },
+    "credit": {
+      "en": "Anefo, Nationaal Archief",
+      "zh": "荷兰国家档案馆，Anefo"
+    },
+    "title": "Mao Zedong Anefo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mao_Zedong_Anefo.jpg",
+    "revision": 990100041,
+    "license": "CC0",
+    "sha256": "e95f2baed7f3da877a2a84eb3519366d0a4e62705fe851833d60efd462a3f499",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "p_zhou_enlai": {
+    "nameZh": "周恩来",
+    "file": "assets/portraits/zhou-enlai.jpg",
+    "width": 500,
+    "height": 666,
+    "caption": {
+      "en": "Photograph, 1972",
+      "zh": "照片，1972 年"
+    },
+    "credit": {
+      "en": "White House Photo Office, U.S. National Archives",
+      "zh": "白宫摄影室，美国国家档案馆藏"
+    },
+    "title": "Zhou Enlai 1972.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhou_Enlai_1972.jpg",
+    "revision": 1250615896,
+    "license": "Public domain",
+    "sha256": "20d387cb39d800d015634f4e3d48de5f683491a87f2aff1530ff0af345009263"
+  },
+  "p_zhu_de": {
+    "nameZh": "朱德",
+    "file": "assets/portraits/zhu-de.jpg",
+    "width": 500,
+    "height": 802,
+    "caption": {
+      "en": "Photograph, 1916",
+      "zh": "照片，1916 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "1916 Zhu De.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:1916_Zhu_De.jpg",
+    "revision": 746628513,
+    "license": "Public domain",
+    "sha256": "56b81dbccaf24947b0fe5a3a2de2b88985cc5a601c6df033be3f6d81f804b7cd"
+  },
+  "p_peng_dehuai": {
+    "nameZh": "彭德怀",
+    "file": "assets/portraits/peng-dehuai.png",
+    "width": 358,
+    "height": 598,
+    "caption": {
+      "en": "Photograph, 1937",
+      "zh": "照片，1937 年"
+    },
+    "credit": {
+      "en": "From Memoirs of a Chinese Marshal, Foreign Languages Press",
+      "zh": "见外文出版社英文版《彭德怀自述》"
+    },
+    "title": "Peng Dehuai (1937).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Peng_Dehuai_(1937).png",
+    "revision": 1183987852,
+    "license": "Public domain",
+    "sha256": "6bc22fd3033e044b68691e152887e9b5dbb7994e5b4191cf8b8a95e195cb0a09"
+  },
+  "p_ye_ting": {
+    "nameZh": "叶挺",
+    "file": "assets/portraits/ye-ting.jpg",
+    "width": 500,
+    "height": 739,
+    "caption": {
+      "en": "Photograph",
+      "zh": "照片"
+    },
+    "credit": {
+      "en": "Uploaded by Dice",
+      "zh": "上传者 Dice"
+    },
+    "title": "Ye Ting.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ye_Ting.jpg",
+    "revision": 1295513101,
+    "license": "Public domain",
+    "sha256": "cacd9437d7949b46983a8ad33ec888c2419d61ff6fcdf8d33f7cb7d81e67e67b"
+  },
+  "p_ye_jianying": {
+    "nameZh": "叶剑英",
+    "file": "assets/portraits/ye-jianying.jpg",
+    "width": 391,
+    "height": 500,
+    "caption": {
+      "en": "Photograph, 1925",
+      "zh": "照片，1925 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Ye Jianying1925.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ye_Jianying1925.jpg",
+    "revision": 1173856417,
+    "license": "Public domain",
+    "sha256": "3ff1f883ab07e789c75ec8723ec776c52e6fc83b760a59af5a70a49a6eba8487"
+  },
+  "p_zhang_zizhong": {
+    "nameZh": "张自忠",
+    "file": "assets/portraits/zhang-zizhong.jpg",
+    "width": 376,
+    "height": 514,
+    "caption": {
+      "en": "Photograph, c. 1936",
+      "zh": "照片，约 1936 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Chang Tzu-Chung.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chang_Tzu-Chung.jpg",
+    "revision": 1310096391,
+    "license": "Public domain",
+    "sha256": "099c69c8c3bc094ae59301c47a0a70d9205901dd1b64eb298eb54640148f6827"
+  },
+  "p_bai_chongxi": {
+    "nameZh": "白崇禧",
+    "file": "assets/portraits/bai-chongxi.jpg",
+    "width": 500,
+    "height": 720,
+    "caption": {
+      "en": "Photograph, 1926",
+      "zh": "照片，1926 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "General-Bai-1926.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:General-Bai-1926.jpg",
+    "revision": 1269634385,
+    "license": "Public domain",
+    "sha256": "0001cdd3a1dbc5c19c817fff70d4aaf9fba60224ded8ca025794d5dea48a5def"
+  },
+  "p_xue_yue": {
+    "nameZh": "薛岳",
+    "file": "assets/portraits/xue-yue.jpg",
+    "width": 451,
+    "height": 521,
+    "caption": {
+      "en": "Photograph, 1938",
+      "zh": "照片，1938 年"
+    },
+    "credit": {
+      "en": "Uploaded by 守望者爱孟",
+      "zh": "上传者守望者爱孟"
+    },
+    "title": "薛岳.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%96%9B%E5%B2%B3.jpg",
+    "revision": 1018333775,
+    "license": "Public domain",
+    "sha256": "c251c666fee5f65b20bad7dd86de7b6e827d77474aaede844bca67e27f21c30e"
+  },
+  "p_he_yingqin": {
+    "nameZh": "何应钦",
+    "file": "assets/portraits/he-yingqin.jpg",
+    "width": 489,
+    "height": 612,
+    "caption": {
+      "en": "Photograph",
+      "zh": "照片"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "何應欽(擷取).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BD%95%E6%87%89%E6%AC%BD(%E6%93%B7%E5%8F%96).jpg",
+    "revision": 1250369996,
+    "license": "Public domain",
+    "sha256": "43ec1cf048e16a9fe495119fcef66683341b1ea17f7a000367227be245a1057f"
+  },
+  "p_yang_jingyu": {
+    "nameZh": "杨靖宇",
+    "file": "assets/portraits/yang-jingyu.jpg",
+    "width": 200,
+    "height": 257,
+    "caption": {
+      "en": "Portrait, origin uncertain",
+      "zh": "肖像，原始出处未详"
+    },
+    "credit": {
+      "en": "Uploaded by Smartiejl",
+      "zh": "上传者 Smartiejl"
+    },
+    "title": "Yang jingyu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yang_jingyu.jpg",
+    "revision": 1016425405,
+    "license": "Public domain",
+    "sha256": "dc3302114a2a026bba079f9da62f194a6c9de39200404e28fbff858824299219"
+  },
+  "p_zhou_baozhong": {
+    "nameZh": "周保中",
+    "file": "assets/portraits/zhou-baozhong.jpg",
+    "width": 500,
+    "height": 626,
+    "caption": {
+      "en": "Photograph, 1920s",
+      "zh": "照片，20 世纪 20 年代"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "周保中 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%91%A8%E4%BF%9D%E4%B8%AD_2.jpg",
+    "revision": 937326738,
+    "license": "Public domain",
+    "sha256": "a6723d46217f386a9b4ec819184bc053640a55d5c7b6a7519c1249d8d121ae04"
+  },
+  "p_liu_shaoqi": {
+    "nameZh": "刘少奇",
+    "file": "assets/portraits/liu-shaoqi.jpg",
+    "width": 500,
+    "height": 701,
+    "caption": {
+      "en": "Photograph, 1927",
+      "zh": "照片，1927 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "1927 Liu Shaoqi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:1927_Liu_Shaoqi.jpg",
+    "revision": 957236136,
+    "license": "Public domain",
+    "sha256": "89d82bfc775e80741698e9f3b845a787e2bce5503597eb73f0ebdb18fdbd18da"
+  },
+  "p_chen_yun": {
+    "nameZh": "陈云",
+    "file": "assets/portraits/chen-yun.jpg",
+    "width": 310,
+    "height": 460,
+    "caption": {
+      "en": "Early portrait",
+      "zh": "青年时期肖像"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "Chenyun-young.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chenyun-young.jpg",
+    "revision": 855523413,
+    "license": "Public domain",
+    "sha256": "fad9d0b787d2afca7e288f1ebba9781ce507356c51320a286855124904f9671d"
+  },
+  "p_nie_rongzhen": {
+    "nameZh": "聂荣臻",
+    "file": "assets/portraits/nie-rongzhen.jpg",
+    "width": 497,
+    "height": 680,
+    "caption": {
+      "en": "Photograph, 1922",
+      "zh": "照片，1922 年"
+    },
+    "credit": {
+      "en": "Communist Youth League of China",
+      "zh": "中国共青团"
+    },
+    "title": "Nie Ronzhen 1922.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nie_Ronzhen_1922.jpg",
+    "revision": 1150995996,
+    "license": "Public domain",
+    "sha256": "2f213fa85de096a712a084e9d5e1ff67d9efcc1f6e88b32611155300f7e505f8"
+  },
+  "p_he_long": {
+    "nameZh": "贺龙",
+    "file": "assets/portraits/he-long.jpg",
+    "width": 500,
+    "height": 640,
+    "caption": {
+      "en": "Photograph, 1939",
+      "zh": "照片，1939 年"
+    },
+    "credit": {
+      "en": "Sha Fei",
+      "zh": "沙飞"
+    },
+    "title": "He Long in NRA uniform.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:He_Long_in_NRA_uniform.jpg",
+    "revision": 1093221261,
+    "license": "Public domain",
+    "sha256": "095bad0d576fe4e78ee179348d5127074280f730e04ae04179201386a74e4c9b"
+  },
+  "p_li_xiannian": {
+    "nameZh": "李先念",
+    "file": "assets/portraits/li-xiannian.jpg",
+    "width": 500,
+    "height": 632,
+    "caption": {
+      "en": "Photograph, 1985",
+      "zh": "照片，1985 年"
+    },
+    "credit": {
+      "en": "Reagan Library, U.S. National Archives",
+      "zh": "美国国家档案馆里根图书馆"
+    },
+    "title": "Li Xiannian (2).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Li_Xiannian_(2).jpg",
+    "revision": 911006955,
+    "license": "Public domain",
+    "sha256": "fab51f51cc4ad5400074794f5304acf5780e37086985c68e31f947c65f35cb86"
+  },
+  "p_deng_xiaoping": {
+    "nameZh": "邓小平",
+    "file": "assets/portraits/deng-xiaoping.jpg",
+    "width": 500,
+    "height": 666,
+    "caption": {
+      "en": "Photograph, 1979",
+      "zh": "照片，1979 年"
+    },
+    "credit": {
+      "en": "U.S. National Archives, 183157 · background softened by Yeenosaurus",
+      "zh": "美国国家档案馆，183157 · Yeenosaurus 柔化背景"
+    },
+    "title": "Deng Xiaoping at the arrival ceremony for the Vice Premier of China (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_at_the_arrival_ceremony_for_the_Vice_Premier_of_China_(cropped).jpg",
+    "revision": 1189760869,
+    "license": "Public domain",
+    "sha256": "27c85a4cd74fea10b9d5c0d23e7e9988d2acd28a8e2754220db95aa6927ad48b"
+  },
+  "p_zhao_ziyang": {
+    "nameZh": "赵紫阳",
+    "file": "assets/portraits/zhao-ziyang.jpg",
+    "width": 500,
+    "height": 678,
+    "caption": {
+      "en": "Photograph, 1985",
+      "zh": "照片，1985 年"
+    },
+    "credit": {
+      "en": "Rob Bogaerts / Anefo",
+      "zh": "Rob Bogaerts / Anefo"
+    },
+    "title": "Bezoek Chinese premier Zhao Ziyang , met premier Lubbers tijdens regeringsdiner, Bestanddeelnr 933-3563 (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bezoek_Chinese_premier_Zhao_Ziyang_,_met_premier_Lubbers_tijdens_regeringsdiner,_Bestanddeelnr_933-3563_(cropped).jpg",
+    "revision": 1118981375,
+    "license": "CC0",
+    "sha256": "02fd00b379d1e141174f47accf41b0dddfcaf9cca73eb9cad61ee7e58cc38c4a",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "p_jiang_zemin": {
+    "nameZh": "江泽民",
+    "file": "assets/portraits/jiang-zemin.png",
+    "width": 493,
+    "height": 655,
+    "caption": {
+      "en": "Photograph, 2002",
+      "zh": "照片，2002 年"
+    },
+    "credit": {
+      "en": "Kremlin.ru · Presidential Press and Information Office",
+      "zh": "Kremlin.ru · 俄罗斯总统新闻与信息局"
+    },
+    "title": "President Jiang Zemin 2002.png",
+    "source": "https://commons.wikimedia.org/wiki/File:President_Jiang_Zemin_2002.png",
+    "revision": 1255471572,
+    "license": "CC BY 4.0",
+    "sha256": "5bee1fe678d5c609349087a1c0dacee1f3371830dfcd0fa59316f197af356c1e",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "p_zhu_rongji": {
+    "nameZh": "朱镕基",
+    "file": "assets/portraits/zhu-rongji.jpg",
+    "width": 500,
+    "height": 666,
+    "caption": {
+      "en": "Photograph, 2000",
+      "zh": "照片，2000 年"
+    },
+    "credit": {
+      "en": "Korea’s National Archives · 대한민국 국가기록원",
+      "zh": "韩国国家记录院 · 대한민국 국가기록원"
+    },
+    "title": "Chinese Premier Zhu Rongji 2000.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_Premier_Zhu_Rongji_2000.jpg",
+    "revision": 1315968525,
+    "license": "KOGL Type 1",
+    "sha256": "eec1150ce59047b2f60085aabef4c90f9ffd4cac35a7290bbfdbd8180a24624a",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:KOGL_Type_1"
+  },
+  "p_hu_jintao": {
+    "nameZh": "胡锦涛",
+    "file": "assets/portraits/hu-jintao.jpg",
+    "width": 500,
+    "height": 638,
+    "caption": {
+      "en": "Photograph, 2011",
+      "zh": "照片，2011 年"
+    },
+    "credit": {
+      "en": "Roberto Stuckert Filho / Dilma Rousseff",
+      "zh": "Roberto Stuckert Filho / Dilma Rousseff"
+    },
+    "title": "Chinese President Hu Jintao in 2011.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_President_Hu_Jintao_in_2011.jpg",
+    "revision": 1303872481,
+    "license": "CC BY-SA 2.0",
+    "sha256": "d191f9771a2f5f66785f0d4164d69e81d028920fe26bd929750ac91785aa69fe",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "p_wen_jiabao": {
+    "nameZh": "温家宝",
+    "file": "assets/portraits/wen-jiabao.jpg",
+    "width": 500,
+    "height": 626,
+    "caption": {
+      "en": "Photograph, 2012",
+      "zh": "照片，2012 年"
+    },
+    "credit": {
+      "en": "World Economic Forum",
+      "zh": "世界经济论坛"
+    },
+    "title": "Wen Jiabao - Annual Meeting of the New Champions 2012.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wen_Jiabao_-_Annual_Meeting_of_the_New_Champions_2012.jpg",
+    "revision": 1203695180,
+    "license": "CC BY-SA 2.0",
+    "sha256": "bb7b1d8ac1c7d07ce81199e7b6adb7496b87ef6eceb27c4f48b9b60e618c7603",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "p_xi_jinping": {
+    "nameZh": "习近平",
+    "file": "assets/portraits/xi-jinping.jpg",
+    "width": 500,
+    "height": 666,
+    "caption": {
+      "en": "Photograph, 2026",
+      "zh": "照片，2026 年"
+    },
+    "credit": {
+      "en": "Simon Dawson / No 10 Downing Street",
+      "zh": "Simon Dawson / No 10 Downing Street"
+    },
+    "title": "Prime Minister Keir Starmer visits China (55066713683) (cropped+angle).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_visits_China_(55066713683)_(cropped%2Bangle).jpg",
+    "revision": 1295523044,
+    "license": "CC BY 4.0",
+    "sha256": "8b19c7de7cc2c025fb7bb7dbb535b1d3b20381173ca9a42baf0a24174cd9cad2",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "p_li_keqiang": {
+    "nameZh": "李克强",
+    "file": "assets/portraits/li-keqiang.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 2019",
+      "zh": "照片，2019 年"
+    },
+    "credit": {
+      "en": "首相官邸ホームページ · 内閣官房広報室",
+      "zh": "首相官邸ホームページ · 内閣官房広報室"
+    },
+    "title": "Shinzō Abe Li Keqiang 20191225 (1) (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shinz%C5%8D_Abe_Li_Keqiang_20191225_(1)_(cropped).jpg",
+    "revision": 1143983214,
+    "license": "CC BY 4.0",
+    "sha256": "f1a6dca5b4d938d3ec64cb2e617a711688e4b2de8c1c85e66afd8067381d4d72",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "p_li_qiang": {
+    "nameZh": "李强",
+    "file": "assets/portraits/li-qiang.jpg",
+    "width": 500,
+    "height": 666,
+    "caption": {
+      "en": "Photograph, 2026",
+      "zh": "照片，2026 年"
+    },
+    "credit": {
+      "en": "Simon Dawson / No 10 Downing Street",
+      "zh": "Simon Dawson / No 10 Downing Street"
+    },
+    "title": "Li Qiang meets Keir Starmer Jan 2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Li_Qiang_meets_Keir_Starmer_Jan_2026.jpg",
+    "revision": 1272152115,
+    "license": "CC BY 4.0",
+    "sha256": "709d606063d7c1cc045da5a4fd8ce48caadbb72770807f234c730ce34d335e75",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "p_lee_teng_hui": {
+    "nameZh": "李登辉",
+    "file": "assets/portraits/lee-teng-hui.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Official portrait",
+      "zh": "官方肖像"
+    },
+    "credit": {
+      "en": "Academia Historica",
+      "zh": "國史館"
+    },
+    "title": "李登輝總統玉照 001 cropped.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E7%99%BB%E8%BC%9D%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7_001_cropped.jpg",
+    "revision": 950730904,
+    "license": "GWOIA",
+    "sha256": "7184c805e5ea4a9337e87633519fdcd6ba29862ac3a734e6b3e95d58baadbe8e",
+    "licenseUrl": "https://www.drnh.gov.tw/var/file/3/1003/img/10/305653380.pdf"
+  },
+  "p_chen_shui_bian": {
+    "nameZh": "陈水扁",
+    "file": "assets/portraits/chen-shui-bian.jpg",
+    "width": 500,
+    "height": 664,
+    "caption": {
+      "en": "Official portrait, retouched",
+      "zh": "官方肖像，图源标注修饰"
+    },
+    "credit": {
+      "en": "Office of the President of the Republic of China",
+      "zh": "中華民國總統府"
+    },
+    "title": "陳水扁總統 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%99%B3%E6%B0%B4%E6%89%81%E7%B8%BD%E7%B5%B1_1.jpg",
+    "revision": 1186041006,
+    "license": "GWOIA",
+    "sha256": "34051ff5575c4c3a01f3f1e8bd4e1b855ca4768cdce2d38edc59493dadf04e83",
+    "licenseUrl": "https://english.president.gov.tw/Page/18",
+    "licenseUrlZh": "https://www.president.gov.tw/Page/18"
+  },
+  "p_ma_ying_jeou": {
+    "nameZh": "马英九",
+    "file": "assets/portraits/ma-ying-jeou.png",
+    "width": 500,
+    "height": 673,
+    "caption": {
+      "en": "Official portrait, 2008",
+      "zh": "官方肖像，2008 年"
+    },
+    "credit": {
+      "en": "Ministry of Foreign Affairs / Office of the President of the Republic of China",
+      "zh": "中華民國外交部／總統府"
+    },
+    "title": "Ma Ying-jeou MOFA Presidential Portrait 2008.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Ma_Ying-jeou_MOFA_Presidential_Portrait_2008.png",
+    "revision": 1195915253,
+    "license": "GWOIA",
+    "sha256": "930466ff43118c2d66ea80f2f6356fd820a859c4078dc8ac393ab09913cd41a2",
+    "licenseUrl": "https://www.mofa.gov.tw/cp.aspx?n=292"
+  },
+  "p_tsai_ing_wen": {
+    "nameZh": "蔡英文",
+    "file": "assets/portraits/tsai-ing-wen.png",
+    "width": 500,
+    "height": 680,
+    "caption": {
+      "en": "Official portrait, 2016",
+      "zh": "官方肖像，2016 年"
+    },
+    "credit": {
+      "en": "Office of the President of the Republic of China",
+      "zh": "中華民國總統府"
+    },
+    "title": "Tsai Ing-wen 2016 MOFA Portrait.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsai_Ing-wen_2016_MOFA_Portrait.png",
+    "revision": 1299517484,
+    "license": "GWOIA",
+    "sha256": "5762bf481c64dd41baa47e2cd0136c7e94f2d5656de5211538d32d31bdd42303",
+    "licenseUrl": "https://english.president.gov.tw/Page/18",
+    "licenseUrlZh": "https://www.president.gov.tw/Page/18"
+  },
+  "p_lai_ching_te": {
+    "nameZh": "赖清德",
+    "file": "assets/portraits/lai-ching-te.jpg",
+    "width": 500,
+    "height": 710,
+    "caption": {
+      "en": "Official portrait",
+      "zh": "官方肖像"
+    },
+    "credit": {
+      "en": "Office of the President of the Republic of China",
+      "zh": "中華民國總統府"
+    },
+    "title": "賴清德總統 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%B3%B4%E6%B8%85%E5%BE%B7%E7%B8%BD%E7%B5%B1_1.jpg",
+    "revision": 1166860502,
+    "license": "GWOIA",
+    "sha256": "17d3f987bfcd3ddba2a9419b429f5186f8a432af124cc8de4ddcb55ab6e8a4d7",
+    "licenseUrl": "https://english.president.gov.tw/Page/18",
+    "licenseUrlZh": "https://www.president.gov.tw/Page/18"
+  },
+  "p_chiang_ching_kuo": {
+    "nameZh": "蒋经国",
+    "file": "assets/portraits/chiang-ching-kuo.jpg",
+    "width": 500,
+    "height": 628,
+    "caption": {
+      "en": "Official portrait",
+      "zh": "官方肖像"
+    },
+    "credit": {
+      "en": "Office of the President of the Republic of China",
+      "zh": "中華民國總統府"
+    },
+    "title": "蔣經國總統 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%94%A3%E7%B6%93%E5%9C%8B%E7%B8%BD%E7%B5%B1_1.jpg",
+    "revision": 1073675697,
+    "license": "GWOIA",
+    "sha256": "e0a146e62e5a2ac354de3ef070426e6b36c29b97400dffbefdeb7fcabd279598",
+    "licenseUrl": "https://english.president.gov.tw/Page/18",
+    "licenseUrlZh": "https://www.president.gov.tw/Page/18"
+  },
+  "p_tung_chee_hwa": {
+    "nameZh": "董建华",
+    "file": "assets/portraits/tung-chee-hwa.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 2005",
+      "zh": "照片，2005 年"
+    },
+    "credit": {
+      "en": "U.S. Department of Labor, National Archives",
+      "zh": "美国劳工部，国家档案馆藏"
+    },
+    "title": "Tung Chee Hwa 174-CD-L-05-10-04-B-001 (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tung_Chee_Hwa_174-CD-L-05-10-04-B-001_(cropped).jpg",
+    "revision": 1315805337,
+    "license": "Public domain",
+    "sha256": "507f0c3f6c888fdac933baecc69d0c51a03f5b083c40a35c66bf39a8dab14954"
+  },
+  "p_donald_tsang": {
+    "nameZh": "曾荫权",
+    "file": "assets/portraits/donald-tsang.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 2012",
+      "zh": "照片，2012 年"
+    },
+    "credit": {
+      "en": "World Economic Forum",
+      "zh": "世界经济论坛"
+    },
+    "title": "Donald Tsang WEF.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donald_Tsang_WEF.jpg",
+    "revision": 1294033374,
+    "license": "CC BY-SA 2.0",
+    "sha256": "9b90db598ab25373450a0ab53fbd1ae0fadeef20696f330edb92d618fa9ebff8",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "p_leung_chun_ying": {
+    "nameZh": "梁振英",
+    "file": "assets/portraits/leung-chun-ying.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 2017",
+      "zh": "照片，2017 年"
+    },
+    "credit": {
+      "en": "湯惠芸 / VOA",
+      "zh": "汤惠芸／美国之音"
+    },
+    "title": "Leung Chun-ying 2017 3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leung_Chun-ying_2017_3.jpg",
+    "revision": 1128268672,
+    "license": "Public domain",
+    "sha256": "be83ad5bea42fef7526df6d48fd190377640aa8cbf7738e561510b65221c104a"
+  },
+  "p_carrie_lam": {
+    "nameZh": "林郑月娥",
+    "file": "assets/portraits/carrie-lam.jpg",
+    "width": 474,
+    "height": 734,
+    "caption": {
+      "en": "Photograph, 2019",
+      "zh": "照片，2019 年"
+    },
+    "credit": {
+      "en": "首相官邸ホームページ",
+      "zh": "首相官邸ホームページ"
+    },
+    "title": "Carrie Lam 2019-04-09 (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrie_Lam_2019-04-09_(1).jpg",
+    "revision": 980006653,
+    "license": "CC BY 4.0",
+    "sha256": "47dc191e843926196046ba2f5797c463d1076213b00dba0ee17ed8b63fa0d1ec",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "p_john_lee": {
+    "nameZh": "李家超",
+    "file": "assets/portraits/john-lee.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Photograph, 2023",
+      "zh": "照片，2023 年"
+    },
+    "credit": {
+      "en": "inmediahk",
+      "zh": "inmediahk"
+    },
+    "title": "Inmediahk - John Lee 2023 (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Inmediahk_-_John_Lee_2023_(cropped).jpg",
+    "revision": 1221569297,
+    "license": "CC BY-SA 2.0",
+    "sha256": "e2810f37f4ee5b97c549dd827e4594611026472e2847ff3d34137e036f91ef92",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "p_edmund_ho": {
+    "nameZh": "何厚铧",
+    "file": "assets/portraits/edmund-ho.jpg",
+    "width": 240,
+    "height": 320,
+    "caption": {
+      "en": "Photograph, 2006",
+      "zh": "照片，2006 年"
+    },
+    "credit": {
+      "en": "Tinho C.",
+      "zh": "Tinho C."
+    },
+    "title": "Edmund Ho (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Ho_(cropped).jpg",
+    "revision": 1224096654,
+    "license": "CC BY-SA 3.0",
+    "sha256": "0dddfc709e20248f65f091b748adc337b6e1a33dfbc25a5a8835d8de212265ef",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "p_fernando_chui": {
+    "nameZh": "崔世安",
+    "file": "assets/portraits/fernando-chui.jpg",
+    "width": 500,
+    "height": 611,
+    "caption": {
+      "en": "Photograph, 2004",
+      "zh": "照片，2004 年"
+    },
+    "credit": {
+      "en": "AG0ST1NH0",
+      "zh": "AG0ST1NH0"
+    },
+    "title": "Fernando Chui Sai On.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fernando_Chui_Sai_On.jpg",
+    "revision": 971081882,
+    "license": "CC BY-SA 3.0",
+    "sha256": "b41e3b176ab6e4b52f099717a529a1a403767da439ca5dba7b251ede1db4fe23",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "p_ho_iat_seng": {
+    "nameZh": "贺一诚",
+    "file": "assets/portraits/ho-iat-seng.jpg",
+    "width": 391,
+    "height": 521,
+    "caption": {
+      "en": "Still from an interview",
+      "zh": "访谈画面"
+    },
+    "credit": {
+      "en": "中国新闻网",
+      "zh": "中国新闻网"
+    },
+    "title": "Ho Iat-Seng2021 (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ho_Iat-Seng2021_(cropped).jpg",
+    "revision": 1286378340,
+    "license": "CC BY 3.0",
+    "sha256": "a2e7005c24b7055a85a3b2ca93d2808974694b4859c0de902e63568191057d89",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "p_sam_hou_fai": {
+    "nameZh": "岑浩辉",
+    "file": "assets/portraits/sam-hou-fai.jpg",
+    "width": 500,
+    "height": 666,
+    "caption": {
+      "en": "Video still, 2019",
+      "zh": "视频截帧，2019 年"
+    },
+    "credit": {
+      "en": "中国新闻网",
+      "zh": "中国新闻网"
+    },
+    "title": "Sam Hou Fai.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sam_Hou_Fai.jpg",
+    "revision": 1194628198,
+    "license": "CC BY 3.0",
+    "sha256": "f3cd56e53407d63d9f4307bee72437ba196404d27da9053b061923f110032460",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "p_lin_zexu": {
+    "nameZh": "林则徐",
+    "file": "assets/portraits/lin-zexu.jpg",
+    "width": 500,
+    "height": 593,
+    "caption": {
+      "en": "Painted portrait, 19th century",
+      "zh": "绘像，19 世纪"
+    },
+    "credit": {
+      "en": "Lam Qua",
+      "zh": "关乔昌（Lam Qua）"
+    },
+    "title": "Portrait of Lin Zexu.jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Lin_Zexu.jpeg",
+    "revision": 1313216580,
+    "license": "Public domain",
+    "sha256": "448a7821ce610e6bc862f8112a709d5a730424a401b92a1d3faa149351f586df"
+  },
+  "p_cai_e": {
+    "nameZh": "蔡锷",
+    "file": "assets/portraits/cai-e.jpg",
+    "width": 500,
+    "height": 807,
+    "caption": {
+      "en": "Book illustration",
+      "zh": "书中配图"
+    },
+    "credit": {
+      "en": "Xie Benshu, scan by 天竺鼠",
+      "zh": "据谢本书著作，天竺鼠扫描"
+    },
+    "title": "Cai E.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cai_E.jpg",
+    "revision": 845435467,
+    "license": "Public domain",
+    "sha256": "67207dd62553ffeb279d22310ed4c48a5d83b63909fa062a51f6b2a11b3afadc"
+  },
+  "p_feng_yuxiang": {
+    "nameZh": "冯玉祥",
+    "file": "assets/portraits/feng-yuxiang.jpg",
+    "width": 341,
+    "height": 446,
+    "caption": {
+      "en": "Photograph, 1936–1946",
+      "zh": "照片，1936 至 1946 年"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "02fengyuxiang-1-.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:02fengyuxiang-1-.jpg",
+    "revision": 907854381,
+    "license": "Public domain",
+    "sha256": "c11d3a2234533b0e0dabe22395b58b24b416d91d3b02fb15834bb000d629a940"
+  },
+  "p_zhao_shangzhi": {
+    "nameZh": "赵尚志",
+    "file": "assets/portraits/zhao-shangzhi.jpg",
+    "width": 500,
+    "height": 667,
+    "caption": {
+      "en": "Memorial bust, Changqing Park. Photographed in 2023.",
+      "zh": "长青公园纪念胸像，摄于 2023 年"
+    },
+    "credit": {
+      "en": "EditQ",
+      "zh": "EditQ"
+    },
+    "title": "长青公园赵尚志雕像.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%95%BF%E9%9D%92%E5%85%AC%E5%9B%AD%E8%B5%B5%E5%B0%9A%E5%BF%97%E9%9B%95%E5%83%8F.jpg",
+    "revision": 1137704881,
+    "license": "CC BY-SA 4.0",
+    "sha256": "fa574f6928bcb0789569f0ba6299d57a09525621fdf9f7e342c92f3935e62482",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "furtherReading": {
+      "url": "https://www.hljzx.gov.cn/contents/68/12090.html",
+      "label": {
+        "en": "Wartime photograph and research",
+        "zh": "生前照片及考证"
+      }
+    }
+  },
+  "p_zuo_quan": {
+    "nameZh": "左权",
+    "file": "assets/portraits/zuo-quan.jpg",
+    "width": 500,
+    "height": 656,
+    "caption": {
+      "en": "Late 1930s or early 1940s",
+      "zh": "20 世纪 30 年代末至 40 年代初"
+    },
+    "credit": {
+      "en": "Photographer unknown",
+      "zh": "摄影者未详"
+    },
+    "title": "左紀傳將軍.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%B7%A6%E7%B4%80%E5%82%B3%E5%B0%87%E8%BB%8D.jpg",
+    "revision": 949471682,
+    "license": "Public domain",
+    "sha256": "1fd43b305d5c0fc94dd936ea7e317124fbbabead584ffbba8fd7154b0d02f7f0"
+  }
+}

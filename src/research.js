@@ -228,7 +228,7 @@
     }).join('')}</div>`;
   }
   function renderFindings(params) {
-    viewNodes.findings.innerHTML=`<header class="research-header"><div><p class="eyebrow">02 / ${tr('FINDINGS','研究发现')}</p><h1 class="findings-title" tabindex="-1">${tr('Patterns, with their evidence.','<span class="finding-title-line">让每个发现，</span><span class="finding-title-line">都能回到证据。</span>')}</h1><p class="research-intro">${safe(field(research.findings,'intro'))}</p></div><div class="research-aside"><strong>${research.findings.meta.peopleCount} ${tr('lives','位人物')}</strong>${tr('Three descriptive queries. Different questions use different denominators. These results describe the current records, not all political lives in modern China.','三个描述性查询，不同问题使用不同分母。结果描述当前资料，不能代表中国近现代全部政治人物。')}
+    viewNodes.findings.innerHTML=`<header class="research-header"><div><p class="eyebrow">02 / ${tr('FINDINGS','研究发现')}</p><h1 class="findings-title" tabindex="-1">${tr('Patterns, with their evidence.','<span class="finding-title-line">让每个发现，</span><span class="finding-title-line">都能回到证据。</span>')}</h1><p class="research-intro">${safe(field(research.findings,'intro'))}</p></div><span class="vignette book" aria-hidden="true"></span><div class="research-aside"><strong>${research.findings.meta.peopleCount} ${tr('lives','位人物')}</strong>${tr('Three descriptive queries. Different questions use different denominators. These results describe the current records, not all political lives in modern China.','三个描述性查询，不同问题使用不同分母。结果描述当前资料，不能代表中国近现代全部政治人物。')}
         <span class="review-date">${tr('Data reviewed','资料审查')} · ${safe(research.findings.meta.dataAsOf||'')}</span>
         <div class="chapter-links">
           <a href="${withLanguage('#findings/aggregate')}">${tr('Compare places & periods','地点与时期比较')}&nbsp;↓</a>
@@ -289,11 +289,12 @@
         <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/" target="_blank" rel="noopener noreferrer">${tr('land','陆地')} 1:10m</a> ·
         <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/" target="_blank" rel="noopener noreferrer">${tr('shaded relief','地形晕渲')}</a> ·
         <a href="https://www.naturalearthdata.com/downloads/10m-raster-data/10m-ocean-bottom/" target="_blank" rel="noopener noreferrer">${tr('ocean bottom','海底地形')}</a></p>
-      <p>${tr('Cover portrait','首页肖像')} · <a href="https://commons.wikimedia.org/wiki/File:Sun_Yat_Sen_portrait.jpg" target="_blank" rel="noopener noreferrer">${tr('Sun Yat-sen, 1911','孙中山，1911 年')}</a> · ${tr('K. T. Thompson, Shanghai, via Wikimedia Commons. The portrait illustrates the profile and does not enter the event evidence.','上海同生照相馆，取自维基共享资源。肖像供辨识人物，不计入事件证据。')}</p></div>`;
+      <p>${tr('The paper boat at sea and the three chapter illustrations were generated with OpenAI’s image model for this edition. They interpret the theme of movement and do not document a vessel, an itinerary or an archival object.','封面的海上纸船和三幅章节插画由 OpenAI 图像模型为本版生成，用来表达迁徙主题。画面不作为船只、航线或档案实物的考证依据。')}</p>
+      <p>${tr('Opening portrait','首页肖像')} · <a href="${safe(portraitIndex.p_sun_yat_sen.source)}" target="_blank" rel="noopener noreferrer">${tr('Sun Yat-sen, 1911','孙中山，1911 年')}</a> · ${tr('K. T. Thompson, Shanghai, via Wikimedia Commons. Each profile links to its image record. Captions distinguish paintings, reproductions, video frames and memorials. These images are excluded from the event evidence.','上海同生照相馆，取自维基共享资源。每份档案均附图像出处，图注区分绘像、书刊配图、影像截帧和纪念雕像。人物配图不计入事件证据。')}</p></div>`;
   }
   function renderMethod() {
     const contentsOpen=viewNodes.method.querySelector('#methodContents')?.open ?? (window.innerWidth>850);
-    viewNodes.method.innerHTML=`<header class="research-header"><div><p class="eyebrow">03 / ${tr('METHOD','研究方法')}</p><h1 tabindex="-1">${safe(field(method,'title'))}</h1><p class="research-intro">${safe(field(method,'intro'))}</p></div><div class="research-aside"><strong>${tr('Sources & data','来源与数据')}</strong>${tr('An exploratory digital humanities project. Source notes, uncertainty and reproducible counts are part of the argument.','一项探索性的数字人文项目。来源说明、不确定性与可复算的统计，都是研究本身的一部分。')}
+    viewNodes.method.innerHTML=`<header class="research-header"><div><p class="eyebrow">03 / ${tr('METHOD','研究方法')}</p><h1 tabindex="-1">${safe(field(method,'title'))}</h1><p class="research-intro">${safe(field(method,'intro'))}</p></div><span class="vignette papers" aria-hidden="true"></span><div class="research-aside"><strong>${tr('Sources & data','来源与数据')}</strong>${tr('An exploratory digital humanities project. Source notes, uncertainty and reproducible counts are part of the argument.','一项探索性的数字人文项目。来源说明、不确定性与可复算的统计，都是研究本身的一部分。')}
         <div class="chapter-links">
           <a href="${withLanguage('#method/sources')}">${tr('Reading a source','来源说明')}&nbsp;↓</a>
           <a href="${withLanguage('#method/data')}">${tr('Data downloads','下载研究数据')}&nbsp;↓</a>
@@ -408,6 +409,7 @@
       else a.removeAttribute('aria-current');
     });
     document.querySelector('[data-home]').setAttribute('aria-current',atHome?'page':'false');
+    document.querySelector('meta[name="theme-color"]').content=atHome?'#06172f':'#f8f7f1';
     document.getElementById('startTour').textContent=tr('90-second tour','90 秒导览');
     document.getElementById('guidedMode').textContent=tr('90-second tour','90 秒导览');
     document.getElementById('heroResearchLine').innerHTML=`<span>${quality.people} ${tr('people','位人物')}<i aria-hidden="true"></i>${research.findings.meta.eventCount.toLocaleString('en')} ${tr('sourced events','条有来源事件')}</span><a href="${withLanguage('#findings')}" data-view="findings">${tr('Findings','研究发现')}</a>`;
@@ -657,9 +659,12 @@
       const button=document.querySelector(`[data-open-event="${CSS.escape(mark.target)}"]`);
       if(button){openAncestors(button);scrollToNode(button);focusAt(button);}else window.atlasScrollMap();
     }else if((isHome&&mark?.kind!=='map')||(mark?.kind==='home'&&mark.target)){
-      window.scrollTo({top:0,behavior:'instant'});
+      window.scrollTo({top:mark?.target ? mark.scroll : 0,behavior:'instant'});
       const trigger=mark?.target&&document.querySelector(`[data-hero-event="${CSS.escape(mark.target)}"]`);
-      if(trigger&&!positioned(trigger))scrollToNode(trigger);
+      if(trigger){
+        const pos=trigger.getBoundingClientRect();
+        if(pos.top<headerHeight()+6||pos.bottom>innerHeight-6)scrollToNode(trigger);
+      }
       if(!initial)focusAt(trigger||hero.querySelector('h1'));
     }else{
       const workspace=document.querySelector('.workspace');

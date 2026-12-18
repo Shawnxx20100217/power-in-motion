@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f8f7f1" />
+  <meta name="theme-color" content="#06172f" />
   <meta name="description" content="An English–Chinese digital humanities atlas of 72 political lives in modern China. Explore sourced biographies, reproducible findings and an explicit research method." />
   <title>Power in Motion — A Digital Atlas of Modern China</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23192d3d%22%2F%3E%3Cpath%20d%3D%22M6%2023Q8%209%2025%208%22%20fill%3D%22none%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2223%22%20r%3D%223.6%22%20fill%3D%22%23f2efe7%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%225.5%22%20fill%3D%22%23c8533e%22%20stroke%3D%22%23f2efe7%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%230b1a30%22%2F%3E%3Cg%20transform%3D%22translate%280%2010%29%22%3E%3Cpath%20fill%3D%22%23B93521%22%20d%3D%22m2%2010%2012%2016%2020%201%2012-18-21%207Z%22%2F%3E%20%3Cpath%20fill%3D%22%23F3C883%22%20d%3D%22M9%2013%2022%201l13%2012-11%205Z%22%2F%3E%20%3Cpath%20fill%3D%22%23FFF4DA%22%20d%3D%22m22%201%202%2017-15-5Z%22%2F%3E%20%3Cpath%20fill%3D%22%23F36239%22%20d%3D%22m2%2010%2032%2017-20-1Z%22%2F%3E%20%3Cpath%20fill%3D%22%23DB3C24%22%20d%3D%22M46%209%2014%2026l20%201Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
   <link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/SourceSans3VF-Upright.ttf.woff2" as="font" type="font/woff2" crossorigin>
   <style>__SITE_CSS__</style>
@@ -27,10 +27,12 @@
     <header class="topbar">
       <div class="brand-lockup">
         <a class="brand-name" href="#?lang=en" data-home aria-label="Power in Motion — Home">
-          <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
-            <path d="M5 29Q10 8 31 8M6 29Q26 28 31 8" stroke="currentColor" stroke-width="1.5" fill="none"/>
-            <circle cx="6" cy="29" r="4.2" fill="currentColor"/>
-            <circle cx="31" cy="8" r="6" fill="var(--vermilion)" stroke="var(--paper)" stroke-width="2"/>
+          <svg width="48" height="30" viewBox="0 0 48 30" aria-hidden="true">
+            <path fill="#B93521" d="m2 10 12 16 20 1 12-18-21 7Z"/>
+            <path fill="#F3C883" d="M9 13 22 1l13 12-11 5Z"/>
+            <path fill="#FFF4DA" d="m22 1 2 17-15-5Z"/>
+            <path fill="#F36239" d="m2 10 32 17-20-1Z"/>
+            <path fill="#DB3C24" d="M46 9 14 26l20 1Z"/>
           </svg>
           <span class="brand-wordmark">Power in Motion <span class="cn-note" lang="zh-CN">权力迁徙图</span></span>
         </a>
@@ -41,22 +43,28 @@
 
     <main>
       <section class="hero" tabindex="-1" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="atlas-imprint"><span id="heroEyebrow">A political atlas of modern China</span><span>1840–2026</span></p>
-          <h1 id="hero-title"><em>Beyond</em> birthplace</h1>
-          <p class="hero-dek" id="heroDek"></p>
-          <div class="hero-actions">
-            <button class="button-primary" id="enterAtlas">Explore the atlas</button>
-            <button class="button-quiet" id="guidedMode">90-second tour</button>
+        <div class="cover">
+          <picture class="cover-art">
+            <source media="(max-width: 640px)" srcset="assets/crossing-vertical.webp">
+            <img alt="Cover illustration of a red paper boat folded from a map on a moonlit sea." width="1921" height="819" src="assets/crossing.webp" fetchpriority="high">
+          </picture>
+          <div class="hero-copy">
+            <p class="atlas-imprint"><span id="heroEyebrow">A political atlas of modern China</span><span>1840–2026</span></p>
+            <h1 id="hero-title"><em>Beyond</em> birthplace</h1>
+            <p class="hero-dek" id="heroDek"></p>
+            <div class="hero-actions">
+              <button class="button-primary" id="enterAtlas">Explore the atlas</button>
+              <button class="button-quiet" id="guidedMode">90-second tour</button>
+            </div>
+            <div id="heroResearchLine" class="hero-research-line"></div>
           </div>
-          <div id="heroResearchLine" class="hero-research-line"></div>
         </div>
         <div class="hero-visual" role="group" aria-label="A selection of source-backed life records"><template id="openingPlate">__OPENING_MAP__</template><div id="heroRecord"></div></div>
       </section>
 
       <section class="atlas-wrap" id="atlas" aria-labelledby="atlas-title">
         <div class="section-intro">
-          <h2 id="atlas-title">Explore the atlas</h2>
+          <div class="atlas-caption"><span class="vignette compass" aria-hidden="true"></span><h2 id="atlas-title">Explore the atlas</h2></div>
           <p>Periods can overlap. Counts on this map describe the current sample; they do not rank historical importance.</p>
         </div>
 
