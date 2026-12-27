@@ -88,13 +88,16 @@
       positioned(n)&&n.getBoundingClientRect().top-recordOffset(n)<90);
     const event=(current&&positioned(current)?current:null)||[...dossier.querySelectorAll('.path-item')].filter(positioned)
       .sort((a,b)=>Math.abs(a.getBoundingClientRect().top-recordOffset(a))-Math.abs(b.getBoundingClientRect().top-recordOffset(b)))[0];
-    const node=chapter||event||[document.getElementById('placeDetails'),dossier,document.querySelector('.workspace')].find(positioned);
-    languageMark.top=headings.bottom>headerHeight()+15;
+    // Keep the visible search field or its results in place when both the
+    // filters and the map are on screen. A hidden/closed search has no anchor.
+    const index=disclosure.open&&[personSearch,miniList,roleGuide].find(n=>positioned(n)&&n.getBoundingClientRect().top<innerHeight-42);
+    const node=chapter||event||index||[document.getElementById('placeDetails'),dossier,document.querySelector('.workspace')].find(positioned);
+    languageMark.top=!index&&headings.bottom>headerHeight()+15;
     languageMark.anchor=node?.id || (node?'workspace':'');
     languageMark.offset=node?node.getBoundingClientRect().top-recordOffset(node):0;
     if(node&&node===current&&languageMark.offset>innerHeight*.36)languageMark.offset=24;
     languageMark.open=[...dossier.querySelectorAll('details')].flatMap((el,i)=>el.open?[i]:[]);
-    languageMark.placeEvent=[...document.querySelectorAll('[data-open-event]')].find(positioned)?.dataset.openEvent;
+    languageMark.placeEvent=!index&&[...document.querySelectorAll('[data-open-event]')].find(positioned)?.dataset.openEvent;
   };
 
   function scrollToNode(node) {

@@ -75,9 +75,18 @@
             <summary id="filterToggle">People & filters</summary>
             <div class="filter-inner">
               <div class="control-block people-controls">
-                <label class="panel-label" id="peopleLabel" for="personSearch">People</label>
-                <input class="search-field" id="personSearch" type="search" placeholder="Search people" aria-label="Search people" />
-                <div class="mini-list" id="miniList"></div>
+                <div id="personIndexHead" class="person-index-head">
+                  <label class="panel-label" id="peopleLabel" for="personSearch">Name index</label>
+                  <span class="sr-only" id="indexKeys"></span>
+                  <span id="peopleCount" role="status" aria-atomic="true"></span>
+                </div>
+                <input class="search-field" id="personSearch" type="search" placeholder="Name, role or entity" aria-controls="miniList" />
+                <div class="mini-list" id="miniList" role="group" aria-labelledby="peopleLabel" aria-describedby="indexKeys"></div>
+                <details class="role-guide" id="roleGuide">
+                  <summary id="roleGuideLabel"></summary>
+                  <div id="roleDefinitions"></div>
+                </details>
+                <button type="button" id="coverageFilter" class="coverage-filter"></button>
               </div>
               <div class="control-block period-controls">
                 <p class="panel-label" id="periodsLabel">Periods</p>

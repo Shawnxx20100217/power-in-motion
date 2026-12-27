@@ -61,11 +61,9 @@
     const routeLayer = document.getElementById('routeLayer');
     const placeLayer = document.getElementById('placeLayer');
     const labelLayer = document.getElementById('labelLayer');
-    const coverageFilter = document.createElement('button');
-    coverageFilter.id = 'coverageFilter';
-    coverageFilter.className = 'coverage-filter';
-    coverageFilter.type = 'button';
-    personSearch.insertAdjacentElement('afterend', coverageFilter);
+    const coverageFilter = document.getElementById('coverageFilter');
+    const roleGuide = document.getElementById('roleGuide');
+    const tiers = researchData.method.sections.find(section=>section.id==='tiers');
 
     function escapeHTML(value) { return String(value ?? '').replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch])); }
     function rawToKey(raw) {
@@ -412,14 +410,23 @@
       labelText('modeLabel',en?'Viewing mode':'查看模式',document.querySelector('.mode-switch')?.previousElementSibling);
       labelText('periodsLabel',en?'Periods':'历史时期',periodList.previousElementSibling);
       labelText('layersLabel',en?'Event type':'事件类型',layerList.previousElementSibling);
-      labelText('peopleLabel',en?`People · ${currentPeople().length}/${quality.people}`:`人物 · ${currentPeople().length}/${quality.people}`,personSearch.closest('.control-block')?.querySelector('.panel-label'));
+      labelText('peopleLabel',en?'Name index':'人名索引');
+      labelText('indexKeys',en?'↑ ↓ Move · Enter selects':'↑ ↓ 浏览 · 回车选择');
+      if(roleGuide.dataset.lang!==state.lang){
+        roleGuide.dataset.lang=state.lang;
+        labelText('roleGuideLabel',en?'A / B / C · Role categories':'A / B / C · 角色分组说明');
+        const note=en?tiers.paragraphsEn[0]:tiers.paragraphsZh[0];
+        document.getElementById('roleDefinitions').innerHTML=`<p>${escapeHTML(note)}</p>
+          <dl>${['A','B','C','A/B','—'].map(code=>`<dt>${code}</dt><dd>${escapeHTML(roleMeaning(code))}</dd>`).join('')}</dl>`;
+      }
       labelText('filterToggle',en?'People & filters':'人物与筛选');
       document.querySelector('.mode-switch').setAttribute('aria-label',en?'Viewing mode':'查看模式');
       document.querySelector('[data-mode="guided"]').textContent=en?'Focus on one life':'聚焦一位人物';
       document.querySelector('[data-mode="explore"]').textContent=en?'Explore shared places':'探索共同地点';
       coverageFilter.textContent=en?'Sourced events only':'仅显示有来源事件';
       coverageFilter.setAttribute('aria-pressed',String(state.verifiedOnly));coverageFilter.classList.toggle('active',state.verifiedOnly);
-      personSearch.placeholder=en?'Search name, role, or entity':'搜索姓名、角色或政治实体';personSearch.setAttribute('aria-label',personSearch.placeholder);
+      personSearch.placeholder=en?'Name, role or entity':'姓名、角色或政治实体';
+      personSearch.setAttribute('aria-label',en?'Search the name index by name, role or entity':'在人名索引中搜索姓名、角色或政治实体');
       document.querySelector('.map-panel').setAttribute('aria-label',en?'Map of biographical places':'人物履历地点图');
       document.querySelector('.map-key').setAttribute('aria-label',en?'Location legend':'地点图例');
       const legendGroups=new Map();eventLayers.forEach(layer=>{if(!legendGroups.has(layer.marker))legendGroups.set(layer.marker,[]);legendGroups.get(layer.marker).push(layer[en?'en':'zh']);});
@@ -474,11 +481,75 @@
           ${marker?`<span class="key-mark ${marker}" aria-hidden="true"></span>`:''}${state.lang==='en'?en:zh}</button>`).join('');
       layerList.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{state.layer=button.dataset.layer;state.placeKey=null;syncUI();}));
     }
-    function renderPeopleList() {
-      const list=currentPeople(); const noMatch=state.lang==='en'?'No matching people':'没有匹配人物';
-      miniList.innerHTML=list.length?list.map(person=>`<button class="mini-person ${person.id===state.selectedId?'active':''}" data-person="${person.id}" data-focus-key="person-${person.id}" aria-pressed="${person.id===state.selectedId}"><span>${escapeHTML(displayName(person))}<small lang="${state.lang==='en'?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</small></span><small>${escapeHTML(person.layer)}</small></button>`).join(''):`<span class="mini-empty">${noMatch}</span>`;
-      miniList.querySelectorAll('[data-person]').forEach(button=>button.addEventListener('click',()=>{state.selectedId=button.dataset.person;state.placeKey=null;syncUI();if(compactFilters.matches&&disclosure){disclosure.open=false;window.atlasScrollMap();}}));
+    // Keep the definitions in Method as the single source for assigned roles.
+    function roleMeaning(code) {
+      const en=state.lang==='en';
+      if(code==='A/B')return en?'Mixed category. Counted as unresolved in the coverage table.':'混合分组。样本覆盖表将其计入“未定”。';
+      if(code==='—')return en?'No category assigned.':'尚未分组。';
+      return (en?tiers.bulletsEn:tiers.bulletsZh).find(text=>text.startsWith(code+(en?' — ':'：')))?.replace(/^[ABC](?: — |：)/,'') || '';
     }
+    function renderPeopleList() {
+      const list=currentPeople(),en=state.lang==='en';
+      const count=document.getElementById('peopleCount');
+      const status=en?`${list.length} of ${quality.people}`:`${list.length} / ${quality.people} 人`;
+      if(count.textContent!==status)count.textContent=status;
+      const term=state.search.toLowerCase();
+      const noMatch=en?'No matches. Try a shorter name or check the period.':'没有匹配的人物。试试部分姓名，或检查所选时期。';
+      miniList.innerHTML=list.length?list.map(person=>{
+        const selected=person.id===state.selectedId;
+        const inText=term&&![person.nameEn,person.nameZh].some(name=>name?.toLowerCase().includes(term));
+        return `<button type="button" class="mini-person${selected?' active':''}" data-person="${person.id}" data-focus-key="person-${person.id}" aria-pressed="${selected}" tabindex="-1">
+          <span class="index-name">${escapeHTML(displayName(person))}</span>
+          <span class="index-role"><span class="sr-only">${en?'Role category ':'角色分组 '}</span>${escapeHTML(person.layer)}${person.layer==='—'?`<span class="sr-only">${roleMeaning(person.layer)}</span>`:''}</span>
+          <span class="index-alt" lang="${en?'zh-CN':'en'}">${escapeHTML(secondaryName(person))}</span>
+          <span class="index-years">${escapeHTML(lifeDates(person))}</span>
+          ${inText?`<small class="index-mention">${en?'Match in profile':'档案内容匹配'}</small>`:''}
+        </button>`;
+      }).join(''):`<span class="mini-empty">${noMatch}</span>`;
+    }
+    // The index is one keyboard stop. Moving focus never selects a biography.
+    function focusIndexRow(row) {
+      if(!row)return;
+      const previous=miniList.querySelector('[tabindex="0"]');
+      if(previous)previous.tabIndex=-1;
+      row.tabIndex=0;
+      row.focus({preventScroll:true});
+      revealIndexRow(row);
+      const bounds=row.getBoundingClientRect();
+      if(bounds.top<atlasTopOffset()||bounds.bottom>innerHeight-10)
+        row.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    function revealIndexRow(row) {
+      if(!row||!miniList.clientHeight)return;
+      const item=row.getBoundingClientRect(),top=miniList.getBoundingClientRect().top+miniList.clientTop;
+      if(item.top<top)miniList.scrollTop+=item.top-top;
+      else if(item.bottom>top+miniList.clientHeight)miniList.scrollTop+=item.bottom-top-miniList.clientHeight;
+    }
+    // Loading a different script can change the height of a preceding name.
+    // Follow the same row through that reflow, unless the reader has moved.
+    function keepIndexPosition(row,offset=0) {
+      if(!row||!miniList.clientHeight)return;
+      const align=()=>{miniList.scrollTop+=row.getBoundingClientRect().top-miniList.getBoundingClientRect().top-miniList.clientTop-offset;};
+      align();
+      const scroll=miniList.scrollTop;
+      document.fonts.ready.then(()=>{
+        if(row.isConnected&&miniList.clientHeight&&Math.abs(miniList.scrollTop-scroll)<1)align();
+      });
+    }
+    miniList.addEventListener('keydown',event=>{
+      const row=event.target.closest('[data-person]');
+      if(!row||event.altKey||event.ctrlKey||event.metaKey||event.isComposing||event.keyCode===229)return;
+      const directions={ArrowUp:row.previousElementSibling,ArrowDown:row.nextElementSibling,Home:miniList.firstElementChild,End:miniList.lastElementChild};
+      if(!Object.hasOwn(directions,event.key))return;
+      event.preventDefault();
+      focusIndexRow(directions[event.key]);
+    });
+    miniList.addEventListener('click',event=>{
+      const row=event.target.closest('[data-person]');
+      if(!row)return;
+      state.selectedId=row.dataset.person;state.placeKey=null;syncUI();
+      if(compactFilters.matches){disclosure.open=false;window.atlasScrollMap();}
+    });
     function renderEvent(item) {
       const en = state.lang === 'en';
       const verified = isVerified(item);
@@ -488,7 +559,7 @@
       const countLabel = en ? `${refs.length} cited source${refs.length===1?'':'s'}` : `${refs.length} 条引用来源`;
       const links = refs.map((ref,index)=>`<div><span class="source-number">${String(index+1).padStart(2,'0')}</span>${originalLink(ref,'source-title')}</div>`).join('');
       const evidence = refs.length ? `<details class="event-evidence">
-        <summary>${countLabel} <span>${en?'View evidence':'查看依据'}</span></summary>
+        <summary><span>${en?'View evidence':'查看依据'}</span><small>${countLabel}</small></summary>
         <div class="event-evidence-meta">${evidenceMeta(item).map(value => `<span>${escapeHTML(value)}</span>`).join('')}</div>
         <div class="event-source-locator">${sourceLocatorCards(item,refs)}</div></details>
         <div class="event-sources">${links}</div>` : '';
@@ -540,7 +611,13 @@
       const sourceHtml=refs.length?refs.map(ref=>`<li><a href="${escapeHTML(ref.url||'#')}" target="_blank" rel="noreferrer">${escapeHTML(originalTitle(ref))}</a><span>${escapeHTML(sourceTierText(ref))} ${ref.scope?`· ${escapeHTML(sourceScope(ref))}`:''}</span></li>`).join(''):`<li>${en?'No normalized source link attached yet.':'尚未挂接规范化来源链接。'}</li>`;
       const claimHtml=`<p>${escapeHTML(en ? (person.summaryEn || person.claim) : (person.summaryZh || person.claimZh))}</p>`;
       const fieldSources=key=>(person.fieldEvidence?.[key] || []).map(sid=>sourceRecord({sourceId:sid})).filter(ref=>ref?.url).map((ref,i)=>`<a href="${escapeHTML(ref.url)}" target="_blank" rel="noopener noreferrer" aria-label="${i+1} · ${escapeHTML(originalTitle(ref))}" title="${escapeHTML(originalTitle(ref))}">[${i+1}]</a>`).join(' ');
-      const lifeHtml=`<div class="life-facts"><div><small>${en?'Born':'出生日期'}</small><strong>${escapeHTML(person.birthDate || (en?'Unestablished':'尚未核定'))}</strong>${fieldSources('birthDate')}</div><div><small>${en?'Died / status':'卒日 / 状态'}</small><strong>${escapeHTML(person.deathDate || (person.lifeStatus==='living_as_of_source' ? (en?'Living at source date':'来源时点在世') : (en?'Unestablished':'尚未核定')))}</strong>${fieldSources(person.deathDate?'deathDate':'lifeStatus')}</div></div><p class="status-note">${escapeHTML(en?person.statusNoteEn:person.statusNoteZh)}${person.statusAsOf ? ` · ${escapeHTML(person.statusAsOf)}` : ''}</p>`;
+      const lifeStatus=person.lifeStatus==='living_as_of_source' ? (en?'Living at source date':'来源时点在世') : (en?'Unestablished':'尚未核定');
+      const asOf=person.statusAsOf?`<time>${escapeHTML(person.statusAsOf)}</time>`:'';
+      const statusLabel=person.deathDate?(en?'Died':'逝世日期'):(en?'Status':'状态')+(asOf?' · '+asOf:'');
+      const lifeHtml=`<div class="life-facts">
+        <div><small>${en?'Born':'出生日期'}</small><strong>${escapeHTML(person.birthDate || (en?'Unestablished':'尚未核定'))}</strong>${fieldSources('birthDate')}</div>
+        <div><small>${statusLabel}</small><strong>${escapeHTML(person.deathDate || lifeStatus)}</strong>${fieldSources(person.deathDate?'deathDate':'lifeStatus')}</div>
+      </div><p class="status-note">${escapeHTML(en?person.statusNoteEn:person.statusNoteZh)}${person.deathDate&&asOf ? ` ${en?'Status as of':'状态截至'} ${asOf}` : ''}</p>`;
       const gapsHtml=person.gaps?.length ? `<details class="profile-gaps"><summary>${en?'Research gaps & source conflicts':'缺证与史料分歧'} <span>${person.gaps.length}</span></summary>${person.gaps.map(gap=>`<p>${escapeHTML(en?gap.reasonEn:gap.reasonZh)}</p>`).join('')}</details>` : `<p class="coverage-note">${en?'No unresolved issue was logged in this review. This does not establish an exhaustive biography.':'本轮未登记未决项；这不等于已穷尽全部生平史料。'}</p>`;
       const claimEvidenceHtml=claims.length?claims.map(claim=>{ const claimText=en?(claim.textEn||claim.textZh):(claim.textZh||claim.textEn); const sourceCount=(claim.sourceRefs||[]).length; return `<div class="claim-evidence"><p>${escapeHTML(claimText||'—')}</p><span>${(en?'Summary based on cited events':'依据已列来源整理的概述')} · ${sourceCount} ${en?'linked sources':'条关联来源'}</span></div>`; }).join(''):`<div class="claim-evidence"><p>${en?'No structured claim has been entered yet.':'尚未录入结构化主张。'}</p></div>`;
       const evidence = evidenceCounts(placeLeads);
@@ -558,17 +635,21 @@
         <div class="profile-spread">
           ${portraitFigure(person,en)}
           <div class="profile-intro">
-            <div class="dossier-kicker"><span>${en?'Biographical record':'人物档案'}</span><span class="dossier-badge">${escapeHTML(status)}</span></div>
-            <div class="record-summary">${claimHtml}</div>
-            <div class="tag-row">${(en?(person.rolesEn||[]):(person.roleLabelsZh||person.roles||[])).map(role=>`<span class="tag">${escapeHTML(role)}</span>`).join('')}</div>
+            ${lifeHtml}
             <div class="record-jumps">
               <button type="button" data-record-jump="chronology" aria-controls="chronology">${en?'Chronology':'有来源履历'} · ${verified.length} <span aria-hidden="true">↓</span></button>
               <button type="button" data-record-jump="profileSources" aria-controls="profileSources">${en?'Sources & uncertainty':'来源与不确定性'} <span aria-hidden="true">↓</span></button>
             </div>
+            <div class="record-summary">${claimHtml}</div>
           </div>
           <div class="profile-index">
-            ${lifeHtml}
-            <div class="meta-grid"><div class="meta-item"><small>${en?'Periods':'时期'}</small><span>${escapeHTML(periodText)}</span></div><div class="meta-item"><small>${en?'Political entity':'政治实体'}</small><span>${escapeHTML(entityText)}</span></div><div class="meta-item"><small>${en?'Inclusion tier':'纳入层级'}</small><span>${escapeHTML(person.layer||'—')}</span></div><div class="meta-item"><small>${en?'Record status':'记录状态'}</small><span>${en?'Sources linked with evidence limits':'已关联来源，保留证据边界'}</span></div></div>
+            <div class="meta-grid">
+              <div class="meta-item"><small>${en?'Roles':'人物角色'}</small><span>${escapeHTML((en?(person.rolesEn||[]):(person.roleLabelsZh||person.roles||[])).join(en?', ':'、'))}</span></div>
+              <div class="meta-item"><small>${en?'Political entity':'政治实体'}</small><span>${escapeHTML(entityText)}</span></div>
+              <div class="meta-item"><small>${en?'Periods':'时期'}</small><span>${escapeHTML(periodText)}</span></div>
+              <div class="meta-item profile-role"><small>${en?'Role category':'角色分组'}</small><strong>${escapeHTML(person.layer)}</strong> ${escapeHTML(roleMeaning(person.layer))}</div>
+              <div class="meta-item"><small>${en?'Record status':'记录状态'}</small><span>${en?'Sources linked with evidence limits':'已关联来源，保留证据边界'}</span><span class="dossier-badge">${escapeHTML(status)}</span></div>
+            </div>
           </div>
         </div>
         <div class="info-section"><h4 class="info-label">${en?'Education & early career':'教育与早期经历'}</h4><p>${escapeHTML(en?person.educationSummaryEn:person.educationSummaryZh)}</p></div>
@@ -576,8 +657,12 @@
         
         <div class="path-block">
           <div class="path-title"><h4 id="chronology" tabindex="-1">${en?'Sourced chronology':'有来源履历'}</h4><span>${verified.length} ${en?'events':'条事件'}</span></div>
-          <p class="record-scope-note">${en?'The chronology includes all recorded years, regardless of map filters.':'此处保留全部已录入年份，不受地图筛选限制。'}</p>
-          <p class="evidence-strength">${en?`${evidence.single} single-source events · ${evidence.multiple} with multiple source URLs. Multiple links are not automatically independent corroboration.`:`${evidence.single} 条单一来源事件 · ${evidence.multiple} 条关联多个来源网址。多个链接不自动构成独立交叉核验。`}</p><p class="coverage-note">${en?`${verified.length} sourced events · ${pending.length} unresolved ${pending.length===1?'lead':'leads'}. This chronology covers major life stages; each entry retains its evidence limits.`:`${verified.length} 条有来源事件 · ${pending.length} 条未决线索。年表覆盖主要人生阶段，各项保留证据边界。`}</p>
+          <p class="evidence-strength">
+            <span><b>${evidence.single}</b> ${en?'with one URL':'条引用一个网址'}</span>
+            <span><b>${evidence.multiple}</b> ${en?'with 2+ URLs':'条引用多个网址'}</span>
+            <span><b>${pending.length}</b> ${en?(pending.length===1?'unresolved lead':'unresolved leads'):'条未决线索'}</span>
+          </p>
+          <p class="record-scope-note">${en?'The chronology covers major life stages across all recorded years, regardless of map filters. Each entry retains its evidence limits. Multiple URLs alone do not establish independent corroboration.':'年表涵盖主要人生阶段，保留全部已录入年份，不受地图筛选限制。各项保留证据边界。多个链接不自动构成独立交叉核验。'}</p>
           <div class="path-list">${leadHtml}</div>${pendingHtml}${gapsHtml}</div>
         <details class="evidence-details" id="profileSources"><summary id="sourceSummary">${en?'Sources & uncertainty':'来源与不确定性'} <span>${refs.length} ${en?'sources':'个来源'}</span></summary><div class="claim-evidence-list"><div class="info-label">${en?'CLAIM EVIDENCE':'主张证据'}</div>${claimEvidenceHtml}</div><ul class="source-list">${sourceHtml}</ul>${notes?`<div class="uncertainty-note"><strong>${en?'Original notes / uncertainty':'原始备注 / 不确定性'}</strong><p>${escapeHTML(notes)}</p></div>`:''}</details>`;
     }
@@ -1076,7 +1161,7 @@
       document.getElementById('choosePerson').addEventListener('click',()=>{
         if(showGroup){state.search='';personSearch.value='';state.placeKey=null;syncUI();}
         if(disclosure)disclosure.open=true;
-        window.scrollTo({top:window.scrollY+personSearch.getBoundingClientRect().top-atlasTopOffset(),behavior:'instant'});
+        scrollToElement(document.getElementById(compactFilters.matches?'personIndexHead':'filterToggle'),false);
         personSearch.focus({preventScroll:true});
         personSearch.select();
       });
@@ -1291,16 +1376,26 @@
       const active=document.activeElement;
       const focusKey=active?.dataset?.focusKey,focusId=active?.id;
       const listScroll=miniList.scrollTop;
-      const oldFirst=miniList.querySelector('[data-person]')?.dataset.person;
+      const top=miniList.getBoundingClientRect().top+miniList.clientTop;
+      const firstVisible=miniList.clientHeight?[...miniList.children].find(n=>n.getBoundingClientRect().bottom>top):null;
+      const anchorOffset=firstVisible?firstVisible.getBoundingClientRect().top-top:0;
+      const tabStop=miniList.querySelector('[tabindex="0"]')?.dataset.person;
+      const oldRows=[...miniList.querySelectorAll('[data-person]')].map(row=>row.dataset.person);
       const previousSelection=miniList.querySelector('[aria-pressed="true"]')?.dataset.person;
       renderLanguage();renderPeriods();renderLayers();renderPeopleList();renderDossier();renderMap();renderActiveFilters();
       if(window.researchRefresh)window.researchRefresh();
-      const resultsChanged=oldFirst!==miniList.querySelector('[data-person]')?.dataset.person;
-      miniList.scrollTop=resultsChanged?0:listScroll;
+      const rows=[...miniList.querySelectorAll('[data-person]')];
+      const resultsChanged=oldRows.length!==rows.length||rows.some((row,i)=>row.dataset.person!==oldRows[i]);
       const selected=miniList.querySelector('[aria-pressed="true"]');
-      if(selected&&(!state.search||nameMatch()===selectedPerson())&&(resultsChanged||previousSelection!==state.selectedId)){
-        const item=selected.getBoundingClientRect(),box=miniList.getBoundingClientRect();
-        if(item.top<box.top||item.bottom>box.bottom)miniList.scrollTop+=item.top-box.top;
+      const keep=!resultsChanged&&previousSelection===selected?.dataset.person;
+      const focused=rows.find(n=>n.dataset.person===active?.dataset?.person);
+      const cursor=focused||(keep&&rows.find(n=>n.dataset.person===tabStop))||(!state.search&&selected)||rows[0];
+      if(cursor)cursor.tabIndex=0;
+      miniList.scrollTop=keep?listScroll:0;
+      if(keep&&firstVisible){
+        keepIndexPosition(rows.find(n=>n.dataset.person===firstVisible.dataset.person),anchorOffset);
+      }else if(!keep&&cursor){
+        keepIndexPosition(cursor);
       }
       const target=focusKey?document.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`):focusId?document.getElementById(focusId):null;
       if(target&&target!==document.activeElement)target.focus({preventScroll:true});
@@ -1314,12 +1409,46 @@
     }
     const disclosure=document.getElementById('filterDisclosure');
     const compactFilters=window.matchMedia('(max-width:1199px)');
-    if(disclosure){disclosure.open=!compactFilters.matches;compactFilters.addEventListener('change',event=>{disclosure.open=!event.matches;});}
+    disclosure.open=!compactFilters.matches;
+    compactFilters.addEventListener('change',event=>{disclosure.open=!event.matches||disclosure.contains(document.activeElement);});
+    disclosure.addEventListener('toggle',()=>{
+      if(!disclosure.open)return;
+      const cursor=miniList.querySelector('[tabindex="0"]');
+      if(!miniList.scrollTop)keepIndexPosition(cursor);
+      else revealIndexRow(cursor);
+    });
+    // A narrow or keyboard-reduced viewport must show both the field and
+    // the start of its results. Leave ordinary scrolling to the reader.
+    function showSearchStart(){
+      if(!disclosure.open||!personSearch.getClientRects().length)return;
+      const viewport=window.visualViewport;
+      const start=Math.max(topbar.getBoundingClientRect().bottom,viewport?.offsetTop||0)+10;
+      const end=(viewport?.offsetTop||0)+(viewport?.height||innerHeight)-10;
+      const field=personSearch.getBoundingClientRect(),list=miniList.getBoundingClientRect();
+      if(field.top<start||Math.min(list.top+76,list.bottom)>end){
+        const label=document.getElementById('personIndexHead').getBoundingClientRect().top;
+        const target=end-start>=list.top+76-label?label:field.top;
+        window.scrollBy({top:target-start,behavior:'instant'});
+      }
+    }
+    document.getElementById('filterToggle').addEventListener('click',()=>requestAnimationFrame(()=>{
+      if(compactFilters.matches&&disclosure.open)showSearchStart();
+    }));
+    const keepSearchVisible=()=>requestAnimationFrame(()=>{
+      if(document.activeElement===personSearch)showSearchStart();
+    });
+    personSearch.addEventListener('focus',keepSearchVisible);
+    window.visualViewport?.addEventListener('resize',keepSearchVisible);
     document.querySelectorAll('button[data-lang]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.lang!==state.lang){window.researchBeforeLanguageChange?.();state.lang=button.dataset.lang;syncUI();}}));
     document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{state.mode=button.dataset.mode;document.querySelectorAll('[data-mode]').forEach(item=>item.classList.toggle('active',item===button));syncUI();}));
     personSearch.addEventListener('input',event=>{state.search=event.target.value.trim();state.placeKey=null;syncUI();});
     personSearch.addEventListener('keydown',event=>{
-      if(event.key!=='Enter'||event.isComposing||!state.search)return;
+      if(event.key==='ArrowDown'&&!event.isComposing&&event.keyCode!==229&&!event.altKey&&!event.metaKey&&!event.ctrlKey){
+        const row=miniList.querySelector('[tabindex="0"]');
+        if(row){event.preventDefault();focusIndexRow(row);}
+        return;
+      }
+      if(event.key!=='Enter'||event.isComposing||event.keyCode===229||event.repeat||!state.search)return;
       const matches=miniList.querySelectorAll('[data-person]');
       const exact=nameMatch();
       const target=exact?[...matches].find(m=>m.dataset.person===exact.id):(matches.length===1?matches[0]:null);
