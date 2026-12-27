@@ -584,7 +584,7 @@
       const extra=entry.furtherReading;
       const link=(href,text,kind,external=false)=>`<a class="${kind}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text)}${external?' <span aria-hidden="true">↗</span>':''}</a>`;
       return `<figure class="profile-portrait">
-        <img loading="lazy" decoding="async" src="${escapeHTML(entry.file)}" width="${entry.width}" height="${entry.height}" alt="${escapeHTML(displayName(person)+' · '+label)}">
+        <img loading="lazy" decoding="async" src="${escapeHTML(entry.file)}" width="${entry.width}" height="${entry.height}" style="--portrait-ratio:${entry.width / entry.height}" alt="${escapeHTML(displayName(person)+' · '+label)}">
         <figcaption>
           <span class="portrait-kind">${escapeHTML(label)}</span>
           <span class="portrait-credit">${escapeHTML(entry.credit[lang])}</span>
@@ -1328,15 +1328,26 @@
     function holdReadingPosition(node) {
       const jump=++pendingJump;
       if(!node||!document.fonts||document.fonts.status!=='loading')return;
-      const y=window.scrollY, url=location.href;
+      const y=window.scrollY, url=location.href, person=state.selectedId, lang=state.lang;
       const offset=()=>node.getBoundingClientRect().top-atlasTopOffset()-window.atlasRecordOffset(node);
       const initial=offset();
-      document.fonts.ready.then(()=>{
-        if(jump!==pendingJump||location.href!==url||Math.abs(window.scrollY-y)>2||
-            !node.isConnected||!node.getClientRects().length)return;
+      function settle(){
+        if(jump!==pendingJump)return;
+        ++pendingJump;
+        if(location.href!==url||state.selectedId!==person||state.lang!==lang||
+            Math.abs(window.scrollY-y)>2||!node.isConnected||!node.getClientRects().length)return;
         const drift=offset()-initial;
         if(Math.abs(drift)>1)window.scrollBy({top:drift,behavior:'instant'});
-      });
+      }
+      // WebKit can hold fonts.ready until images finish. Wait only for faces
+      // in use, then check the layout once. Keep fonts.ready as a fallback.
+      if(node.closest('#atlas')){
+        const faces=[...document.fonts].filter(face=>face.status!=='unloaded');
+        Promise.allSettled(faces.map(face=>face.loaded)).then(()=>requestAnimationFrame(()=>{
+          if(document.fonts.status==='loaded')settle();
+        }));
+      }
+      document.fonts.ready.then(settle);
     }
     function scrollToElement(node,focus=true) {
       if(!node)return;

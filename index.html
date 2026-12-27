@@ -663,7 +663,9 @@ html[data-lang=zh] .paired-bio p:first-child{font:530 clamp(19px,1.45vw,25px)/1.
 .dossier .record-context,.dossier .profile-spread,.dossier .profile-scope{max-width:1120px}
 .profile-spread{display:grid;grid-template-columns:clamp(140px,14.25vw,188px) minmax(0,1.63fr) minmax(0,1fr);gap:clamp(26px,3.2vw,50px);padding:28px 0;border-bottom:1px solid var(--line-strong);margin-bottom:32px}
 .profile-portrait{margin:0;min-width:0;align-self:start;font:14px/1.45 var(--sans);color:var(--muted);overflow-wrap:anywhere}
-.profile-portrait img{display:block;width:auto;max-width:100%;height:auto;max-height:262px}
+/* Keep the intrinsic width attribute. Derive its cap from the original aspect
+   ratio so the credit and biography stay in place before the image decodes. */
+.profile-portrait img{--portrait-height:262px;display:block;height:auto;max-width:min(100%,calc(var(--portrait-height) * var(--portrait-ratio)))}
 .profile-portrait figcaption{margin-top:11px}
 .portrait-kind,.portrait-credit{display:block}
 .portrait-kind{color:var(--ink);font-weight:550;margin-bottom:3px}
@@ -707,7 +709,7 @@ html[data-lang="zh"] .record-summary{line-height:1.9}
   .dossier{padding-inline:18px}
   .profile-spread{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:18px}
   .profile-portrait{display:grid;grid-template-columns:clamp(96px,29vw,144px) minmax(0,1fr);gap:clamp(14px,4.6vw,23px);align-items:center}
-  .profile-portrait img{max-height:190px}
+  .profile-portrait img{--portrait-height:190px}
   .profile-portrait figcaption{margin-top:0}
   .portrait-links{gap:2px 13px;margin-top:6px}
   .portrait-links a,.portrait-reading{padding-block:5px}
@@ -1981,7 +1983,7 @@ td{color:var(--ink-soft)}
       const extra=entry.furtherReading;
       const link=(href,text,kind,external=false)=>`<a class="${kind}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text)}${external?' <span aria-hidden="true">↗</span>':''}</a>`;
       return `<figure class="profile-portrait">
-        <img loading="lazy" decoding="async" src="${escapeHTML(entry.file)}" width="${entry.width}" height="${entry.height}" alt="${escapeHTML(displayName(person)+' · '+label)}">
+        <img loading="lazy" decoding="async" src="${escapeHTML(entry.file)}" width="${entry.width}" height="${entry.height}" style="--portrait-ratio:${entry.width / entry.height}" alt="${escapeHTML(displayName(person)+' · '+label)}">
         <figcaption>
           <span class="portrait-kind">${escapeHTML(label)}</span>
           <span class="portrait-credit">${escapeHTML(entry.credit[lang])}</span>
@@ -2725,15 +2727,26 @@ td{color:var(--ink-soft)}
     function holdReadingPosition(node) {
       const jump=++pendingJump;
       if(!node||!document.fonts||document.fonts.status!=='loading')return;
-      const y=window.scrollY, url=location.href;
+      const y=window.scrollY, url=location.href, person=state.selectedId, lang=state.lang;
       const offset=()=>node.getBoundingClientRect().top-atlasTopOffset()-window.atlasRecordOffset(node);
       const initial=offset();
-      document.fonts.ready.then(()=>{
-        if(jump!==pendingJump||location.href!==url||Math.abs(window.scrollY-y)>2||
-            !node.isConnected||!node.getClientRects().length)return;
+      function settle(){
+        if(jump!==pendingJump)return;
+        ++pendingJump;
+        if(location.href!==url||state.selectedId!==person||state.lang!==lang||
+            Math.abs(window.scrollY-y)>2||!node.isConnected||!node.getClientRects().length)return;
         const drift=offset()-initial;
         if(Math.abs(drift)>1)window.scrollBy({top:drift,behavior:'instant'});
-      });
+      }
+      // WebKit can hold fonts.ready until images finish. Wait only for faces
+      // in use, then check the layout once. Keep fonts.ready as a fallback.
+      if(node.closest('#atlas')){
+        const faces=[...document.fonts].filter(face=>face.status!=='unloaded');
+        Promise.allSettled(faces.map(face=>face.loaded)).then(()=>requestAnimationFrame(()=>{
+          if(document.fonts.status==='loaded')settle();
+        }));
+      }
+      document.fonts.ready.then(settle);
     }
     function scrollToElement(node,focus=true) {
       if(!node)return;
